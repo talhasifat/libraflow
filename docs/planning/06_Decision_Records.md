@@ -1,0 +1,25 @@
+# Architecture Decision Records (ADRs)
+
+**Project:** LibraFlow · **Date:** 03 December 2026 · **Baseline:** Architecture v1.6
+
+Status: selected design direction for planning, pending engineering lead review and implementation evidence. Explicit user choices are two PROD stateless replicas, updated architecture and weekly Wiki. Other choices reflect the discussed design, not formal lead approval.
+
+| ADR | Problem | Options considered | Decision and why | Consequences / validation |
+|---|---|---|---|---|
+| 001 | Reproducible environments | Manual setup, WSL2, Vagrant VM; manual AWS vs Terraform | Vagrant/VirtualBox for DEV, Terraform for AWS. Meets local VM and code-only requirements. | Pin versions, rebuild both from scratch. Host virtualization capacity TBD. |
+| 002 | First boot configuration | Manual SSH, SSM-only bootstrap, Cloud-init + Bash | Cloud-init/Bash first boot; SSM subsequent operations. Automatic initial setup, no separate Cloud-init fee. | Idempotent scripts, no secrets in user data; verify first boot vs systemd restart. |
+| 003 | Minimal cloud networking | Private subnet/NAT, multi-AZ/LB, one public subnet | Custom VPC, public subnet, IGW/route, dedicated SG, dynamic public IP. Fits one-node/no-NAT/EIP/LB rules. | Changing IP, TLS and single AZ; verify ingress and egress. |
+| 004 | Secure remote operations | Open SSH, SSM Session Manager/Run Command | Session Manager for administration and Run Command for Jenkins, Parameter Store for secrets. Guideline specifies Session Manager and Parameter Store; Run Command is our choice. | Scoped credentials, agent and outbound connectivity required; test permissions and exit status. |
+| 005 | Kubernetes distribution | EKS, full kubeadm, K3s | K3s in both environments with Kustomize. Low overhead and same orchestration model. | Self-managed control plane; test resource budget and upgrade/rebuild. |
+| 006 | Independent release and registry isolation | Shared backend/frontend repos; per-service shared DEV/PROD; per-service per-environment | One private ECR repository per independently built image; immutable SHA and exact digest. Avoid copy/rebuild, simplify lifecycle and rollback. | Approval gate controls PROD, not repo isolation; retain rollback digests and authenticate both clusters. |
+| 007 | Release automation | Separate pipelines, public webhook, local Jenkins with polling | One Jenkinsfile, local Docker/JCasC Jenkins polling GitHub, affected-service test/build/Trivy and SSM deployment. | Local CI unavailable if host offline; handle shared dependencies, failures and serialized deployments. |
+| 008 | Zero-downtime release and pod redundancy | One stateless replica with surge; two stateless replicas; multi-node HA | User-selected two PROD stateless replicas, one DEV, rolling surge 1/unavailable 0 and minReadySeconds 10. Worker 2 only if concurrency-safe; stateful 1. | Pod redundancy not node HA. Measure capacity with third pod and jobs; continuous request test and rollback. |
+| 009 | Resource settings | Guess per-pod limits vs empirical sizing | Measure local Docker then K3s/EC2 under idle/start/load/rollout/job conditions, size requests/limits with headroom. | Results pending; scheduler checks requests, runtime peaks determine safety. Tune or escalate if not fit. |
+| 010 | Least privilege | Public internal services, shared broad AWS role, segmented access | ClusterIP, default-deny NetworkPolicies, RBAC, scoped IAM and secure secrets. | Self-managed K3s workload credentials must be designed/tested; prevent unauthorized IMDS access. |
+| 011 | Monitoring | Heavy self-hosted stack vs CloudWatch/SNS | Fluent Bit and lightweight metrics to CloudWatch, SNS; seven-day logs. | Cost and per-service health coverage measured; agree service-hours SLO and alert handling. |
+| 012 | Protect persistent data | EBS only, backups on node, S3 off-node | Local-path PVC/EBS plus private S3 logical backups and timed rebuild/restore. | No stateful HA; prove backup completeness and RTO/RPO including broker state and shutdown gap. |
+| 013 | Daily reporting | AWS-only ETL, Databricks pulls S3, platform push | Mandatory Databricks Free Edition; incremental raw export to S3 + same file pushed to UC volume, Delta bronze/silver/gold, quality gate, dashboard. | Quotas, scoped role and private token; prove path Week 1, reruns and rebuild by CP4. |
+| 014 | Cost and operations | Always-on compute, manual stop, scheduled stop/start | Automated working-day lifecycle; cost checks twice weekly; destroy at handover. | Dynamic IP, startup proof and export/backup coordination required. |
+| 015 | Project reporting | Daily Wiki pages vs weekly consolidated Wiki | User-selected weekly Done/Next/Blockers page plus daily task updates and checkpoint evidence. | Preserve past evidence and do not delete ticket history. |
+
+**Change policy:** Update ADR when an important trade-off changes; add date, actual evidence and approval instead of rewriting historical decision context. References: H §5; A §§1–5; D §§1–6; R §§2–8; V; user decisions 3 Dec.
