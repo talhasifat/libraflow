@@ -6,7 +6,7 @@ from uuid import UUID
 import os
 from urllib.parse import urlparse
 
-from fastapi import Depends, Header, Query, Request
+from fastapi import Depends, Header, Query, Request, Response
 from fastapi.encoders import jsonable_encoder
 from fastapi.responses import JSONResponse
 from pydantic import BaseModel, ConfigDict, StringConstraints
@@ -97,11 +97,12 @@ def ready(request: Request):
 
 
 @app.post(BASE + "/borrow", status_code=201, responses={200: {"description": "Idempotent replay"}, 202: {"description": "Reservation pending"}}, tags=["Loans"])
-def borrow(request: Request, body: BorrowBody,
+def borrow(request: Request, response: Response, body: BorrowBody,
            key: Annotated[str, Header(alias="Idempotency-Key", min_length=1, max_length=128, pattern=r"^[!-~]+$")],
            user=Depends(actor)):
     loan, status = request.app.state.workflows.borrow(user, body.book_id.lower(), key, request.state.correlation_id)
-    return ok(jsonable_encoder(view(loan)), status)
+    response.status_code = status
+    return ok(jsonable_encoder(view(loan)))
 
 
 @app.post(BASE + "/{loan_id}/return", responses={202: {"description": "Inventory release pending"}}, tags=["Loans"])
