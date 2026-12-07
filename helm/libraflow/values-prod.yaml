@@ -1,0 +1,62 @@
+# Planning profile. Provide confirmed deployment inputs in an additional values file.
+environment: prod
+
+appImages:
+  registry: "" # Assigned ECR registry, including the confirmed account and region.
+  tag: ""
+  pullPolicy: IfNotPresent
+
+ingress:
+  host: "" # Approved public or restricted-access DNS name.
+  tlsSecretName: "" # Existing TLS Secret in libraflow-prod.
+
+storage:
+  className: "" # Confirm the retained encrypted gp3-backed StorageClass first.
+
+applications:
+  # Each image also requires the approved sha256 digest for its ECR repository.
+  frontend:
+    replicas: 2
+    image: {repository: trainee-30260-libraflow-ecr-frontend}
+    resources:
+      requests: {cpu: 20m, memory: 24Mi}
+      limits: {cpu: 150m, memory: 64Mi}
+  user-service:
+    replicas: 2
+    image: {repository: trainee-30260-libraflow-ecr-user-service}
+    resources:
+      requests: {cpu: 60m, memory: 72Mi}
+      limits: {cpu: 300m, memory: 192Mi}
+  book-service:
+    replicas: 2
+    image: {repository: trainee-30260-libraflow-ecr-book-service}
+    resources:
+      requests: {cpu: 60m, memory: 80Mi}
+      limits: {cpu: 300m, memory: 192Mi}
+  loan-service:
+    replicas: 2
+    image: {repository: trainee-30260-libraflow-ecr-loan-service}
+    resources:
+      requests: {cpu: 90m, memory: 112Mi}
+      limits: {cpu: 400m, memory: 256Mi}
+  notification-service:
+    image: {repository: trainee-30260-libraflow-ecr-notification-service}
+    resources:
+      requests: {cpu: 60m, memory: 80Mi}
+      limits: {cpu: 300m, memory: 192Mi}
+
+stores:
+  postgres:
+    storageSize: 4Gi
+    resources:
+      requests: {cpu: 100m, memory: 128Mi}
+      limits: {cpu: 450m, memory: 320Mi}
+  mongodb:
+    storageSize: 5Gi
+    resources:
+      requests: {cpu: 150m, memory: 320Mi}
+      limits: {cpu: 550m, memory: 640Mi}
+  rabbitmq:
+    resources:
+      requests: {cpu: 100m, memory: 224Mi}
+      limits: {cpu: 450m, memory: 448Mi}

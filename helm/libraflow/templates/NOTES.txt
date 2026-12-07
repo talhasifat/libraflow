@@ -1,0 +1,12 @@
+LibraFlow release {{ .Release.Name }} in {{ .Release.Namespace }}.
+{{- if and .Values.ingress.enabled .Values.ingress.host }}
+Open {{ include "libraflow.publicOrigin" . }}.
+{{- else if .Values.ingress.enabled }}
+Open the existing Traefik address for this cluster.
+{{- else }}
+For local access, use:
+  kubectl -n {{ .Release.Namespace }} port-forward svc/{{ .Release.Name }}-frontend 8080:8080
+{{- end }}
+
+Check deployment health:
+  kubectl -n {{ .Release.Namespace }} get pods,svc,pvc,ingress

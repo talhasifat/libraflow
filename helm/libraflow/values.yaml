@@ -1,0 +1,91 @@
+environment: dev
+
+appImages:
+  registry: docker.io
+  # A render-only default. Supply the imported commit tag or a registry digest.
+  tag: dev-preflight
+  pullPolicy: Never
+imagePullSecrets: []
+
+config:
+  clusterDomain: cluster.local
+  corsOrigins: ""
+  logLevel: info
+  jwtIssuer: libraflow
+  jwtAudience: libraflow-web
+  jwtExpirationMinutes: 30
+  maxActiveLoans: 3
+  loanDurationDays: 14
+  httpTimeoutSeconds: 3
+
+existingSecrets:
+  jwtPublic: libraflow-jwt-public
+  user-service: libraflow-user-service-secret
+  book-service: libraflow-book-service-secret
+  loan-service: libraflow-loan-service-secret
+  notification-service: libraflow-notification-service-secret
+  postgres: libraflow-postgres-secret
+  mongodb: libraflow-mongodb-secret
+  rabbitmq: libraflow-rabbitmq-secret
+secretRevision: "1"
+
+ingress:
+  enabled: true
+  className: traefik
+  host: ""
+  tlsSecretName: ""
+
+storage:
+  className: local-path
+
+applications:
+  frontend:
+    replicas: 1
+    image: {repository: libraflow/frontend}
+    resources:
+      requests: {cpu: 25m, memory: 32Mi}
+      limits: {cpu: 200m, memory: 96Mi}
+  user-service:
+    replicas: 1
+    image: {repository: libraflow/user-service}
+    resources:
+      requests: {cpu: 75m, memory: 96Mi}
+      limits: {cpu: 400m, memory: 256Mi}
+  book-service:
+    replicas: 1
+    image: {repository: libraflow/book-service}
+    resources:
+      requests: {cpu: 75m, memory: 96Mi}
+      limits: {cpu: 400m, memory: 256Mi}
+  loan-service:
+    replicas: 1
+    image: {repository: libraflow/loan-service}
+    resources:
+      requests: {cpu: 100m, memory: 128Mi}
+      limits: {cpu: 500m, memory: 320Mi}
+  notification-service:
+    replicas: 1
+    image: {repository: libraflow/notification-service}
+    resources:
+      requests: {cpu: 75m, memory: 96Mi}
+      limits: {cpu: 350m, memory: 256Mi}
+
+stores:
+  postgres:
+    image: {registry: docker.io, repository: library/postgres, tag: 17-alpine}
+    storageSize: 3Gi
+    resources:
+      requests: {cpu: 100m, memory: 160Mi}
+      limits: {cpu: 500m, memory: 384Mi}
+  mongodb:
+    image: {registry: docker.io, repository: library/mongo, tag: "8.0"}
+    storageSize: 3Gi
+    resources:
+      requests: {cpu: 150m, memory: 384Mi}
+      limits: {cpu: 650m, memory: 768Mi}
+  rabbitmq:
+    image: {registry: docker.io, repository: library/rabbitmq, tag: 4.2-alpine}
+    storageSize: 2Gi
+    resources:
+      requests: {cpu: 100m, memory: 256Mi}
+      limits: {cpu: 500m, memory: 512Mi}
