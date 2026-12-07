@@ -1,0 +1,166 @@
+{{- $root := . -}}
+{{- $components := fromYaml `
+postgres:
+  port: 5432
+  portName: postgres
+  dataPath: /var/lib/postgresql/data
+  secrets: [POSTGRES_PASSWORD, LIBRA_USERS_DB_PASSWORD, LIBRA_LOANS_DB_PASSWORD]
+  initFile: init-postgres.sql
+  initEntry: 01-libraflow.sql
+mongodb:
+  port: 27017
+  portName: mongodb
+  dataPath: /data/db
+  secrets: [MONGO_INITDB_ROOT_PASSWORD, LIBRA_BOOKS_DB_PASSWORD, LIBRA_NOTIFICATIONS_DB_PASSWORD]
+  initFile: init-mongo.js
+  initEntry: 01-libraflow.js
+rabbitmq:
+  port: 5672
+  portName: amqp
+  dataPath: /var/lib/rabbitmq
+  secrets: [RABBITMQ_DEFAULT_PASS]
+` -}}
+{{- range $component, $spec := $components }}
+{{- $settings := index $root.Values.stores $component -}}
+{{- $ctx := dict "root" $root "component" $component "port" $spec.port "portName" $spec.portName -}}
+{{- $name := include "libraflow.name" $ctx -}}
+{{- $image := include "libraflow.image" (dict "image" $settings.image "defaults" dict) -}}
+{{- $config := dict -}}
+{{- if eq $component "postgres" -}}
+{{- $_ := set $config "PGDATA" (printf "%s/pgdata" $spec.dataPath) -}}
+{{- else if eq $component "mongodb" -}}
+{{- $_ := set $config "MONGO_INITDB_ROOT_USERNAME" "admin" -}}
+{{- else -}}
+{{- $_ := set $config "RABBITMQ_DEFAULT_USER" "libraflow" -}}
+{{- end }}
+---
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: {{ $name }}-config
+  labels:
+    {{- include "libraflow.labels" $ctx | nindent 4 }}
+data:
+  {{- range $key, $value := $config }}
+  {{ $key }}: {{ $value | quote }}
+  {{- end }}
+  {{- if $spec.initFile }}
+  {{ $spec.initEntry }}: |
+    {{- required (printf "Include files/%s in the chart" $spec.initFile) ($root.Files.Get (printf "files/%s" $spec.initFile)) | nindent 4 }}
+  {{- end }}
+---
+{{ include "libraflow.portService" $ctx }}
+---
+{{ include "libraflow.portService" (merge (dict "headless" true) $ctx) }}
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: {{ $name }}-data
+  labels:
+    {{- include "libraflow.labels" $ctx | nindent 4 }}
+  annotations:
+    helm.sh/resource-policy: keep
+spec:
+  accessModes: ["ReadWriteOnce"]
+  storageClassName: {{ $root.Values.storage.className | quote }}
+  resources:
+    requests:
+      storage: {{ $settings.storageSize | quote }}
+---
+apiVersion: apps/v1
+kind: StatefulSet
+metadata:
+  name: {{ $name }}
+  labels:
+    {{- include "libraflow.labels" $ctx | nindent 4 }}
+spec:
+  serviceName: {{ $name }}-headless
+  replicas: 1
+  selector:
+    matchLabels:
+      {{- include "libraflow.selectorLabels" $ctx | nindent 6 }}
+  template:
+    metadata:
+      labels:
+        {{- include "libraflow.labels" $ctx | nindent 8 }}
+      annotations:
+        checksum/config: {{ toJson $config | sha256sum }}
+    spec:
+      automountServiceAccountToken: false
+      terminationGracePeriodSeconds: 60
+      securityContext:
+        seccompProfile:
+          type: RuntimeDefault
+      {{- with $root.Values.imagePullSecrets }}
+      imagePullSecrets:
+        {{- range . }}
+        - name: {{ . | quote }}
+        {{- end }}
+      {{- end }}
+      containers:
+        - name: {{ $component }}
+          image: {{ $image | quote }}
+          imagePullPolicy: IfNotPresent
+          ports:
+            - name: {{ $spec.portName }}
+              containerPort: {{ int $spec.port }}
+          env:
+            {{- range $key, $_ := $config }}
+            - name: {{ $key }}
+              valueFrom:
+                configMapKeyRef:
+                  name: {{ $name }}-config
+                  key: {{ $key }}
+            {{- end }}
+            {{- include "libraflow.secretEnv" (dict "name" (index $root.Values.existingSecrets $component) "keys" $spec.secrets) | nindent 12 }}
+            {{- if eq $component "rabbitmq" }}
+            - name: POD_NAME
+              valueFrom:
+                fieldRef:
+                  fieldPath: metadata.name
+            - name: RABBITMQ_NODENAME
+              value: "rabbit@$(POD_NAME)"
+            {{- end }}
+          volumeMounts:
+            - name: data
+              mountPath: {{ $spec.dataPath }}
+            {{- if $spec.initFile }}
+            - name: init
+              mountPath: /docker-entrypoint-initdb.d
+              readOnly: true
+            {{- end }}
+          startupProbe:
+            tcpSocket: {port: {{ $spec.portName }}}
+            periodSeconds: 5
+            failureThreshold: 48
+          readinessProbe:
+            {{- if eq $component "postgres" }}
+            exec:
+              command: ["pg_isready", "-h", "127.0.0.1", "-U", "postgres"]
+            {{- else }}
+            tcpSocket: {port: {{ $spec.portName }}}
+            {{- end }}
+            periodSeconds: 5
+            timeoutSeconds: 3
+          livenessProbe:
+            tcpSocket: {port: {{ $spec.portName }}}
+            periodSeconds: 15
+            timeoutSeconds: 3
+          resources:
+            {{- toYaml $settings.resources | nindent 12 }}
+          securityContext:
+            allowPrivilegeEscalation: false
+      volumes:
+        - name: data
+          persistentVolumeClaim:
+            claimName: {{ $name }}-data
+        {{- if $spec.initFile }}
+        - name: init
+          configMap:
+            name: {{ $name }}-config
+            items:
+              - key: {{ $spec.initEntry }}
+                path: {{ $spec.initEntry }}
+        {{- end }}
+{{- end }}

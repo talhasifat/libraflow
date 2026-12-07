@@ -1,0 +1,4 @@
+environment: dev
+
+config:
+  corsOrigins: http://192.168.56.57

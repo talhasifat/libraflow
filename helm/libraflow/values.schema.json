@@ -1,0 +1,405 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "environment",
+    "appImages",
+    "imagePullSecrets",
+    "config",
+    "existingSecrets",
+    "secretRevision",
+    "ingress",
+    "storage",
+    "applications",
+    "stores"
+  ],
+  "properties": {
+    "environment": {
+      "enum": [
+        "dev",
+        "prod"
+      ]
+    },
+    "appImages": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "registry",
+        "tag",
+        "pullPolicy"
+      ],
+      "properties": {
+        "registry": {
+          "anyOf": [
+            {
+              "const": ""
+            },
+            {
+              "type": "string",
+              "pattern": "^(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?(?:\\.[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?)*)(?::[0-9]{1,5})?$",
+              "maxLength": 259
+            }
+          ]
+        },
+        "tag": {
+          "anyOf": [
+            {
+              "const": ""
+            },
+            {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9_][A-Za-z0-9_.-]{0,127}$"
+            }
+          ]
+        },
+        "pullPolicy": {
+          "enum": [
+            "Always",
+            "IfNotPresent",
+            "Never"
+          ]
+        }
+      }
+    },
+    "imagePullSecrets": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "$ref": "#/definitions/dnsSubdomain"
+      }
+    },
+    "config": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "clusterDomain",
+        "corsOrigins",
+        "logLevel",
+        "jwtIssuer",
+        "jwtAudience",
+        "jwtExpirationMinutes",
+        "maxActiveLoans",
+        "loanDurationDays",
+        "httpTimeoutSeconds"
+      ],
+      "properties": {
+        "clusterDomain": {
+          "$ref": "#/definitions/dnsSubdomain"
+        },
+        "corsOrigins": {
+          "type": "string"
+        },
+        "logLevel": {
+          "enum": [
+            "debug",
+            "info",
+            "warn",
+            "error"
+          ]
+        },
+        "jwtIssuer": {
+          "type": "string",
+          "minLength": 1
+        },
+        "jwtAudience": {
+          "type": "string",
+          "minLength": 1
+        },
+        "jwtExpirationMinutes": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 1440
+        },
+        "maxActiveLoans": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 100
+        },
+        "loanDurationDays": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 365
+        },
+        "httpTimeoutSeconds": {
+          "type": "number",
+          "minimum": 0.1,
+          "maximum": 5
+        }
+      }
+    },
+    "existingSecrets": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "jwtPublic",
+        "user-service",
+        "book-service",
+        "loan-service",
+        "notification-service",
+        "postgres",
+        "mongodb",
+        "rabbitmq"
+      ],
+      "properties": {
+        "jwtPublic": {
+          "$ref": "#/definitions/dnsSubdomain"
+        },
+        "user-service": {
+          "$ref": "#/definitions/dnsSubdomain"
+        },
+        "book-service": {
+          "$ref": "#/definitions/dnsSubdomain"
+        },
+        "loan-service": {
+          "$ref": "#/definitions/dnsSubdomain"
+        },
+        "notification-service": {
+          "$ref": "#/definitions/dnsSubdomain"
+        },
+        "postgres": {
+          "$ref": "#/definitions/dnsSubdomain"
+        },
+        "mongodb": {
+          "$ref": "#/definitions/dnsSubdomain"
+        },
+        "rabbitmq": {
+          "$ref": "#/definitions/dnsSubdomain"
+        }
+      }
+    },
+    "secretRevision": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 100
+    },
+    "ingress": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "enabled",
+        "className",
+        "host",
+        "tlsSecretName"
+      ],
+      "properties": {
+        "enabled": {
+          "type": "boolean"
+        },
+        "className": {
+          "$ref": "#/definitions/dnsSubdomain"
+        },
+        "host": {
+          "anyOf": [
+            {
+              "const": ""
+            },
+            {
+              "$ref": "#/definitions/dnsSubdomain"
+            }
+          ]
+        },
+        "tlsSecretName": {
+          "anyOf": [
+            {
+              "const": ""
+            },
+            {
+              "$ref": "#/definitions/dnsSubdomain"
+            }
+          ]
+        }
+      }
+    },
+    "storage": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "className"
+      ],
+      "properties": {
+        "className": {
+          "anyOf": [
+            {
+              "const": ""
+            },
+            {
+              "$ref": "#/definitions/dnsSubdomain"
+            }
+          ]
+        }
+      }
+    },
+    "applications": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "frontend",
+        "user-service",
+        "book-service",
+        "loan-service",
+        "notification-service"
+      ],
+      "properties": {
+        "frontend": {
+          "$ref": "#/definitions/application"
+        },
+        "user-service": {
+          "$ref": "#/definitions/application"
+        },
+        "book-service": {
+          "$ref": "#/definitions/application"
+        },
+        "loan-service": {
+          "$ref": "#/definitions/application"
+        },
+        "notification-service": {
+          "$ref": "#/definitions/application"
+        }
+      }
+    },
+    "stores": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "postgres",
+        "mongodb",
+        "rabbitmq"
+      ],
+      "properties": {
+        "postgres": {
+          "$ref": "#/definitions/store"
+        },
+        "mongodb": {
+          "$ref": "#/definitions/store"
+        },
+        "rabbitmq": {
+          "$ref": "#/definitions/store"
+        }
+      }
+    }
+  },
+  "definitions": {
+    "dnsSubdomain": {
+      "type": "string",
+      "maxLength": 253,
+      "pattern": "^[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?(\\.[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?)*$"
+    },
+    "image": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "repository"
+      ],
+      "properties": {
+        "registry": {
+          "type": "string",
+          "pattern": "^(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?(?:\\.[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?)*)(?::[0-9]{1,5})?$",
+          "maxLength": 259
+        },
+        "repository": {
+          "type": "string",
+          "pattern": "^[a-z0-9]+(?:(?:[._]|__|-+)[a-z0-9]+)*(?:/[a-z0-9]+(?:(?:[._]|__|-+)[a-z0-9]+)*)*$",
+          "maxLength": 255
+        },
+        "tag": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_][A-Za-z0-9_.-]{0,127}$"
+        },
+        "digest": {
+          "type": "string",
+          "pattern": "^sha256:[a-f0-9]{64}$"
+        }
+      }
+    },
+    "resources": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "requests",
+        "limits"
+      ],
+      "properties": {
+        "requests": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "cpu",
+            "memory"
+          ],
+          "properties": {
+            "cpu": {
+              "type": "string",
+              "pattern": "^(?:[0-9]+m|[0-9]+(?:\\.[0-9]+)?)$"
+            },
+            "memory": {
+              "type": "string",
+              "pattern": "^[1-9][0-9]*(?:Ki|Mi|Gi)?$"
+            }
+          }
+        },
+        "limits": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "cpu",
+            "memory"
+          ],
+          "properties": {
+            "cpu": {
+              "type": "string",
+              "pattern": "^(?:[0-9]+m|[0-9]+(?:\\.[0-9]+)?)$"
+            },
+            "memory": {
+              "type": "string",
+              "pattern": "^[1-9][0-9]*(?:Ki|Mi|Gi)?$"
+            }
+          }
+        }
+      }
+    },
+    "application": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "replicas",
+        "image",
+        "resources"
+      ],
+      "properties": {
+        "replicas": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 10
+        },
+        "image": {
+          "$ref": "#/definitions/image"
+        },
+        "resources": {
+          "$ref": "#/definitions/resources"
+        }
+      }
+    },
+    "store": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "image",
+        "storageSize",
+        "resources"
+      ],
+      "properties": {
+        "image": {
+          "$ref": "#/definitions/image"
+        },
+        "storageSize": {
+          "type": "string",
+          "pattern": "^[1-9][0-9]*(?:Mi|Gi|Ti)$"
+        },
+        "resources": {
+          "$ref": "#/definitions/resources"
+        }
+      }
+    }
+  }
+}

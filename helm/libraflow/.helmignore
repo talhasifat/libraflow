@@ -1,0 +1,7 @@
+.git/
+.vagrant/
+.env*
+*.pem
+*.key
+*.local.yaml
+*.tgz
