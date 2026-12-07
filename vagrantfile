@@ -1,0 +1,762 @@
+# -*- mode: ruby -*-
+# vi: set ft=ruby :
+# LibraFlow DEV | Redmine #660714 and #660715
+# Target: Vagrant + VirtualBox, Ubuntu 24.04, dedicated local DEV/CI VM.
+# No external provisioning files, application secrets or AWS keys required.
+# First boot: vagrant up --provider=virtualbox --no-provision
+# Then:       vagrant provision
+# Normal fresh creation: vagrant up --provider=virtualbox
+
+require "ipaddr"
+
+DEV_IP = ENV.fetch("LIBRAFLOW_DEV_IP", "192.168.56.57")
+address = IPAddr.new(DEV_IP)
+
+unless address.ipv4? && address.private? && address.to_s == DEV_IP
+  raise "LIBRAFLOW_DEV_IP must be a private IPv4 address without a CIDR suffix"
+end
+
+Vagrant.configure("2") do |config|
+  # Pin the base box; update deliberately after validating a newer version.
+  config.vm.box = "bento/ubuntu-24.04"
+  config.vm.box_version = "202510.26.0"
+  config.vm.box_check_update = false
+  config.vm.hostname = "libraflow-dev"
+  config.vm.boot_timeout = 600
+  config.ssh.insert_key = true
+
+  # NAT remains available for internet access and Vagrant-managed SSH.
+  # Host-only access is for Jenkins, ingress and the Kubernetes API.
+  # No bridged adapter and no extra host port forwards.
+  config.vm.network "private_network", ip: DEV_IP
+
+  # Avoid VirtualBox Guest Additions/shared-folder mount failures on boot.
+  config.vm.synced_folder ".", "/vagrant", disabled: true
+
+  config.vm.provider "virtualbox" do |vb|
+    vb.name = "libraflow-dev-v2"
+    vb.memory = 8192
+    vb.cpus = Integer(ENV.fetch("LIBRAFLOW_CPUS", "3"))
+    vb.gui = false
+  end
+
+  # ============================================================
+  # Stage 1: Base system and network checks
+  # ============================================================
+
+  config.vm.provision "base", type: "shell", env: {"LIBRAFLOW_DEV_IP" => DEV_IP}, inline: <<~'SHELL'
+    #!/usr/bin/env bash
+    set -Eeuo pipefail
+    trap 'echo "Provisioning failed at line $LINENO (exit $?)" >&2' ERR
+    export DEBIAN_FRONTEND=noninteractive
+
+    echo '=== Base packages and network ==='
+
+    ip -4 -o addr show | awk '{print $4}' | cut -d/ -f1 | grep -Fx "$LIBRAFLOW_DEV_IP" || {
+      echo 'Static IP not present. Check VirtualBox host-only networking.' >&2
+      exit 1
+    }
+
+    apt-get -o Acquire::Retries=3 -o Acquire::http::Timeout=30 -o Acquire::https::Timeout=30 update
+
+    apt-get -o DPkg::Lock::Timeout=180 -o Acquire::Retries=3 install -y --no-install-recommends \
+      ca-certificates curl wget git jq unzip tar gzip gnupg rsync openssh-client \
+      dnsutils iproute2 iptables fontconfig fonts-dejavu-core openjdk-21-jre
+
+    fc-cache -f
+
+    install -d -m 0755 /etc/apt/keyrings
+
+    # Docker and K3s both require IPv4 forwarding.
+    printf 'net.ipv4.ip_forward = 1\n' > /etc/sysctl.d/90-libraflow-forwarding.conf
+    sysctl -p /etc/sysctl.d/90-libraflow-forwarding.conf
+
+    # Warn rather than resize an existing box disk automatically.
+    available=$(df -Pk / | awk 'NR==2 {print $4}')
+
+    if [ "$available" -lt 26214400 ]; then
+      echo 'WARNING: Less than 25 GiB free on root disk. Images, scans and Jenkins builds may fill it.' >&2
+    fi
+
+    free -h
+    df -h /
+    java -version
+    git --version
+  SHELL
+
+  # ============================================================
+  # Stage 2: Docker Engine, Buildx and Compose
+  # ============================================================
+
+  config.vm.provision "docker", type: "shell", inline: <<~'SHELL'
+    #!/usr/bin/env bash
+    set -Eeuo pipefail
+    trap 'echo "Provisioning failed at line $LINENO (exit $?)" >&2' ERR
+    export DEBIAN_FRONTEND=noninteractive
+
+    echo '=== Docker Engine, Buildx and Compose ==='
+
+    # Official signed Docker APT repository for Ubuntu Noble.
+    curl -fsSL --retry 3 --connect-timeout 15 --max-time 120 \
+      https://download.docker.com/linux/ubuntu/gpg -o /etc/apt/keyrings/docker.asc
+
+    chmod 0644 /etc/apt/keyrings/docker.asc
+
+    . /etc/os-release
+    codename="${UBUNTU_CODENAME:-$VERSION_CODENAME}"
+
+    cat > /etc/apt/sources.list.d/docker.sources <<EOF
+    Types: deb
+    URIs: https://download.docker.com/linux/ubuntu
+    Suites: $codename
+    Components: stable
+    Architectures: $(dpkg --print-architecture)
+    Signed-By: /etc/apt/keyrings/docker.asc
+    EOF
+
+    # Do not automatically remove an existing engine or its data.
+    for pkg in docker.io docker-compose docker-compose-v2 docker-doc podman-docker containerd runc; do
+      if dpkg-query -W -f='${Status}' "$pkg" 2>/dev/null | grep -q 'install ok installed'; then
+        echo "Conflicting package: $pkg. Review before migrating Docker; no packages removed." >&2
+        exit 1
+      fi
+    done
+
+    apt-get -o Acquire::Retries=3 update
+
+    apt-get -o DPkg::Lock::Timeout=180 -o Acquire::Retries=3 install -y \
+      docker-ce docker-ce-cli containerd.io docker-buildx-plugin docker-compose-plugin
+
+    install -d -m 0755 /etc/docker
+
+    if [ ! -e /etc/docker/daemon.json ]; then
+      # Limit build-container logs without overwriting existing configuration.
+      cat > /etc/docker/daemon.json <<'EOF'
+    {"log-driver":"local","log-opts":{"max-size":"10m","max-file":"3"}}
+    EOF
+
+      systemctl restart docker
+    fi
+
+    systemctl enable --now docker
+
+    # Docker group is root-equivalent. Dedicated, trusted DEV use only.
+    usermod -aG docker vagrant
+
+    docker version
+    docker buildx version
+    docker compose version
+  SHELL
+
+  # ============================================================
+  # Stage 3: K3s Kubernetes
+  # ============================================================
+
+  config.vm.provision "k3s", type: "shell", env: {"LIBRAFLOW_DEV_IP" => DEV_IP}, inline: <<~'SHELL'
+    #!/usr/bin/env bash
+    set -Eeuo pipefail
+    trap 'echo "Provisioning failed at line $LINENO (exit $?)" >&2' ERR
+
+    echo '=== K3s Kubernetes ==='
+
+    K3S_VERSION='v1.35.10+k3s1'
+
+    install -d -m 0755 /etc/rancher/k3s
+
+    # Only trusted Vagrant operators can read the admin kubeconfig.
+    groupadd -f libraflow-kube-admin
+    usermod -aG libraflow-kube-admin vagrant
+
+    # K3s uses this configuration on every restart.
+    cat > /etc/rancher/k3s/config.yaml <<EOF
+    node-ip: "$LIBRAFLOW_DEV_IP"
+    tls-san:
+      - "$LIBRAFLOW_DEV_IP"
+    write-kubeconfig-mode: "0640"
+    write-kubeconfig-group: "libraflow-kube-admin"
+    EOF
+
+    # Correct configuration ownership and permissions.
+    chown root:libraflow-kube-admin /etc/rancher/k3s/config.yaml
+    chmod 0640 /etc/rancher/k3s/config.yaml
+
+    installer=$(mktemp)
+    trap 'rm -f "$installer"' EXIT
+
+    curl -fsSL --retry 3 --connect-timeout 15 --max-time 120 https://get.k3s.io -o "$installer"
+
+    # Upstream installer checks the downloaded K3s binary checksum.
+    INSTALL_K3S_VERSION="$K3S_VERSION" INSTALL_K3S_EXEC=server sh "$installer"
+
+    systemctl enable k3s
+
+    # Apply configuration even if the installer considers the service unchanged.
+    systemctl restart k3s
+
+    timeout 300 bash -c 'until k3s kubectl get --raw=/readyz >/dev/null 2>&1; do sleep 5; done'
+
+    k3s kubectl wait --for=condition=Ready nodes --all --timeout=180s
+
+    # Reuse the live kubeconfig rather than a stale certificate copy.
+    install -d -m 0700 -o vagrant -g vagrant /home/vagrant/.kube
+
+    # Preserve a pre-existing regular kubeconfig in a private backup.
+    if [ -f /home/vagrant/.kube/config ] && [ ! -L /home/vagrant/.kube/config ]; then
+      if [ ! -e /home/vagrant/.kube/config.before-libraflow ] && [ ! -L /home/vagrant/.kube/config.before-libraflow ]; then
+        runuser -u vagrant -- cp -p -- /home/vagrant/.kube/config /home/vagrant/.kube/config.before-libraflow
+        runuser -u vagrant -- chmod 0600 /home/vagrant/.kube/config.before-libraflow
+      fi
+    fi
+
+    runuser -u vagrant -- ln -sfnT -- /etc/rancher/k3s/k3s.yaml /home/vagrant/.kube/config
+
+    # Root-owned shell conveniences for the trusted DEV operator.
+    cat > /etc/profile.d/libraflow-kubeconfig.sh <<'EOF'
+    if [ "$(id -un)" = vagrant ]; then
+      export KUBECONFIG="${KUBECONFIG:-/etc/rancher/k3s/k3s.yaml}"
+
+      k3s() {
+        case "${1:-}" in
+          ctr|crictl|certificate|token|etcd-snapshot|secrets-encrypt)
+            /usr/bin/sudo -n /usr/local/bin/k3s "$@" ;;
+          *)
+            /usr/local/bin/k3s "$@" ;;
+        esac
+      }
+
+      k3s_restart() { /usr/bin/sudo -n /usr/bin/systemctl restart k3s; }
+      k3s_start() { /usr/bin/sudo -n /usr/bin/systemctl start k3s; }
+      k3s_stop() { /usr/bin/sudo -n /usr/bin/systemctl stop k3s; }
+      k3s_logs() { /usr/bin/sudo -n /usr/bin/journalctl -u k3s "$@"; }
+      docker_restart() { /usr/bin/sudo -n /usr/bin/systemctl restart docker; }
+      jenkins_restart() { /usr/bin/sudo -n /usr/bin/systemctl restart jenkins; }
+    fi
+    EOF
+
+    chmod 0644 /etc/profile.d/libraflow-kubeconfig.sh
+
+    # Also load conveniences for interactive non-login Bash sessions.
+    runuser -u vagrant -- env HOME=/home/vagrant bash -c '
+      line=". /etc/profile.d/libraflow-kubeconfig.sh"
+      touch "$HOME/.bashrc"
+      grep -Fxq "$line" "$HOME/.bashrc" || printf "\n%s\n" "$line" >> "$HOME/.bashrc"
+    '
+
+    # Verify admin kubeconfig permissions.
+    test "$(stat -c %a /etc/rancher/k3s/k3s.yaml)" = 640
+    test "$(stat -c %G /etc/rancher/k3s/k3s.yaml)" = libraflow-kube-admin
+
+    runuser -u vagrant -- env HOME=/home/vagrant KUBECONFIG=/etc/rancher/k3s/k3s.yaml kubectl get nodes -o wide
+  SHELL
+
+  # ============================================================
+  # Stage 4: Helm 3
+  # ============================================================
+
+  config.vm.provision "helm", type: "shell", inline: <<~'SHELL'
+    #!/usr/bin/env bash
+    set -Eeuo pipefail
+    trap 'echo "Provisioning failed at line $LINENO (exit $?)" >&2' ERR
+
+    echo '=== Helm ==='
+
+    HELM_VERSION='v3.22.1'
+
+    case "$(uname -m)" in
+      x86_64)
+        arch=amd64
+        checksum=896cf63684a42a723d61c980369d6e588330927deb13676ca0d85006dd6da0ea
+        ;;
+      aarch64)
+        arch=arm64
+        checksum=4c29e286b279d170fa048ddfc3e4e83dcd069ca9c52102766ba672d7149e694d
+        ;;
+      *)
+        echo 'Unsupported Helm architecture' >&2
+        exit 1
+        ;;
+    esac
+
+    if ! command -v helm >/dev/null || [ "$(helm version --template='{{.Version}}')" != "$HELM_VERSION" ]; then
+      work=$(mktemp -d)
+      trap 'rm -rf "$work"' EXIT
+
+      archive="helm-${HELM_VERSION}-linux-${arch}.tar.gz"
+
+      curl -fsSL --retry 3 --connect-timeout 15 --max-time 300 \
+        "https://get.helm.sh/$archive" -o "$work/$archive"
+
+      (cd "$work" && printf '%s  %s\n' "$checksum" "$archive" | sha256sum -c -)
+
+      tar -xzf "$work/$archive" -C "$work" "linux-$arch/helm"
+
+      install -m 0755 "$work/linux-$arch/helm" /usr/local/bin/helm
+    fi
+
+    helm version --short
+  SHELL
+
+  # ============================================================
+  # Stage 5: Trivy
+  # ============================================================
+
+  config.vm.provision "trivy", type: "shell", inline: <<~'SHELL'
+    #!/usr/bin/env bash
+    set -Eeuo pipefail
+    trap 'echo "Provisioning failed at line $LINENO (exit $?)" >&2' ERR
+
+    echo '=== Trivy ==='
+
+    TRIVY_VERSION='0.76.2'
+
+    if ! command -v trivy >/dev/null || ! trivy --version | grep -Fxq "Version: $TRIVY_VERSION"; then
+      case "$(uname -m)" in
+        x86_64) arch=64bit ;;
+        aarch64) arch=ARM64 ;;
+        *)
+          echo 'Unsupported Trivy architecture' >&2
+          exit 1
+          ;;
+      esac
+
+      work=$(mktemp -d)
+      trap 'rm -rf "$work"' EXIT
+
+      archive="trivy_${TRIVY_VERSION}_Linux-${arch}.tar.gz"
+      base="https://github.com/aquasecurity/trivy/releases/download/v${TRIVY_VERSION}"
+
+      curl -fsSL --retry 3 --connect-timeout 15 --max-time 300 \
+        "$base/$archive" -o "$work/$archive"
+
+      curl -fsSL --retry 3 --connect-timeout 15 --max-time 120 \
+        "$base/trivy_${TRIVY_VERSION}_checksums.txt" -o "$work/checksums.txt"
+
+      # Fail if the exact archive checksum is absent or mismatched.
+      awk -v file="$archive" '$2 == file || $2 == "*" file {print $1 "  " file}' \
+        "$work/checksums.txt" > "$work/selected.sha256"
+
+      test "$(wc -l < "$work/selected.sha256")" -eq 1
+
+      (cd "$work" && sha256sum -c selected.sha256)
+
+      tar -xzf "$work/$archive" -C "$work" trivy
+
+      install -m 0755 "$work/trivy" /usr/local/bin/trivy
+    fi
+
+    trivy --version
+
+    # The vulnerability database is fetched at first scan.
+  SHELL
+
+  # ============================================================
+  # Stage 6: AWS CLI v2
+  # ============================================================
+
+  config.vm.provision "aws-cli", type: "shell", inline: <<~'SHELL'
+    #!/usr/bin/env bash
+    set -Eeuo pipefail
+    trap 'echo "Provisioning failed at line $LINENO (exit $?)" >&2' ERR
+
+    echo '=== AWS CLI v2 ==='
+
+    if command -v aws >/dev/null && aws --version | grep -q '^aws-cli/2\.'; then
+      aws --version
+      exit 0
+    fi
+
+    case "$(uname -m)" in
+      x86_64) arch=x86_64 ;;
+      aarch64) arch=aarch64 ;;
+      *)
+        echo 'Unsupported AWS CLI architecture' >&2
+        exit 1
+        ;;
+    esac
+
+    work=$(mktemp -d)
+    trap 'rm -rf "$work"' EXIT
+
+    curl -fsSL --retry 3 --connect-timeout 15 --max-time 600 \
+      "https://awscli.amazonaws.com/awscli-exe-linux-${arch}.zip" -o "$work/aws.zip"
+
+    unzip -q "$work/aws.zip" -d "$work"
+
+    if [ -d /usr/local/aws-cli/v2/current ]; then
+      "$work/aws/install" --update
+    else
+      "$work/aws/install"
+    fi
+
+    aws --version
+  SHELL
+
+  # ============================================================
+  # Stage 7: Jenkins LTS
+  # ============================================================
+
+  config.vm.provision "jenkins", type: "shell", env: {"LIBRAFLOW_DEV_IP" => DEV_IP}, inline: <<~'SHELL'
+    #!/usr/bin/env bash
+    set -Eeuo pipefail
+    trap 'echo "Provisioning failed at line $LINENO (exit $?)" >&2' ERR
+    export DEBIAN_FRONTEND=noninteractive
+
+    echo '=== Jenkins LTS ==='
+
+    # Configure Jenkins before installation.
+    install -d -m 0755 /etc/systemd/system/jenkins.service.d
+
+    cat > /etc/systemd/system/jenkins.service.d/libraflow.conf <<EOF
+    [Unit]
+    Wants=network-online.target
+    After=network-online.target docker.service
+    [Service]
+    Environment="JENKINS_PORT=8080"
+    Environment="JENKINS_OPTS=--httpListenAddress=$LIBRAFLOW_DEV_IP"
+    Environment="JAVA_OPTS=-Djava.awt.headless=true -Xms256m -Xmx1024m"
+    RestartSec=10s
+    EOF
+
+    curl -fsSL --retry 3 --connect-timeout 15 --max-time 120 \
+      https://pkg.jenkins.io/debian-stable/jenkins.io-2026.key -o /etc/apt/keyrings/jenkins-keyring.asc
+
+    chmod 0644 /etc/apt/keyrings/jenkins-keyring.asc
+
+    printf 'deb [signed-by=/etc/apt/keyrings/jenkins-keyring.asc] https://pkg.jenkins.io/debian-stable binary/\n' \
+      > /etc/apt/sources.list.d/jenkins.list
+
+    apt-get -o Acquire::Retries=3 update
+
+    apt-get -o DPkg::Lock::Timeout=180 -o Acquire::Retries=3 install -y jenkins
+
+    # Root-equivalent Docker access is only for trusted local DEV/CI jobs.
+    # Do not run untrusted jobs or expose Jenkins publicly.
+    usermod -aG docker jenkins
+
+    systemctl daemon-reload
+    systemctl enable jenkins
+    systemctl reset-failed jenkins
+    systemctl restart jenkins
+
+    # Keep authentication and the setup wizard enabled.
+    timeout 300 bash -c '
+      while :; do
+        code=$(curl -sS -o /dev/null -w "%{http_code}" --connect-timeout 3 --max-time 8 "http://$1:8080/login" 2>/dev/null || true)
+
+        case "$code" in
+          200|302|303|403) exit 0 ;;
+        esac
+
+        sleep 5
+      done
+    ' _ "$LIBRAFLOW_DEV_IP"
+
+    systemctl is-active jenkins
+
+    runuser -u jenkins -- docker version
+
+    echo "Jenkins available at http://$LIBRAFLOW_DEV_IP:8080/"
+  SHELL
+
+  # ============================================================
+  # Stage 8: Operator and Jenkins permissions
+  # ============================================================
+
+  config.vm.provision "permissions", type: "shell", inline: <<~'SHELL'
+    #!/usr/bin/env bash
+    set -Eeuo pipefail
+    trap 'echo "Provisioning failed at line $LINENO (exit $?)" >&2' ERR
+
+    echo '=== DEV operator and Jenkins permissions ==='
+
+    # Vagrant can manage the dedicated DEV VM.
+    # Jenkins does not receive blanket sudo access.
+    work=$(mktemp -d)
+    trap 'rm -rf "$work"' EXIT
+
+    printf 'vagrant ALL=(ALL:ALL) NOPASSWD: ALL\n' > "$work/vagrant-sudoers"
+
+    visudo -cf "$work/vagrant-sudoers"
+
+    install -o root -g root -m 0440 \
+      "$work/vagrant-sudoers" \
+      /etc/sudoers.d/90-libraflow-vagrant
+
+    usermod -aG docker vagrant
+    usermod -aG docker jenkins
+
+    timeout 300 bash -c 'until k3s kubectl get --raw=/readyz >/dev/null 2>&1; do sleep 5; done'
+
+    # Create the DEV namespace and scoped Jenkins deployment identity.
+    k3s kubectl apply -f - <<'YAML'
+    apiVersion: v1
+    kind: Namespace
+    metadata:
+      name: libraflow-dev
+    ---
+    apiVersion: v1
+    kind: ServiceAccount
+    metadata:
+      name: jenkins-deployer
+      namespace: libraflow-dev
+    automountServiceAccountToken: false
+    ---
+    apiVersion: rbac.authorization.k8s.io/v1
+    kind: RoleBinding
+    metadata:
+      name: libraflow-jenkins-deployer
+      namespace: libraflow-dev
+    subjects:
+      - kind: ServiceAccount
+        name: jenkins-deployer
+        namespace: libraflow-dev
+    roleRef:
+      apiGroup: rbac.authorization.k8s.io
+      kind: ClusterRole
+      name: edit
+    YAML
+
+    # Generate a short-lived Jenkins service account token on demand.
+    # No permanent token or admin certificate is stored for Jenkins.
+    cat > "$work/jenkins-token" <<'TOKEN_HELPER'
+    #!/bin/bash
+    set -euo pipefail
+
+    [ "$#" -eq 0 ] || exit 64
+
+    export PATH=/usr/sbin:/usr/bin:/sbin:/bin
+
+    /usr/local/bin/k3s kubectl --kubeconfig=/etc/rancher/k3s/k3s.yaml \
+      -n libraflow-dev create token jenkins-deployer --duration=1h -o json |
+      /usr/bin/jq -e 'select(.status.token and .status.expirationTimestamp) | {apiVersion:"client.authentication.k8s.io/v1",kind:"ExecCredential",status:{token:.status.token,expirationTimestamp:.status.expirationTimestamp}}'
+    TOKEN_HELPER
+
+    /bin/bash -n "$work/jenkins-token"
+
+    install -o root -g root -m 0755 \
+      "$work/jenkins-token" \
+      /usr/local/sbin/libraflow-dev-jenkins-token
+
+    printf '%s\n' 'jenkins ALL=(root) NOPASSWD: /usr/local/sbin/libraflow-dev-jenkins-token ""' > "$work/jenkins-sudoers"
+
+    visudo -cf "$work/jenkins-sudoers"
+
+    install -o root -g root -m 0440 \
+      "$work/jenkins-sudoers" \
+      /etc/sudoers.d/91-libraflow-jenkins
+
+    # Ensure existing Vagrant sudoers file has secure permissions.
+    if [ -f /etc/sudoers.d/vagrant ]; then
+      chown root:root /etc/sudoers.d/vagrant
+      chmod 0440 /etc/sudoers.d/vagrant
+    fi
+
+    visudo -c
+
+    # Build Jenkins kubeconfig using the public cluster CA.
+    ca=$(k3s kubectl --kubeconfig=/etc/rancher/k3s/k3s.yaml config view --raw --minify --flatten -o jsonpath='{.clusters[0].cluster.certificate-authority-data}')
+
+    test -n "$ca"
+
+    install -d -o root -g root -m 0755 /etc/libraflow
+
+    cat > "$work/jenkins-kubeconfig" <<EOF
+    apiVersion: v1
+    kind: Config
+    clusters:
+      - name: libraflow-dev
+        cluster:
+          server: https://127.0.0.1:6443
+          certificate-authority-data: $ca
+    contexts:
+      - name: libraflow-dev
+        context:
+          cluster: libraflow-dev
+          namespace: libraflow-dev
+          user: jenkins-deployer
+    current-context: libraflow-dev
+    users:
+      - name: jenkins-deployer
+        user:
+          exec:
+            apiVersion: client.authentication.k8s.io/v1
+            command: /usr/bin/sudo
+            args:
+              - '-n'
+              - '--'
+              - /usr/local/sbin/libraflow-dev-jenkins-token
+            interactiveMode: Never
+            provideClusterInfo: false
+    EOF
+
+    install -o root -g jenkins -m 0640 \
+      "$work/jenkins-kubeconfig" \
+      /etc/libraflow/jenkins-kubeconfig.yaml
+
+    # Configure kubeconfig for Jenkins jobs.
+    install -d -o root -g root -m 0755 /etc/systemd/system/jenkins.service.d
+
+    cat > /etc/systemd/system/jenkins.service.d/permissions.conf <<'EOF'
+    [Service]
+    Environment="KUBECONFIG=/etc/libraflow/jenkins-kubeconfig.yaml"
+    EOF
+
+    chmod 0644 /etc/systemd/system/jenkins.service.d/permissions.conf
+
+    cat > /etc/profile.d/libraflow-jenkins-kubeconfig.sh <<'EOF'
+    if [ "$(id -un)" = jenkins ]; then
+      export KUBECONFIG="${KUBECONFIG:-/etc/libraflow/jenkins-kubeconfig.yaml}"
+    fi
+    EOF
+
+    chmod 0644 /etc/profile.d/libraflow-jenkins-kubeconfig.sh
+
+    systemctl daemon-reload
+    systemctl restart jenkins
+
+    # Verify DEV operator privileges.
+    runuser -u vagrant -- sudo -n /usr/bin/true
+
+    runuser -u vagrant -- docker info --format '{{.ServerVersion}}'
+
+    runuser -u vagrant -- env HOME=/home/vagrant bash -c '
+      set -e
+      unset KUBECONFIG
+      . /etc/profile.d/libraflow-kubeconfig.sh
+      test "$KUBECONFIG" = /etc/rancher/k3s/k3s.yaml
+      declare -F k3s_restart k3s_start k3s_stop k3s_logs docker_restart jenkins_restart >/dev/null
+
+      kubectl get nodes
+      helm list --all-namespaces
+      k3s ctr -n k8s.io images ls >/dev/null
+      k3s crictl ps >/dev/null
+      k3s_logs -n 1 --no-pager >/dev/null
+    '
+
+    # Jenkins must not directly read the admin kubeconfig.
+    if runuser -u jenkins -- test -r /etc/rancher/k3s/k3s.yaml; then
+      echo 'Unexpected direct Jenkins access to admin kubeconfig.' >&2
+      exit 1
+    fi
+
+    runuser -u jenkins -- docker info --format '{{.ServerVersion}}'
+
+    # Jenkins must not have broad sudo privileges.
+    if runuser -u jenkins -- sudo -n /usr/bin/true >/dev/null 2>&1; then
+      echo 'Unexpected broad Jenkins sudo access; review existing sudoers rules.' >&2
+      exit 1
+    fi
+
+    as_jenkins() {
+      runuser -u jenkins -- env HOME=/var/lib/jenkins KUBECONFIG=/etc/libraflow/jenkins-kubeconfig.yaml "$@"
+    }
+
+    # Verify expected namespace privileges.
+    as_jenkins kubectl auth can-i create deployments -n libraflow-dev
+    as_jenkins kubectl auth can-i create secrets -n libraflow-dev
+    as_jenkins kubectl auth can-i update secrets -n libraflow-dev
+    as_jenkins kubectl auth can-i delete secrets -n libraflow-dev
+    as_jenkins kubectl auth can-i get pods -n libraflow-dev
+
+    # Require an explicit denial. Authentication and API errors also return nonzero.
+    expect_jenkins_denied() {
+      local answer
+      local status=0
+      answer=$(as_jenkins kubectl auth can-i "$@") || status=$?
+      if [ "$status" -ne 1 ] || [ "$answer" != no ]; then
+        echo "Expected Kubernetes to deny Jenkins: $*" >&2
+        return 1
+      fi
+      printf 'Jenkins denied: %s\n' "$*"
+    }
+
+    expect_jenkins_denied create deployments -n kube-system
+    expect_jenkins_denied create clusterrolebindings
+
+    as_jenkins kubectl get pods -n libraflow-dev
+    as_jenkins helm list -n libraflow-dev
+
+    echo 'Operator sudo, K3s runtime, Docker and scoped Jenkins Helm/kubectl checks completed.'
+    echo 'Jenkins kubeconfig: /etc/libraflow/jenkins-kubeconfig.yaml'
+  SHELL
+
+  # ============================================================
+  # Stage 9: Final verification
+  # ============================================================
+
+  config.vm.provision "verify", type: "shell", env: {"LIBRAFLOW_DEV_IP" => DEV_IP}, inline: <<~'SHELL'
+    #!/usr/bin/env bash
+    set -Eeuo pipefail
+    trap 'echo "Provisioning failed at line $LINENO (exit $?)" >&2' ERR
+
+    echo '=== LibraFlow DEV readiness checks ==='
+
+    for service in docker k3s jenkins; do
+      systemctl is-active "$service"
+      systemctl is-enabled "$service"
+    done
+
+    k3s kubectl wait --for=condition=Ready nodes --all --timeout=180s
+
+    # Verify all required Kubernetes system deployments.
+    for deployment in coredns local-path-provisioner metrics-server traefik; do
+      timeout 300 bash -c 'until k3s kubectl -n kube-system get deployment "$1" >/dev/null 2>&1; do sleep 5; done' _ "$deployment"
+
+      k3s kubectl -n kube-system rollout status "deployment/$deployment" --timeout=180s
+    done
+
+    k3s kubectl -n kube-system wait --for=condition=Complete --timeout=180s \
+      job/helm-install-traefik-crd job/helm-install-traefik
+
+    k3s kubectl wait --for=jsonpath='{.status.phase}'=Active --timeout=30s namespace/libraflow-dev
+
+    # Verify DEV operator access.
+    runuser -u vagrant -- env HOME=/home/vagrant KUBECONFIG=/home/vagrant/.kube/config kubectl get nodes -o wide
+
+    runuser -u vagrant -- env HOME=/home/vagrant KUBECONFIG=/home/vagrant/.kube/config helm list --all-namespaces
+
+    # Verify Jenkins access.
+    runuser -u jenkins -- docker info --format '{{.ServerVersion}}'
+
+    runuser -u jenkins -- env HOME=/var/lib/jenkins KUBECONFIG=/etc/libraflow/jenkins-kubeconfig.yaml helm list -n libraflow-dev
+
+    # Verify Jenkins HTTP availability.
+    http_code=$(curl -sS -o /dev/null -w '%{http_code}' --connect-timeout 3 --max-time 10 "http://$LIBRAFLOW_DEV_IP:8080/login")
+
+    case "$http_code" in
+      200|302|303|403) ;;
+      *)
+        echo "Unexpected Jenkins HTTP status: $http_code" >&2
+        exit 1
+        ;;
+    esac
+
+    k3s kubectl get pods -A
+    k3s kubectl get storageclass
+
+    # Record actual installed tool versions.
+    install -d -m 0755 /var/lib/libraflow
+
+    {
+      date -u +'%Y-%m-%dT%H:%M:%SZ'
+      k3s --version
+      helm version --short
+      trivy --version
+      docker version --format '{{.Server.Version}}'
+      docker buildx version
+      docker compose version
+      aws --version
+      git --version
+      java -version 2>&1
+      dpkg-query -W -f='Jenkins ${Version}\n' jenkins
+    } | tee /var/lib/libraflow/tool-versions.txt
+
+    free -h
+    df -h /
+
+    echo 'DEV/CI BASE READY (application and pipeline deployment are separate).'
+    echo "Jenkins: http://$LIBRAFLOW_DEV_IP:8080/"
+    echo "Ingress: http://$LIBRAFLOW_DEV_IP/ (application routes after Helm deployment)"
+    echo 'Version record: /var/lib/libraflow/tool-versions.txt'
+  SHELL
+end
