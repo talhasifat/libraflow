@@ -1,0 +1,55 @@
+resolver ${NGINX_LOCAL_RESOLVERS} valid=10s;
+
+upstream users_api {
+    zone users_api 64k;
+    server ${USER_SERVICE_ADDRESS} resolve;
+}
+
+upstream books_api {
+    zone books_api 64k;
+    server ${BOOK_SERVICE_ADDRESS} resolve;
+}
+
+upstream loans_api {
+    zone loans_api 64k;
+    server ${LOAN_SERVICE_ADDRESS} resolve;
+}
+
+upstream notifications_api {
+    zone notifications_api 64k;
+    server ${NOTIFICATION_SERVICE_ADDRESS} resolve;
+}
+
+server {
+    listen 8080;
+    root /usr/share/nginx/html;
+
+    proxy_set_header Host $http_host;
+    proxy_connect_timeout 5s;
+    proxy_read_timeout 15s;
+    client_max_body_size 64k;
+
+    location ^~ /users-api/api/v1/ {
+        proxy_pass http://users_api/api/v1/;
+    }
+
+    location ^~ /books-api/api/v1/ {
+        proxy_pass http://books_api/api/v1/;
+    }
+
+    location ^~ /loans-api/api/v1/ {
+        proxy_pass http://loans_api/api/v1/;
+    }
+
+    location ^~ /notifications-api/api/v1/ {
+        proxy_pass http://notifications_api/api/v1/;
+    }
+
+    location ~ ^/(users|books|loans|notifications)-api(/|$) {
+        return 404;
+    }
+
+    location / {
+        try_files $uri $uri/ /index.html;
+    }
+}
