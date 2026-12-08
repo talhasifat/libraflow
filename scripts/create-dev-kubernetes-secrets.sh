@@ -60,20 +60,33 @@ if [[ ! -d "$credentials" ]]; then
   trap - EXIT
 fi
 
+
 secret_command() {
   local name=$1
   shift
-  local args=()
+
   if [[ $name == jwt-public ]]; then
-    args+=("--from-file=public.pem=$credentials/public.pem")
+
+    kubectl -n "$namespace" create secret generic "libraflow-$name" \
+      --from-file="public.pem=$credentials/public.pem" "$@"
+
+  elif [[ $name == user-service-secret ]]; then
+
+    kubectl -n "$namespace" create secret generic "libraflow-$name" \
+      --from-env-file="$credentials/$name.env" \
+      --dry-run=client -o json |
+      jq --rawfile pem "$credentials/private.pem" \
+        '.data["private.pem"] = ($pem | @base64)' |
+      kubectl -n "$namespace" create -f - "$@"
+
   else
-    args+=("--from-env-file=$credentials/$name.env")
-    if [[ $name == user-service-secret ]]; then
-      args+=("--from-file=private.pem=$credentials/private.pem")
-    fi
+
+    kubectl -n "$namespace" create secret generic "libraflow-$name" \
+      --from-env-file="$credentials/$name.env" "$@"
+
   fi
-  kubectl -n "$namespace" create secret generic "libraflow-$name" "${args[@]}" "$@"
 }
+
 
 for name in "${secret_names[@]}"; do
   expected=$(secret_command "$name" --dry-run=client -o json | jq -cS .data)
