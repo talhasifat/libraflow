@@ -1,0 +1,7 @@
+aws_account_id            = "<assigned 12-digit AWS account ID>"
+permissions_boundary_arn  = "<verified IAM boundary policy ARN>"
+vpc_cidr                  = "10.60.0.0/16" # Proposed. Confirm with BJIT before use.
+public_subnet_cidr        = "10.60.1.0/24"
+availability_zone         = "us-east-2a"
+enable_office_https       = false
+additional_reserved_cidrs = []

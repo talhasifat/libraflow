@@ -1,0 +1,3 @@
+aws_account_id     = "<assigned 12-digit AWS account ID>"
+state_operator_arn = "<approved IAM user or role ARN>"
+state_bucket_name  = "trainee-30260-libraflow-s3-iac-state"

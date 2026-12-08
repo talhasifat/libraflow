@@ -1,0 +1,2 @@
+aws_account_id = "<assigned 12-digit AWS account ID>"
+aws_region     = "<AWS region selected for LibraFlow>"

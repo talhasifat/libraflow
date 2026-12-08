@@ -1,0 +1,2 @@
+bucket              = "trainee-30260-libraflow-s3-iac-state"
+allowed_account_ids = ["<assigned 12-digit AWS account ID>"]
