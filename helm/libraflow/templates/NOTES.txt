@@ -7,6 +7,9 @@ Open the existing Traefik address for this cluster.
 For local access, use:
   kubectl -n {{ .Release.Namespace }} port-forward svc/{{ .Release.Name }}-frontend 8080:8080
 {{- end }}
+{{- if .Values.ingress.httpProbeEnabled }}
+Use the existing Traefik address at /library.jpg for the office HTTP connectivity check.
+{{- end }}
 
 Check deployment health:
   kubectl -n {{ .Release.Namespace }} get pods,svc,pvc,ingress
