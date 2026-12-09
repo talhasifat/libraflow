@@ -1,0 +1,13 @@
+# December 2026 PROD calendar for #660724. Copy to schedule.tfvars for review.
+prod_operating_schedule = {
+  dates = [
+    "2026-12-10", "2026-12-11",
+    "2026-12-14", "2026-12-15", "2026-12-17", "2026-12-18",
+    "2026-12-21", "2026-12-22", "2026-12-23", "2026-12-24",
+    "2026-12-28", "2026-12-29",
+  ]
+  start_time        = "07:45"
+  stop_time         = "00:00"      # The next calendar date.
+  initial_stop_date = "2026-12-10" # Upcoming midnight for the already-running node.
+  enabled           = false
+}

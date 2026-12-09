@@ -7,7 +7,10 @@ appImages:
   pullPolicy: IfNotPresent
 
 ingress:
-  host: "" # Approved public or restricted-access DNS name.
+  enabled: false # Enable the application route with the approved access settings.
+  httpProbeEnabled: false # Temporary office-only route for the static connectivity check.
+  officeHttpEnabled: false # Full application on web when AWS limits access to the office.
+  host: "" # Approved office application DNS name.
   tlsSecretName: "" # Existing TLS Secret in libraflow-prod.
 
 storage:
