@@ -35,3 +35,18 @@ output "ecr_repositories" {
     }
   }
 }
+
+output "prod_node" {
+  description = "Production instance and storage identifiers for Session Manager and validation. The public IPv4 can change after stop/start."
+  value = {
+    instance_id       = aws_instance.app.id
+    instance_type     = aws_instance.app.instance_type
+    root_volume_id    = aws_instance.app.root_block_device[0].volume_id
+    private_ip        = aws_instance.app.private_ip
+    public_ip         = aws_instance.app.public_ip
+    availability_zone = aws_instance.app.availability_zone
+    namespace         = "libraflow-prod"
+    storage_class     = local.prod_storage_class
+    ecr_registry      = local.prod_registry
+  }
+}

@@ -86,11 +86,17 @@ spec:
 {{- fail "Set ingress.host when using an Ingress TLS Secret" -}}
 {{- end -}}
 {{- if eq .Values.environment "prod" -}}
-{{- if and .Values.ingress.enabled (or (not .Values.ingress.host) (not .Values.ingress.tlsSecretName)) -}}
+{{- if .Values.ingress.officeHttpEnabled -}}
+{{- if or (not .Values.ingress.enabled) .Values.ingress.httpProbeEnabled .Values.ingress.tlsSecretName -}}
+{{- fail "For PROD office HTTP, enable the application Ingress and leave the static probe and TLS Secret unset" -}}
+{{- end -}}
+{{- else if and .Values.ingress.enabled (or (not .Values.ingress.host) (not .Values.ingress.tlsSecretName)) -}}
 {{- fail "Set the PROD ingress.host and ingress.tlsSecretName when Ingress is enabled" -}}
 {{- end -}}
 {{- if eq .Values.appImages.pullPolicy "Never" -}}
 {{- fail "Set a registry-compatible appImages.pullPolicy for PROD" -}}
 {{- end -}}
+{{- else if or .Values.ingress.httpProbeEnabled .Values.ingress.officeHttpEnabled -}}
+{{- fail "The office HTTP options are only available in PROD" -}}
 {{- end -}}
 {{- end -}}

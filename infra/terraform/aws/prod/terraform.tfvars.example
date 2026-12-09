@@ -3,5 +3,10 @@ permissions_boundary_arn  = "<verified IAM boundary policy ARN>"
 vpc_cidr                  = "10.60.0.0/16" # Proposed. Confirm with BJIT before use.
 public_subnet_cidr        = "10.60.1.0/24"
 availability_zone         = "us-east-2a"
+office_cidr_blocks        = [] # Set only after the office public IPv4 range is confirmed.
+enable_office_http        = false
 enable_office_https       = false
 additional_reserved_cidrs = []
+
+# Optional override after verifying a new Canonical Ubuntu Noble AMI in us-east-2.
+# prod_ami_id = "ami-05ae021d2a6f8d5a2"

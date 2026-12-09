@@ -84,8 +84,34 @@ variable "additional_reserved_cidrs" {
   }
 }
 
+variable "office_cidr_blocks" {
+  description = "Approved public IPv4 egress CIDRs of the office network. Use /32 for a single address."
+  type        = set(string)
+  default     = []
+  nullable    = false
+
+  validation {
+    condition = alltrue([
+      for cidr in var.office_cidr_blocks : try(
+        cidrnetmask(cidr) != "" &&
+        cidrhost(cidr, 0) == split("/", cidr)[0] &&
+        tonumber(split("/", cidr)[1]) > 0,
+        false
+      )
+    ])
+    error_message = "Provide canonical IPv4 CIDRs for the approved office ranges. A /0 source is forbidden."
+  }
+}
+
+variable "enable_office_http" {
+  description = "Enable inbound TCP 80 from office_cidr_blocks for the approved HTTP application or connectivity test."
+  type        = bool
+  default     = false
+  nullable    = false
+}
+
 variable "enable_office_https" {
-  description = "Enable inbound TCP 443 from the approved office IP after trusted TLS is configured."
+  description = "Enable inbound TCP 443 from office_cidr_blocks after trusted application TLS is ready."
   type        = bool
   default     = false
   nullable    = false

@@ -3,12 +3,10 @@ locals {
   project_tags = jsondecode(file("${path.module}/../project-tags.json"))
   name_prefix  = "${local.project_tags.Owner}-${local.project_tags.Project}"
 
-  office_cidr      = "119.148.18.62/32"
   k3s_pod_cidr     = "10.42.0.0/16"
   k3s_service_cidr = "10.43.0.0/16"
 
-  reserved_cidrs = setunion(var.additional_reserved_cidrs, toset([
-    local.office_cidr,
+  reserved_cidrs = setunion(var.additional_reserved_cidrs, var.office_cidr_blocks, toset([
     local.k3s_pod_cidr,
     local.k3s_service_cidr,
     "192.168.56.0/24", # Default Vagrant host-only network.
