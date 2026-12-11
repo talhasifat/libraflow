@@ -1,0 +1,40 @@
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata:
+  name: libraflow-loan-export-observer
+  namespace: libraflow-prod
+rules:
+  - apiGroups: [batch]
+    resources: [cronjobs]
+    resourceNames: [libraflow-loan-export]
+    verbs: [get]
+  - apiGroups: [""]
+    resources: [persistentvolumeclaims]
+    resourceNames: [libraflow-loan-export-state]
+    verbs: [get]
+  - apiGroups: [""]
+    resources: [serviceaccounts]
+    resourceNames: [libraflow-loan-export]
+    verbs: [get]
+  - apiGroups: [networking.k8s.io]
+    resources: [networkpolicies]
+    resourceNames: [libraflow-loan-export]
+    verbs: [get]
+  - apiGroups: [""]
+    resources: [configmaps]
+    resourceNames: [libraflow-loan-export-broker-tls]
+    verbs: [get]
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: libraflow-loan-export-observer
+  namespace: libraflow-prod
+subjects:
+  - kind: User
+    name: libraflow-prod-loan-exporter-bjit
+    apiGroup: rbac.authorization.k8s.io
+roleRef:
+  kind: Role
+  name: libraflow-loan-export-observer
+  apiGroup: rbac.authorization.k8s.io

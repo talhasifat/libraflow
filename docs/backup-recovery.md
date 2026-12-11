@@ -1,0 +1,164 @@
+# LibraFlow PROD backup and recovery inputs
+
+Task #660728 produces a timestamped logical backup for the `libraflow` release on EC2 `i-0f1a37f32f9de0575`, namespace `libraflow-prod`. Run it manually during an approved operating window after the daily loan export finishes. At the December 11 inspection Helm revision 4 was deployed, all four claims were bound, and the main, retry, and dead-letter queues were durable and empty. The first approved backup and independent encrypted S3 readback succeeded on December 11. Keep the detailed verification artifacts in the local evidence folder.
+
+## Scope
+
+| Artifact | Capture and validation |
+| --- | --- |
+| `postgres-users_db.dump`, `postgres-loans_db.dump` | Logical custom-format dumps from the existing PostgreSQL container using read-only sessions, low compression, and a 5-second lock wait. `pg_restore --list` checks each archive's table of contents. |
+| `postgres-roles.sql` | Role definitions and memberships from `pg_dumpall --roles-only --no-role-passwords`. Reapply authorized passwords from recovery inputs. |
+| `mongo-books_db.archive.gz`, `mongo-notifications_db.archive.gz` | Authenticated database-specific BSON archives with one collection worker. The admin password stays in a mode-0600 temporary file in the container's memory filesystem and is removed on exit. The collector validates the archive header and complete gzip stream. |
+| `rabbitmq-definitions.json` | Existing vhosts, permissions, durable queues, exchanges, and bindings. User password hashes and runtime parameters are excluded. Unreviewed policies or topology arguments cause an explicit failure. |
+| `exporter-checkpoint.sqlite3` | Online SQLite snapshot of the bound exporter checkpoint, sealed as a single file and validated with `PRAGMA integrity_check`. Includes staged export bytes and run IDs if a date is incomplete. |
+| `recovery.json`, `manifest.json` | Release revision, requested images, runtime image IDs, ConfigMap and Secret references, PVC information, repo and Parameter Store paths, checkpoint status, and per-artifact sizes and SHA-256. |
+
+The archive contains application rows and exporter state. Keep it in protected storage. Share the manifest, verification metadata, and health readings as evidence. Configuration references are recorded without copying kubeconfigs, Kubernetes Secret contents, private keys, or Terraform state into the archive.
+
+## Access and storage
+
+- Use the existing `libraflow` AWS profile and authorized SSM shell. On EC2 use root through the existing administrative channel and the local K3s kubeconfig. The AWS instance role needs no new permissions.
+- The dedicated destination is `s3://trainee-30260-libraflow-s3-backup/prod/libraflow/` in `us-east-2`. The optional Terraform configuration uses the existing protected PROD backend. Review the plan and obtain approval before applying it. The raw data and Terraform state buckets stay dedicated to their existing purposes.
+- The operator profile needs bucket metadata access and scoped `s3:PutObject`, `s3:GetObject`, and `s3:GetObjectVersion` for the backup prefix. `HeadBucket` also requires bucket access such as `s3:ListBucket`. The verifier reads the Block Public Access, ownership, versioning, default encryption, and bucket policy settings. If IAM or BJIT ownership rules deny an action, obtain the approved scoped access before proceeding.
+- Root-only staging and sealed archives live on the existing encrypted EC2 disk at `/var/lib/libraflow/backups/`. The archive limit is 512 MiB with a free-space check before collection. A lock prevents concurrent backups. A temporary collection directory is cleaned up after each attempt. Keep the sealed file until encrypted S3 readback succeeds.
+
+## Local test and Terraform review
+
+Run the backup suite from Windows with the repository Python environment and cached PostgreSQL 17, MongoDB 8, and RabbitMQ 4.2 images in local Docker Desktop. Fixtures use no published TCP ports. S3 signing is tested locally and AWS responses are stubbed.
+
+```powershell
+Set-Location D:\LibraFlow
+$env:LIBRAFLOW_BACKUP_DOCKER_TEST = '1'
+& .\.venv\Scripts\python.exe -B -m pytest -q -p no:cacheprovider scripts/test_prod_backup.py
+```
+
+Use the protected backend and existing enabled schedule inputs when reviewing the optional bucket. Keep `enable_backup_bucket=true` in the approved deployment configuration if the bucket is created. Verify any detected drift and require a plan limited to one bucket, its ownership, Block Public Access, SSE-S3 default encryption, versioning, and TLS policy. Account-specific settings stay with the existing protected Terraform inputs.
+
+```powershell
+$env:AWS_PROFILE = 'libraflow'
+$env:AWS_REGION = 'us-east-2'
+terraform '-chdir=infra/terraform/aws/prod' fmt -check
+terraform '-chdir=infra/terraform/aws/prod' validate
+terraform '-chdir=infra/terraform/aws/prod' plan -input=false -lock=false `
+  '-var-file=schedule.tfvars' '-var=enable_loan_export_iam=true' '-var=enable_backup_bucket=true' `
+  '-out=backup-660728-review.tfplan'
+```
+
+## One approved PROD backup
+
+Open the approved SSM loopback tunnel in one PowerShell tab. Reuse this tunnel for the script transfer and the later upload grant.
+
+```powershell
+aws ssm start-session --profile libraflow --region us-east-2 --target i-0f1a37f32f9de0575 `
+  --document-name AWS-StartPortForwardingSession --parameters 'portNumber=16628,localPortNumber=16628'
+```
+
+Open a normal SSM session in a second tab.
+
+```powershell
+Set-Location D:\LibraFlow
+aws ssm start-session --profile libraflow --region us-east-2 --target i-0f1a37f32f9de0575
+```
+
+In a third PowerShell tab, measure the script and show its exact size and SHA-256. Keep those variables for the transfer.
+
+```powershell
+Set-Location D:\LibraFlow
+$script = Get-Item -LiteralPath .\scripts\prod-backup.py
+$digest = (Get-FileHash -LiteralPath $script.FullName -Algorithm SHA256).Hash.ToLowerInvariant()
+"$($script.Length) $digest"
+```
+
+In the EC2 terminal, start the one-shot script receiver. At its prompt paste the size and SHA-256 from Windows. The receiver listens only on localhost, validates every byte, and writes the source to a root-only directory.
+
+```bash
+sudo -n bash
+umask 077
+stage=$(mktemp -d /run/libraflow-660728.XXXXXXXX)
+printf '%s\n' "$stage"
+read -r -p 'Expected bytes and SHA-256: ' size checksum
+python3 - "$stage" "$size" "$checksum" <<'PY'
+import hashlib, pathlib, re, socket, sys
+
+stage, size, digest = sys.argv[1], int(sys.argv[2]), sys.argv[3]
+if not 0 < size <= 65536 or not re.fullmatch(r"[a-f0-9]{64}", digest):
+    raise SystemExit("Invalid source measurement")
+with socket.socket() as server:
+    server.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, 1)
+    server.bind(("127.0.0.1", 16628))
+    server.listen(1)
+    server.settimeout(60)
+    print("Ready for the verified script transfer", flush=True)
+    connection, _ = server.accept()
+    with connection, connection.makefile("rb") as stream:
+        connection.settimeout(10)
+        source = stream.read(size)
+        if len(source) != size or hashlib.sha256(source).hexdigest() != digest:
+            raise SystemExit("Script integrity check failed")
+        with (pathlib.Path(stage) / "prod-backup.py").open("xb") as output:
+            output.write(source)
+        connection.sendall(f"OK {digest}\n".encode("ascii"))
+PY
+```
+
+Transfer the source from the third PowerShell tab. The sender below uses the existing Python environment and the checksum acknowledgement protocol. It works when Windows policy disables `.ps1` execution.
+
+```powershell
+$env:LIBRAFLOW_BACKUP_SOURCE = $script.FullName
+$env:LIBRAFLOW_BACKUP_SOURCE_SHA = $digest
+@'
+import hashlib, os, pathlib, socket
+source = pathlib.Path(os.environ["LIBRAFLOW_BACKUP_SOURCE"]).read_bytes()
+expected = os.environ["LIBRAFLOW_BACKUP_SOURCE_SHA"]
+if hashlib.sha256(source).hexdigest() != expected:
+    raise SystemExit("Local source checksum changed")
+with socket.create_connection(("127.0.0.1", 16628), timeout=10) as connection:
+    connection.sendall(source)
+    with connection.makefile("rb") as reply:
+        if reply.readline(100) != f"OK {expected}\n".encode("ascii"):
+            raise SystemExit("EC2 did not acknowledge the source checksum")
+print("EC2 acknowledged source SHA-256 " + expected)
+'@ | & .\.venv\Scripts\python.exe -B -
+if ($LASTEXITCODE -ne 0) { throw 'Backup source transfer failed.' }
+```
+
+In EC2 Bash, collect after the hashes match. Check exporter Job status, application pod readiness, and CPU/memory before and after. The script also checks the time window and active export Jobs before expensive reads and before snapshotting the checkpoint.
+
+```bash
+sha256sum "$stage/prod-backup.py"
+k=(kubectl --kubeconfig /etc/rancher/k3s/k3s.yaml -n libraflow-prod)
+"${k[@]}" get deployment,statefulset
+"${k[@]}" top nodes --no-headers
+nice -n 10 python3 "$stage/prod-backup.py" collect
+```
+
+Create the local evidence/660728 directory in PowerShell with New-Item -ItemType Directory -Force evidence/660728. Save the single JSON receipt line printed by `collect` locally as `evidence/660728/prod-archive-receipt.json`. It contains checksum and manifest metadata, and its `archive` property is the sealed filename. Keep the SSM forwarding session open. For a newly versioned bucket, allow 15 minutes from versioning enablement before the first object write. [AWS S3 versioning propagation](https://docs.aws.amazon.com/AmazonS3/latest/API/API_PutBucketVersioning.html)
+
+In the EC2 Bash session, start the upload receiver with the exact archive name from the receipt. This listener accepts one request on loopback and closes within 60 seconds if unused.
+
+```bash
+read -r -p 'Archive name from receipt: ' archive
+python3 "$stage/prod-backup.py" upload "$archive"
+```
+
+In the Windows tab, send the short-lived, length- and checksum-bound PUT permission directly through the tunnel. The URL stays in memory. After the EC2 uploader reports success, stream the stored object version to verify SHA-256 and length, server-side encryption, and bucket controls. Save the result as sanitized evidence.
+
+```powershell
+$receipt = '.\evidence\660728\prod-archive-receipt.json'
+& .\.venv\Scripts\python.exe -B .\scripts\prod-backup.py send-grant $receipt
+if ($LASTEXITCODE -ne 0) { throw 'Upload grant failed.' }
+# Run the following after the EC2 upload reports success.
+$verification = & .\.venv\Scripts\python.exe -B .\scripts\prod-backup.py verify $receipt
+if ($LASTEXITCODE -ne 0) { throw 'Independent S3 verification failed.' }
+$verification | Set-Content -Encoding utf8 -LiteralPath .\evidence\660728\prod-s3-readback.json
+```
+
+If a transfer times out, run `verify` first. A verified object means the original upload succeeded. If S3 confirms no object exists, open a fresh one-time receiver and send a new grant for the same sealed archive. Conditional PUT protects the key from replacement. After verification save the pod and resource readings, close both SSM sessions, and remove only the identified staging script or the exact local archive when approved.
+
+## Recovery and retention
+
+Propose one manual backup per working day after the export, plus a backup before significant schema or deployment changes. Retain 14 days in the private bucket, subject to BJIT approval, cost review, and handover disposition. A recurring schedule and automatic expiry are separate decisions.
+
+Future recovery testing should use an isolated namespace or host with its own credentials and a compatible K3s, Helm, PostgreSQL, MongoDB, and RabbitMQ version. Verify the selected S3 version against the archive receipt and each extracted member against `manifest.json`. Use the recorded chart, image references, and infrastructure configuration. An authorized operator must regenerate or recover Secrets and tokens separately from their protected sources. Review PostgreSQL role SQL against existing bootstrap roles, then restore each custom-format database and compare application counts and relationships. Run `mongorestore` against the isolated destination and compare records and indexes. Recreate RabbitMQ users with isolated credentials before importing definitions. Restore the checkpoint while the isolated exporter is suspended, and validate dates and recorded destination identity before any exporter starts.
+
+Each PostgreSQL dump is consistent for its own database. MongoDB is a standalone server, so its logical archives and the separate PostgreSQL backups do not share a cluster-wide point in time. Use a quiet window for operational backups. RabbitMQ definitions restore topology and permissions but contain no queued or in-flight messages. The PostgreSQL outbox preserves rows, but already-confirmed events require an approved replay procedure and consumer deduplication. The archive does not recover the K3s control plane, a deleted Parameter Store value, historical row versions, or a lost broker queue. Tests validate backup formats and checksums. An isolated end-to-end application restore and RTO/RPO measurements remain separate work.

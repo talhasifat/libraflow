@@ -1,7 +1,7 @@
 # LibraFlow — Master Project Context
 
-Last updated: 2026-12-04 | Week 1, Day 4
-Status: Local Docker and direct Databricks tests passed (user-reported). Day 4 revised planning package and full monthly Redmine plan prepared; submission and lead acceptance unconfirmed. Full S3/job data path remains outstanding.
+Last updated: 2026-12-11 | Week 2, Checkpoint 2
+Status: The operator reported completed capacity and rolling-replacement verification. The scheduled PROD exporter and the first manual off-node backup passed their engineering checks. Isolated application restore and measured RTO/RPO remain pending.
 
 ## 1. Project overview
 - Project: LibraFlow
@@ -210,3 +210,10 @@ Current documents use short numbered sections, requirements/evidence tables, WBS
 
 ## 13. Instructions for future chats
 Read this file and relevant official guidelines at the start of a task. Prefer verified facts to assumptions. Identify gaps explicitly. At the end of substantive work, produce a concise context update with changed facts, decisions, evidence, task status and blockers. Do not claim implementation or verification without evidence. Ask the user to replace the shared master file with the updated version when necessary. Never include credentials or tokens.
+
+## Checkpoint 2 ? Story #660725
+
+- GitHub [PR #9](https://github.com/talhasifat/libraflow/pull/9) merged the prior PROD deployment branch. The Week 2 changes build on [main at 8cfa88d](https://github.com/talhasifat/libraflow/commit/8cfa88d77f497bac862c00e37a9f4131c75b61f6), including the existing planning and architecture folders.
+- Task #660726. The operator reported completed Kubernetes capacity and rolling-replacement verification.
+- Task #660727. The first automatic PROD export of December 10 completed December 11 at 10:30:49 AM Asia/Dhaka. S3 and Databricks matched at 10 records and 3,569 bytes. Validation, safe retry, catch-up, and checkpoint advancement passed. The 25-test exporter suite passed. Windows Databricks OAuth refresh remains a workstation limitation. [Exporter runbook](loan-export.md)
+- Task #660728. The approved private backup bucket and first PROD backup passed the integrity checks. The eight artifacts and independent encrypted S3 readback matched their checksums. Six local backup tests and 13 mocked Terraform tests passed. Backups are manual. A full isolated restore and RTO/RPO measurements remain pending. [Backup runbook](backup-recovery.md)

@@ -39,6 +39,11 @@ spec:
             matchLabels:
               {{- include "libraflow.selectorLabels" (dict "root" $root "component" $source) | nindent 14 }}
         {{- end }}
+        {{- if and (eq $component "postgres") $root.Values.loanExport $root.Values.loanExport.enabled }}
+        - podSelector:
+            matchLabels:
+              {{- include "libraflow.selectorLabels" (dict "root" $root "component" "loan-export") | nindent 14 }}
+        {{- end }}
         {{- end }}
       ports:
         - protocol: TCP

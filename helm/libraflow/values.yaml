@@ -38,6 +38,15 @@ ingress:
 storage:
   className: local-path
 
+loanExport:
+  enabled: false
+  suspend: true
+  firstDate: ""
+  imageDigest: ""
+  roleArn: ""
+  nodePrivateIp: ""
+  databaseSecret: libraflow-loan-export-db
+
 applications:
   frontend:
     replicas: 1
