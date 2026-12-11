@@ -10,3 +10,26 @@ __pycache__/
 *.pem
 *.key
 coverage/
+
+# Local credentials and Terraform artifacts
+/.aws/
+/.kube/
+*.kubeconfig
+.databrickscfg
+credentials.csv
+*_accessKeys.csv
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfvars
+*.tfvars.json
+*.tfplan
+*.tfbackend
+crash.log
+crash.*.log
+
+# Local verification evidence and generated data
+/evidence/660727/
+/evidence/660728/
+libraflow-prod-*.tar
+loans-daily.jsonl
