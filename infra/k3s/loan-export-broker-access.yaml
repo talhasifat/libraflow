@@ -1,0 +1,102 @@
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata:
+  name: libraflow-loan-export-token-reviewer
+rules:
+  - apiGroups: [authentication.k8s.io]
+    resources: [tokenreviews]
+    verbs: [create]
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRoleBinding
+metadata:
+  name: libraflow-loan-export-token-reviewer
+subjects:
+  - kind: User
+    apiGroup: rbac.authorization.k8s.io
+    name: libraflow-loan-export-broker
+roleRef:
+  kind: ClusterRole
+  apiGroup: rbac.authorization.k8s.io
+  name: libraflow-loan-export-token-reviewer
+---
+apiVersion: admissionregistration.k8s.io/v1
+kind: ValidatingAdmissionPolicy
+metadata:
+  name: libraflow-loan-export-identity
+spec:
+  failurePolicy: Fail
+  matchConstraints:
+    resourceRules:
+      - apiGroups: [""]
+        apiVersions: [v1]
+        operations: [CREATE, UPDATE]
+        resources: [pods, pods/ephemeralcontainers]
+      - apiGroups: [batch]
+        apiVersions: [v1]
+        operations: [CREATE, UPDATE]
+        resources: [jobs, cronjobs]
+      - apiGroups: [""]
+        apiVersions: [v1]
+        operations: [CONNECT]
+        resources: [pods/exec, pods/attach, pods/portforward, pods/proxy]
+      - apiGroups: [""]
+        apiVersions: [v1]
+        operations: [CREATE]
+        resources: [serviceaccounts/token]
+  matchConditions:
+    - name: prod-namespace
+      expression: request.namespace == 'libraflow-prod'
+  variables:
+    - name: resource
+      expression: request.resource.resource
+    - name: pod
+      expression: >-
+        variables.resource == 'pods' ? dyn(object).spec :
+        (variables.resource == 'jobs' ? dyn(object).spec.template.spec : dyn(object).spec.jobTemplate.spec.template.spec)
+    - name: exporterAccount
+      expression: has(variables.pod.serviceAccountName) && variables.pod.serviceAccountName == 'libraflow-loan-export'
+    - name: owner
+      expression: >-
+        has(object.metadata.ownerReferences) ?
+        object.metadata.ownerReferences.filter(o, has(o.controller) && o.controller) : []
+    - name: projectAdmin
+      expression: "'system:masters' in request.userInfo.groups || 'libraflow-loan-export-operators' in request.userInfo.groups"
+    - name: mainController
+      expression: request.userInfo.username == 'system:kube-controller-manager'
+    - name: jobController
+      expression: variables.mainController || request.userInfo.username == 'system:serviceaccount:kube-system:job-controller'
+    - name: cronController
+      expression: variables.mainController || request.userInfo.username == 'system:serviceaccount:kube-system:cronjob-controller'
+  validations:
+    - expression: >-
+        request.operation == 'CONNECT' ?
+        (!request.name.startsWith('libraflow-loan-export-') || variables.projectAdmin) :
+        (variables.resource == 'serviceaccounts' ?
+        (request.name != 'libraflow-loan-export' ||
+          (('system:nodes' in request.userInfo.groups || variables.projectAdmin) &&
+          has(dyn(object).spec.boundObjectRef) && dyn(object).spec.boundObjectRef.kind == 'Pod' &&
+          dyn(object).spec.boundObjectRef.name.startsWith('libraflow-loan-export-') &&
+          dyn(object).spec.audiences == ['libraflow-loan-export-credentials'])) :
+        (!variables.exporterAccount || (
+          size(variables.pod.containers) == 1 && variables.pod.containers[0].name == 'loan-export' &&
+          (!has(variables.pod.initContainers) || size(variables.pod.initContainers) == 0) &&
+          (!has(variables.pod.ephemeralContainers) || size(variables.pod.ephemeralContainers) == 0) &&
+          has(variables.pod.automountServiceAccountToken) && !variables.pod.automountServiceAccountToken &&
+          (variables.resource == 'cronjobs' ?
+            (object.metadata.name == 'libraflow-loan-export' && variables.projectAdmin) :
+            (variables.resource == 'jobs' ?
+              (object.metadata.name.startsWith('libraflow-loan-export-') &&
+              (variables.projectAdmin ||
+                (variables.cronController && variables.owner.exists(o, o.kind == 'CronJob' && o.name == 'libraflow-loan-export')) ||
+                (request.operation == 'UPDATE' && variables.jobController))) :
+              (variables.jobController && variables.owner.exists(o, o.kind == 'Job' && o.name.startsWith('libraflow-loan-export-'))))))))
+      message: The loan exporter identity is reserved for authorized LibraFlow jobs.
+---
+apiVersion: admissionregistration.k8s.io/v1
+kind: ValidatingAdmissionPolicyBinding
+metadata:
+  name: libraflow-loan-export-identity
+spec:
+  policyName: libraflow-loan-export-identity
+  validationActions: [Deny]

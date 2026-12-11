@@ -1,0 +1,9 @@
+loanExport:
+  enabled: true
+  suspend: true
+  bucket: trainee-30260-libraflow-s3-data-raw
+  databricksHost: https://dbc-c1a34bef-fdf6.cloud.databricks.com
+  databricksVolume: /Volumes/workspace/default/libraflow_checkpoint1
+  databricksJobId: "1027691409186832"
+  databricksTaskKey: validate_loan_export
+  tokenParameter: /trainee-30260/libraflow/databricks-token

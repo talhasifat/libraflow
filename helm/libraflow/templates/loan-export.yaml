@@ -1,0 +1,170 @@
+{{- $cfg := .Values.loanExport | default dict }}
+{{- if $cfg.enabled }}
+{{- if or (ne .Values.environment "prod") (ne .Release.Name "libraflow") (ne .Release.Namespace "libraflow-prod") }}
+{{- fail "The loan exporter role is scoped to release libraflow in libraflow-prod" }}
+{{- end }}
+{{- $ctx := dict "root" . "component" "loan-export" }}
+{{- $name := include "libraflow.name" $ctx }}
+{{- $role := required "Set the approved loanExport.roleArn" $cfg.roleArn }}
+{{- $brokerIp := required "Set loanExport.nodePrivateIp from the PROD node output" $cfg.nodePrivateIp }}
+{{- if not (regexMatch "^10[.]60[.]1[.]([1-9]|[1-9][0-9]|1[0-9][0-9]|2[0-4][0-9]|25[0-4])$" $brokerIp) }}
+{{- fail "Use the existing PROD node's usable 10.60.1.0/24 interface address" }}
+{{- end }}
+{{- $account := index (splitList ":" $role) 4 }}
+{{- $registry := printf "%s.dkr.ecr.us-east-2.amazonaws.com" $account }}
+{{- if ne $registry .Values.appImages.registry }}
+{{- fail "The exporter role account must match the PROD application ECR registry" }}
+{{- end }}
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: {{ $name }}
+  labels:
+    {{- include "libraflow.labels" $ctx | nindent 4 }}
+automountServiceAccountToken: false
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: {{ $name }}-state
+  labels:
+    {{- include "libraflow.labels" $ctx | nindent 4 }}
+  annotations:
+    helm.sh/resource-policy: keep
+spec:
+  accessModes: [ReadWriteOnce]
+  storageClassName: {{ .Values.storage.className | quote }}
+  resources:
+    requests:
+      storage: 1Gi
+---
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: {{ $name }}
+  labels:
+    {{- include "libraflow.labels" $ctx | nindent 4 }}
+spec:
+  schedule: "30 10 * * 1-5"
+  timeZone: Asia/Dhaka
+  concurrencyPolicy: Forbid
+  startingDeadlineSeconds: 7200
+  suspend: {{ $cfg.suspend }}
+  successfulJobsHistoryLimit: 2
+  failedJobsHistoryLimit: 2
+  jobTemplate:
+    spec:
+      parallelism: 1
+      backoffLimit: 1
+      activeDeadlineSeconds: 1500
+      template:
+        metadata:
+          labels:
+            {{- include "libraflow.selectorLabels" $ctx | nindent 12 }}
+        spec:
+          serviceAccountName: {{ $name }}
+          automountServiceAccountToken: false
+          restartPolicy: Never
+          securityContext:
+            runAsNonRoot: true
+            runAsUser: 10001
+            runAsGroup: 10001
+            fsGroup: 10001
+            seccompProfile:
+              type: RuntimeDefault
+          {{- with .Values.imagePullSecrets }}
+          imagePullSecrets:
+            {{- range . }}
+            - name: {{ . | quote }}
+            {{- end }}
+          {{- end }}
+          containers:
+            - name: loan-export
+              image: {{ printf "%s/%s@%s" $registry (index .Values.applications "loan-service").image.repository (required "Set loanExport.imageDigest" $cfg.imageDigest) | quote }}
+              imagePullPolicy: IfNotPresent
+              args: [catch-up, --scheduled]
+              securityContext:
+                {{- include "libraflow.containerSecurity" . | nindent 16 }}
+                readOnlyRootFilesystem: true
+              resources:
+                requests: {cpu: 25m, memory: 48Mi}
+                limits: {cpu: 200m, memory: 128Mi}
+              env:
+                {{- include "libraflow.secretEnv" (dict "name" $cfg.databaseSecret "keys" (list "DATABASE_URL")) | nindent 16 }}
+                - {name: AWS_REGION, value: us-east-2}
+                - {name: AWS_STS_REGIONAL_ENDPOINTS, value: regional}
+                - {name: AWS_EC2_METADATA_DISABLED, value: "true"}
+                - {name: EXPORT_CREDENTIAL_BROKER_URL, value: {{ printf "https://%s:9443/credentials" $brokerIp | quote }}}
+                - {name: EXPORT_CREDENTIAL_TOKEN_FILE, value: /var/run/secrets/export-broker/token}
+                - {name: EXPORT_CREDENTIAL_CA_FILE, value: /var/run/export-broker-tls/tls.crt}
+                - {name: EXPORT_ACCOUNT_ID, value: {{ $account | quote }}}
+                - {name: EXPORT_BUCKET, value: {{ required "Set loanExport.bucket" $cfg.bucket | quote }}}
+                - {name: EXPORT_STATE_DIR, value: /data/state}
+                - {name: EXPORT_FIRST_DATE, value: {{ required "Set the approved first export date" $cfg.firstDate | quote }}}
+                - {name: DATABRICKS_HOST, value: {{ required "Set loanExport.databricksHost" $cfg.databricksHost | quote }}}
+                - {name: DATABRICKS_VOLUME, value: {{ required "Set loanExport.databricksVolume" $cfg.databricksVolume | quote }}}
+                - {name: DATABRICKS_JOB_ID, value: {{ required "Set loanExport.databricksJobId" $cfg.databricksJobId | quote }}}
+                - {name: DATABRICKS_TASK_KEY, value: {{ required "Set loanExport.databricksTaskKey" $cfg.databricksTaskKey | quote }}}
+                - {name: DATABRICKS_TOKEN_PARAMETER, value: {{ required "Set loanExport.tokenParameter" $cfg.tokenParameter | quote }}}
+              volumeMounts:
+                - {name: checkpoint, mountPath: /data}
+                - {name: broker-identity, mountPath: /var/run/secrets/export-broker, readOnly: true}
+                - {name: broker-tls, mountPath: /var/run/export-broker-tls, readOnly: true}
+          volumes:
+            - name: checkpoint
+              persistentVolumeClaim:
+                claimName: {{ $name }}-state
+            - name: broker-identity
+              projected:
+                defaultMode: 0440
+                sources:
+                  - serviceAccountToken:
+                      audience: libraflow-loan-export-credentials
+                      expirationSeconds: 600
+                      path: token
+            - name: broker-tls
+              configMap:
+                name: libraflow-loan-export-broker-tls
+                items:
+                  - {key: tls.crt, path: tls.crt}
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: {{ $name }}
+  labels:
+    {{- include "libraflow.labels" $ctx | nindent 4 }}
+spec:
+  podSelector:
+    matchLabels:
+      {{- include "libraflow.selectorLabels" $ctx | nindent 6 }}
+  policyTypes: [Ingress, Egress]
+  egress:
+    - to:
+        - namespaceSelector:
+            matchLabels:
+              kubernetes.io/metadata.name: kube-system
+          podSelector:
+            matchLabels:
+              k8s-app: kube-dns
+      ports:
+        - {protocol: UDP, port: 53}
+        - {protocol: TCP, port: 53}
+    - to:
+        - podSelector:
+            matchLabels:
+              {{- include "libraflow.selectorLabels" (dict "root" . "component" "postgres") | nindent 14 }}
+      ports:
+        - {protocol: TCP, port: 5432}
+    - to:
+        - ipBlock:
+            cidr: {{ printf "%s/32" $brokerIp | quote }}
+      ports:
+        - {protocol: TCP, port: 9443}
+    - to:
+        - ipBlock:
+            cidr: 0.0.0.0/0
+            except: [10.0.0.0/8, 100.64.0.0/10, 127.0.0.0/8, 169.254.0.0/16, 172.16.0.0/12, 192.168.0.0/16]
+      ports:
+        - {protocol: TCP, port: 443}
+{{- end }}

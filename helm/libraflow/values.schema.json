@@ -21,6 +21,25 @@
         "prod"
       ]
     },
+    "loanExport": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "enabled": {"type": "boolean"},
+        "suspend": {"type": "boolean"},
+        "firstDate": {"type": "string", "pattern": "^$|^[0-9]{4}-[0-9]{2}-[0-9]{2}$"},
+        "imageDigest": {"type": "string", "pattern": "^$|^sha256:[0-9a-f]{64}$"},
+        "roleArn": {"type": "string", "pattern": "^$|^arn:aws:iam::[0-9]{12}:role/trainee-30260-libraflow-role-loan-export$"},
+        "nodePrivateIp": {"type": "string", "pattern": "^$|^10\\.60\\.1\\.[1-9][0-9]{0,2}$", "maxLength": 15},
+        "databaseSecret": {"$ref": "#/definitions/dnsSubdomain"},
+        "bucket": {"$ref": "#/definitions/dnsSubdomain"},
+        "databricksHost": {"type": "string"},
+        "databricksVolume": {"type": "string"},
+        "databricksJobId": {"type": "string", "pattern": "^[1-9][0-9]*$"},
+        "databricksTaskKey": {"type": "string"},
+        "tokenParameter": {"type": "string"}
+      }
+    },
     "appImages": {
       "type": "object",
       "additionalProperties": false,
@@ -184,6 +203,12 @@
       ],
       "properties": {
         "enabled": {
+          "type": "boolean"
+        },
+        "httpProbeEnabled": {
+          "type": "boolean"
+        },
+        "officeHttpEnabled": {
           "type": "boolean"
         },
         "className": {
