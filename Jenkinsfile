@@ -128,10 +128,13 @@ done < reports/build.list
                 sh '''#!/bin/bash
 set -euo pipefail
 [[ -s reports/build.list ]] || exit 0
-export AWS_PROFILE=libraflow-ci DOCKER_CONFIG
+export AWS_PROFILE=libraflow-ci AWS_CONFIG_FILE=/etc/libraflow/ci/aws-config DOCKER_CONFIG
+export AWS_SHARED_CREDENTIALS_FILE="${CREDENTIALS_DIRECTORY:?}/ECR_AWS_CREDENTIALS"
+unset AWS_ACCESS_KEY_ID AWS_SECRET_ACCESS_KEY AWS_SESSION_TOKEN
+test -r "$AWS_CONFIG_FILE" && test -r "$AWS_SHARED_CREDENTIALS_FILE"
 DOCKER_CONFIG=$(mktemp -d)
 trap 'rm -rf -- "$DOCKER_CONFIG"' EXIT
-test "$(aws sts get-caller-identity --query Account --output text)" = "${REGISTRY%%.*}"
+test "$(aws sts get-caller-identity --query Arn --output text)" = "arn:aws:iam::${REGISTRY%%.*}:user/trainee-30260-libraflow-ci"
 aws ecr get-login-password | docker login --username AWS --password-stdin "$REGISTRY"
 while read -r svc; do
   repo="trainee-30260-libraflow-ecr-$svc"; tag="git-$REVISION"
