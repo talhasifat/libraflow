@@ -1,0 +1,42 @@
+[
+  {
+    "target": "infra/terraform/aws/bootstrap/state.tf",
+    "type": "Misconfigurations",
+    "id": "AWS-0132",
+    "package": null,
+    "severity": "HIGH",
+    "start": 30
+  },
+  {
+    "target": "infra/terraform/aws/modules/s3-raw/main.tf",
+    "type": "Misconfigurations",
+    "id": "AWS-0132",
+    "package": null,
+    "severity": "HIGH",
+    "start": 39
+  },
+  {
+    "target": "infra/terraform/aws/prod/compute.tf",
+    "type": "Misconfigurations",
+    "id": "AWS-0028",
+    "package": null,
+    "severity": "HIGH",
+    "start": 107
+  },
+  {
+    "target": "infra/terraform/aws/prod/compute.tf",
+    "type": "Misconfigurations",
+    "id": "AWS-0130",
+    "package": null,
+    "severity": "HIGH",
+    "start": 107
+  },
+  {
+    "target": "infra/terraform/aws/prod/security.tf",
+    "type": "Misconfigurations",
+    "id": "AWS-0104",
+    "package": null,
+    "severity": "CRITICAL",
+    "start": 29
+  }
+]

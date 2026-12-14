@@ -217,3 +217,7 @@ Read this file and relevant official guidelines at the start of a task. Prefer v
 - Task #660726. The operator reported completed Kubernetes capacity and rolling-replacement verification.
 - Task #660727. The first automatic PROD export of December 10 completed December 11 at 10:30:49 AM Asia/Dhaka. S3 and Databricks matched at 10 records and 3,569 bytes. Validation, safe retry, catch-up, and checkpoint advancement passed. The 25-test exporter suite passed. Windows Databricks OAuth refresh remains a workstation limitation. [Exporter runbook](loan-export.md)
 - Task #660728. The approved private backup bucket and first PROD backup passed the integrity checks. The eight artifacts and independent encrypted S3 readback matched their checksums. Six local backup tests and 13 mocked Terraform tests passed. Backups are manual. A full isolated restore and RTO/RPO measurements remain pending. [Backup runbook](backup-recovery.md)
+
+## Week 3 CI verification, December 14
+
+Operational DEV is libraflow-dev at 192.168.56.57. Native JCasC and the disabled main CI job were verified. Five selector tests and 42 application/exporter tests passed. Trivy blocked the candidate. Private checkout and ECR publishing remain pending. [Task evidence](../evidence/660735/README.md).

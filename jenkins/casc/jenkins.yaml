@@ -1,0 +1,24 @@
+jenkins:
+  systemMessage: "LibraFlow DEV CI - protected main only"
+  numExecutors: 1
+  mode: NORMAL
+  slaveAgentPort: -1
+  securityRealm:
+    local:
+      allowsSignup: false
+      users:
+        - id: "libraflow-ci-admin"
+          password: "${CI_ADMIN_PASSWORD}"
+  authorizationStrategy:
+    globalMatrix:
+      entries:
+        - user:
+            name: "libraflow-ci-admin"
+            permissions: ["Overall/Administer"]
+        - user:
+            name: "admin"
+            permissions: ["Overall/Administer"]
+  crumbIssuer:
+    standard: {}
+jobs:
+  - file: /etc/libraflow/ci/libraflow.groovy
