@@ -107,6 +107,14 @@ locals {
 resource "aws_launch_template" "app" {
   name = "${local.name_prefix}-lt-app-01"
 
+  metadata_options {
+    http_endpoint               = "enabled"
+    http_tokens                 = "required"
+    http_put_response_hop_limit = 1
+    http_protocol_ipv6          = "disabled"
+    instance_metadata_tags      = "disabled"
+  }
+
   tag_specifications {
     resource_type = "network-interface"
     tags          = merge(local.project_tags, { Name = "${local.name_prefix}-eni-app-01" })
