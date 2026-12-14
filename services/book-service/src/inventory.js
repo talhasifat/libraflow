@@ -15,7 +15,7 @@ export async function reserveCopy(books, id, loanId) {
       { $ifNull: ['$reservations', []] },
       [{ loan_id: loanId, reserved_at: '$$NOW', released_at: null, rejected: { $not: [hasCopy] }, book_title: '$title' }],
     ] },
-  } }], { new: true }).select('title is_active available_copies +reservations').lean()
+  } }], { returnDocument: 'after', updatePipeline: true }).select('title is_active available_copies +reservations').lean()
   const current = recorded || await books.findById(id).select('title is_active available_copies +reservations').lean()
   if (!current) throw missingBook()
   const previous = current.reservations?.find(reservation => reservation.loan_id === loanId)
