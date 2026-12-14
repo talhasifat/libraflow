@@ -38,6 +38,16 @@ Environment=CASC_JENKINS_CONFIG=/etc/libraflow/ci/casc
 Environment=SECRETS=/run/credentials/jenkins.service
 LoadCredential=CI_ADMIN_PASSWORD:/etc/libraflow/jenkins-secrets/CI_ADMIN_PASSWORD
 UNIT
+if [[ -e "$secrets/ECR_AWS_CREDENTIALS" ]]; then
+  keyfile="$secrets/ECR_AWS_CREDENTIALS"
+  [[ -f "$keyfile" && ! -L "$keyfile" && -s "$keyfile" ]]
+  [[ $(stat -c '%u:%a' "$keyfile") == 0:600 ]]
+  install -m 0644 "$src/ecr-aws-config" "$config/aws-config"
+  echo 'LoadCredential=ECR_AWS_CREDENTIALS:/etc/libraflow/jenkins-secrets/ECR_AWS_CREDENTIALS' >> "$drop"
+elif [[ -e "$config/publish-ecr" ]]; then
+  echo 'Publishing is enabled but the dedicated CI AWS credential is missing.' >&2
+  exit 1
+fi
 if [[ ! -e $secrets/GITHUB_DEPLOY_KEY ]]; then
   ssh-keygen -q -t ed25519 -N "" -C libraflow-dev-jenkins-read -f "$secrets/GITHUB_DEPLOY_KEY"
 fi
