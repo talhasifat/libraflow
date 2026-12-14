@@ -1,0 +1,12 @@
+credentials:
+  system:
+    domainCredentials:
+      - credentials:
+          - basicSSHUserPrivateKey:
+              scope: GLOBAL
+              id: libraflow-github-read
+              username: git
+              privateKeySource:
+                directEntry:
+                  privateKey: "${GITHUB_DEPLOY_KEY}"
+              description: "Read-only repository deploy key for LibraFlow"

@@ -33,3 +33,8 @@ crash.*.log
 /evidence/660728/
 libraflow-prod-*.tar
 loans-daily.jsonl
+
+# Local CI bindings and transient outputs
+/jenkins/secrets/
+/jenkins/secrets.env
+/reports/

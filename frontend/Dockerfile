@@ -7,7 +7,7 @@ COPY public/ ./public/
 COPY src/ ./src/
 RUN npm run build
 
-FROM nginx/nginx-unprivileged:1.30-alpine-slim@sha256:bb9e3d088ffe714630d4b7bc8f76dd27dd905b24c4436819069555db5fd81e00 AS runtime
+FROM nginx/nginx-unprivileged:1.30-alpine-slim@sha256:2f4941bde3c236817a85477f838e0a327cca4f221a20d01bcd49d5b34153636f AS runtime
 ENV NGINX_ENTRYPOINT_LOCAL_RESOLVERS=1 \
     USER_SERVICE_ADDRESS=user-service:3001 \
     BOOK_SERVICE_ADDRESS=book-service:3002 \

@@ -1,0 +1,29 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Effect": "Allow",
+      "Action": "ecr:GetAuthorizationToken",
+      "Resource": "*"
+    },
+    {
+      "Effect": "Allow",
+      "Action": [
+        "ecr:DescribeRepositories",
+        "ecr:BatchGetImage",
+        "ecr:BatchCheckLayerAvailability",
+        "ecr:InitiateLayerUpload",
+        "ecr:UploadLayerPart",
+        "ecr:CompleteLayerUpload",
+        "ecr:PutImage"
+      ],
+      "Resource": [
+        "arn:aws:ecr:us-east-2:072262450408:repository/trainee-30260-libraflow-ecr-frontend",
+        "arn:aws:ecr:us-east-2:072262450408:repository/trainee-30260-libraflow-ecr-book-service",
+        "arn:aws:ecr:us-east-2:072262450408:repository/trainee-30260-libraflow-ecr-loan-service",
+        "arn:aws:ecr:us-east-2:072262450408:repository/trainee-30260-libraflow-ecr-notification-service",
+        "arn:aws:ecr:us-east-2:072262450408:repository/trainee-30260-libraflow-ecr-user-service"
+      ]
+    }
+  ]
+}
