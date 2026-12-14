@@ -80,7 +80,7 @@ export function createApp(books, settings, check) {
     }
     let book
     try {
-      book = await books.findOneAndUpdate(filter, [{ $set: set }], { new: true }).lean()
+      book = await books.findOneAndUpdate(filter, [{ $set: set }], { returnDocument: 'after', updatePipeline: true }).lean()
     } catch (error) { handleIsbn(error) }
     if (!book) {
       const current = await books.findById(id).select('is_active').lean()
