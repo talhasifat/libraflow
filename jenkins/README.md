@@ -28,7 +28,11 @@ The tracked-source secret gate runs on every checkout. Affected test contexts re
 
 Jenkins scans each selected Dockerfile using Trivy Dockerfile checks. Terraform-only revisions run tracked-source secret checks and skip application builds. If an older candidate is pending, the job preserves its mode-specific baseline until an application run succeeds. Infrastructure management stays outside Jenkins.
 
-The existing BuildKit builder targets a 2 GB cache and a 4 GB free-space floor. Review disk before large runs. Jenkins cleans local candidate tags. ECR uses `git-<full SHA>` and `exporter-git-<full SHA>` in the shared Loan repository. Existing tags must match the tested config ID. `reports/release.jsonl` records the registry manifest digest independently.
+The existing BuildKit builder targets a 2 GB cache and a 4 GB free-space floor. Review disk before large runs. Jenkins cleans local candidate tags. ECR uses `git-<full SHA>` and `exporter-git-<full SHA>` in the shared Loan repository.
+
+Publishing checks the local candidate ID against its archived `.iid`, verifies its source and revision labels, and reads the single-platform manifest descriptor. Docker can report the manifest digest as its image ID. The verifier hashes the exact ECR manifest bytes, compares the result with the registry and local manifest digests, and checks the config digest against local config metadata when available. Each verified row in `reports/release.jsonl` records `digest` (manifest) and `configDigest` separately.
+
+On retry, only an explicit `ImageNotFound` for the requested tag permits a push. A matching immutable tag is verified and reused. A different manifest, even for the same Git revision, stops the run. Leave the existing image intact and investigate the difference. An incomplete run cannot advance the publication baseline.
 
 ## Later release stages
 

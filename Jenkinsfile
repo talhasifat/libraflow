@@ -100,39 +100,13 @@ export AWS_PROFILE=libraflow-ci AWS_CONFIG_FILE=/etc/libraflow/ci/aws-config DOC
 export AWS_SHARED_CREDENTIALS_FILE="${CREDENTIALS_DIRECTORY:?}/ECR_AWS_CREDENTIALS"
 unset AWS_ACCESS_KEY_ID AWS_SECRET_ACCESS_KEY AWS_SESSION_TOKEN
 test -r "$AWS_CONFIG_FILE" && test -r "$AWS_SHARED_CREDENTIALS_FILE"
+umask 077
 DOCKER_CONFIG=$(mktemp -d)
 trap 'rm -rf -- "$DOCKER_CONFIG"' EXIT
+trap 'exit 1' HUP INT TERM
 test "$(aws sts get-caller-identity --query Arn --output text)" = "arn:aws:iam::${REGISTRY%%.*}:user/trainee-30260-libraflow-ci"
 aws ecr get-login-password | docker login --username AWS --password-stdin "$REGISTRY"
-while read -r svc; do
-  repo="trainee-30260-libraflow-ecr-$svc"; tag="git-$REVISION"
-  if [[ $svc == loan-export ]]; then repo=trainee-30260-libraflow-ecr-loan-service; tag="exporter-$tag"; fi
-  test "$(aws ecr describe-repositories --repository-names "$repo" --query 'repositories[0].imageTagMutability' --output text)" = IMMUTABLE
-  ref="$REGISTRY/$repo:$tag"
-  lookup() { aws ecr batch-get-image --repository-name "$repo" --image-ids "imageTag=$tag" --output json; }
-  lookup > reports/lookup.tmp
-  result=$(python3 -c 'import json,sys; a=json.load(sys.stdin); print("found" if a["images"] else a["failures"][0]["failureCode"])' < reports/lookup.tmp)
-  case "$result" in
-    ImageNotFound) docker tag "libraflow-ci/$svc:$REVISION" "$ref"; docker push "$ref";;
-    found) echo "Checking immutable candidate for exact config identity";;
-    *) echo "Unexpected registry lookup result: $result" >&2; exit 1;;
-  esac
-  lookup > reports/lookup.tmp
-  python3 - "$svc" "$ref" <<'PY'
-import json,os,re,sys
-from pathlib import Path
-svc,tag=sys.argv[1:]
-images=json.loads(Path("reports/lookup.tmp").read_text())["images"]
-assert len(images)==1
-image=images[0]
-digest=image["imageId"]["imageDigest"]
-assert re.fullmatch(r"sha256:[0-9a-f]{64}",digest)
-assert json.loads(image["imageManifest"])["config"]["digest"]==Path(f"reports/{svc}.iid").read_text().strip()
-with Path("reports/release.jsonl").open("a") as f:
-    print(json.dumps(dict(commit=os.environ["REVISION"],service=svc,tag=tag,digest=digest)),file=f)
-PY
-  rm -f reports/lookup.tmp
-done < reports/build.list
+python3 -B jenkins/publish.py
 '''
             }
         }
