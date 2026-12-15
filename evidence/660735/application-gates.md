@@ -1,5 +1,15 @@
 # Task #660735 — December 15, 2026 (Asia/Dhaka)
 
+## Current application-only revision
+
+Story #660734 submission — `Simplify Jenkins pipeline to application-only CI`, refs #660735. Pre-push GitHub tips were `2ffa789` on the Story and `9110361` on main. The verified implementation is unchanged since the 16-test run. [Compare the Story with main](https://github.com/talhasifat/libraflow/compare/main...feature/story-660734-automate-checked-service-builds-and-start-business-data-validation-14-dec).
+
+Local follow-up to `2ffa789` on December 15. Operational DEV validated the Jenkinsfile with the native controller and passed Bash syntax checking. The revised suite passed 16 tests in 2.236 seconds. Disposable Git history covered Terraform-only changes with empty and stale baselines, retained pending changes, and subsequent application selection. Stubbed gates exercised dependency, Dockerfile, final image, scanner, secret and test failures. A real offline Trivy probe used embedded checks after a cache miss and reported `DS-0002 HIGH FAIL` for a synthetic root-user Dockerfile. No live job or publication was run.
+
+Jenkins now skips infrastructure execution entirely. Only tracked-source secret scanning includes Terraform files. The remaining sections document the superseded two-gate design and its earlier checks.
+
+## Historical verification
+
 Local candidate in the Story #660734 worktree. Remote `main` at `9b27d28` includes IMDSv2. Remote Story tip `116a0fe` and main both lack local `7909055`. Its three Dockerfile changes remain local. No integrated run or publication of this candidate has occurred.
 
 ## Operational DEV verification
