@@ -28,6 +28,7 @@ test "$(git rev-parse HEAD)" = "$REVISION"
 mkdir reports
 state="$HOME/.local/state/libraflow-main-ci"
 mkdir -p "$state"
+if [[ "$PUBLISH" == true ]]; then python3 -B jenkins/release_state.py preflight; fi
 base=""
 if [[ -s "$state/$PUBLISH" ]]; then read -r base < "$state/$PUBLISH"; fi
 python3 jenkins/affected.py "$REVISION" --base "$base" --previous "$PREVIOUS_SCM" > reports/selection.json
@@ -95,7 +96,10 @@ done < reports/build.list
             steps {
                 sh '''#!/bin/bash
 set -euo pipefail
-[[ -s reports/build.list ]] || exit 0
+if [[ ! -s reports/build.list ]]; then
+  python3 -B jenkins/release_state.py publish
+  exit 0
+fi
 export AWS_PROFILE=libraflow-ci AWS_CONFIG_FILE=/etc/libraflow/ci/aws-config DOCKER_CONFIG
 export AWS_SHARED_CREDENTIALS_FILE="${CREDENTIALS_DIRECTORY:?}/ECR_AWS_CREDENTIALS"
 unset AWS_ACCESS_KEY_ID AWS_SECRET_ACCESS_KEY AWS_SESSION_TOKEN
@@ -106,8 +110,24 @@ trap 'rm -rf -- "$DOCKER_CONFIG"' EXIT
 trap 'exit 1' HUP INT TERM
 test "$(aws sts get-caller-identity --query Arn --output text)" = "arn:aws:iam::${REGISTRY%%.*}:user/trainee-30260-libraflow-ci"
 aws ecr get-login-password | docker login --username AWS --password-stdin "$REGISTRY"
-python3 -B jenkins/publish.py
+python3 -B jenkins/release_state.py publish
 '''
+            }
+        }
+        stage('Generate complete release manifest') {
+            when {
+                expression {
+                    env.PUBLISH == 'true' && currentBuild.currentResult == 'SUCCESS' &&
+                        !fileExists('reports/deferred') && fileExists('reports/release.jsonl')
+                }
+            }
+            steps {
+                sh 'python3 -B jenkins/release_state.py generate'
+            }
+            post {
+                failure {
+                    sh 'python3 -B jenkins/release_state.py manifest-failed'
+                }
             }
         }
     }
@@ -131,14 +151,49 @@ fi
 '''
             script {
                 if (currentBuild.currentResult == 'SUCCESS' && !fileExists('reports/deferred')) {
-                    sh '''set -eu
+                    try {
+                        sh '''set -eu
 state="$HOME/.local/state/libraflow-main-ci"
+if [ "$PUBLISH" = true ]; then
+  python3 -B jenkins/release_state.py finish
+  exit 0
+fi
 printf '%s\\n' "$REVISION" > "$state/$PUBLISH.next"
 mv "$state/$PUBLISH.next" "$state/$PUBLISH"
 '''
+                        if (env.PUBLISH == 'true') {
+                            def access = sh(script: 'python3 -B jenkins/dev_access.py --eligible', returnStdout: true).trim()
+                            if (access == 'eligible') {
+                                stage('DEV access preflight') {
+                                    sh 'python3 -B jenkins/dev_access.py'
+                                }
+                                try {
+                                    stage('Deploy and verify DEV') {
+                                        sh 'python3 -B jenkins/dev_deploy.py'
+                                    }
+                                    stage('DEV business smoke') {
+                                        sh 'python3 -B jenkins/dev_smoke.py'
+                                    }
+                                } catch (deliveryFailure) {
+                                    currentBuild.result = 'FAILURE'
+                                    stage('Recover verified DEV release') {
+                                        sh 'python3 -B jenkins/dev_rollback.py'
+                                    }
+                                    throw deliveryFailure
+                                } finally {
+                                    archiveArtifacts artifacts: 'reports/dev-access.json,reports/dev-deployment/*.json,reports/dev-smoke.json,reports/dev-rollback.json', allowEmptyArchive: false
+                                }
+                            } else if (access != 'skip') {
+                                error('Invalid DEV eligibility result')
+                            }
+                        }
+                    } finally {
+                        deleteDir()
+                    }
+                } else {
+                    deleteDir()
                 }
             }
-            deleteDir()
         }
     }
 }

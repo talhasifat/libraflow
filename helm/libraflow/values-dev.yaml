@@ -1,4 +1,34 @@
 environment: dev
 
+# Verified Build 12 seed. Future releases supply all five digest overrides together.
+appImages:
+  registry: 072262450408.dkr.ecr.us-east-2.amazonaws.com
+  pullPolicy: IfNotPresent
+
+applications:
+  book-service:
+    image:
+      repository: trainee-30260-libraflow-ecr-book-service
+      digest: sha256:55cd9dc7fcc61d9f743f2a68cd338240d2a54c3be344df08bff6bed5a38a9aa9
+  frontend:
+    image:
+      repository: trainee-30260-libraflow-ecr-frontend
+      digest: sha256:892c62d17fe9c1fa2915746c9ce5952368c1926e53fbadfc2cbd648ab0a47e4f
+  loan-service:
+    image:
+      repository: trainee-30260-libraflow-ecr-loan-service
+      digest: sha256:bcbc85b8c3ec64c77360506d74af36ab091d1a349ae7a7174de08c14d70b41ac
+  notification-service:
+    image:
+      repository: trainee-30260-libraflow-ecr-notification-service
+      digest: sha256:e0cc13e35d6924d90cd6a64887e5219d2cbfd83a506d69e7ccb5e6814c9a5c75
+  user-service:
+    image:
+      repository: trainee-30260-libraflow-ecr-user-service
+      digest: sha256:3db13af02f3bb90ba649b60caa3f122bf8baa9e7fccddc147137687a433b2eb1
+
+loanExport:
+  enabled: false
+
 config:
   corsOrigins: http://192.168.56.57

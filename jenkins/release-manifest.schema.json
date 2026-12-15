@@ -1,0 +1,214 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$defs": {
+    "hash": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "commit": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{40}$"
+    },
+    "digest": {
+      "type": "string",
+      "pattern": "^sha256:[0-9a-f]{64}$"
+    },
+    "build": {
+      "type": "object",
+      "required": [
+        "job",
+        "build"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "job": {
+          "const": "libraflow-main-ci"
+        },
+        "build": {
+          "type": "integer",
+          "minimum": 1
+        }
+      }
+    },
+    "component": {
+      "type": "object",
+      "required": [
+        "sourceRevision",
+        "repository",
+        "tag",
+        "manifestDigest",
+        "configDigest",
+        "imageRef",
+        "eligibleEnvironments",
+        "publication",
+        "security"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "sourceRevision": { "$ref": "#/$defs/commit" },
+        "repository": {
+          "type": "string",
+          "pattern": "^trainee-30260-libraflow-ecr-(frontend|user-service|book-service|loan-service|notification-service)$"
+        },
+        "tag": {
+          "type": "string",
+          "pattern": "^(exporter-)?git-[0-9a-f]{40}$"
+        },
+        "manifestDigest": { "$ref": "#/$defs/digest" },
+        "configDigest": { "$ref": "#/$defs/digest" },
+        "imageRef": {
+          "type": "string",
+          "pattern": "^072262450408\\.dkr\\.ecr\\.us-east-2\\.amazonaws\\.com/trainee-30260-libraflow-ecr-[a-z-]+@sha256:[0-9a-f]{64}$"
+        },
+        "eligibleEnvironments": {
+          "enum": [
+            [
+              "DEV",
+              "PROD"
+            ],
+            [
+              "PROD"
+            ]
+          ]
+        },
+        "publication": {
+          "type": "object",
+          "required": [
+            "jenkins",
+            "recordSha256"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "jenkins": { "$ref": "#/$defs/build" },
+            "recordSha256": { "$ref": "#/$defs/hash" }
+          }
+        },
+        "security": {
+          "type": "object",
+          "required": [
+            "gate",
+            "evidenceSha256"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "gate": {
+              "const": "PASSED"
+            },
+            "evidenceSha256": { "$ref": "#/$defs/hash" }
+          }
+        }
+      }
+    }
+  },
+  "type": "object",
+  "required": [
+    "schemaVersion",
+    "candidateRevision",
+    "jenkins",
+    "chart",
+    "configuration",
+    "previousManifestSha256",
+    "changedComponents",
+    "components",
+    "loanExporterPromotion",
+    "verificationSha256"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "schemaVersion": {
+      "const": 1
+    },
+    "candidateRevision": { "$ref": "#/$defs/commit" },
+    "jenkins": { "$ref": "#/$defs/build" },
+    "chart": {
+      "type": "object",
+      "required": [
+        "name",
+        "version",
+        "path",
+        "gitTree"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "const": "libraflow"
+        },
+        "version": {
+          "type": "string",
+          "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+([-+][0-9A-Za-z.+-]+)?$"
+        },
+        "path": {
+          "const": "helm/libraflow"
+        },
+        "gitTree": { "$ref": "#/$defs/commit" }
+      }
+    },
+    "configuration": {
+      "type": "object",
+      "required": [
+        "baseValuesSha256",
+        "devValuesSha256",
+        "prodValuesSha256",
+        "exporterValuesSha256"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "baseValuesSha256": { "$ref": "#/$defs/hash" },
+        "devValuesSha256": { "$ref": "#/$defs/hash" },
+        "prodValuesSha256": { "$ref": "#/$defs/hash" },
+        "exporterValuesSha256": { "$ref": "#/$defs/hash" }
+      }
+    },
+    "previousManifestSha256": {
+      "type": [
+        "null",
+        "string"
+      ],
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "changedComponents": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "enum": [
+          "book-service",
+          "frontend",
+          "loan-export",
+          "loan-service",
+          "notification-service",
+          "user-service"
+        ]
+      }
+    },
+    "components": {
+      "type": "object",
+      "required": [
+        "book-service",
+        "frontend",
+        "loan-export",
+        "loan-service",
+        "notification-service",
+        "user-service"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "book-service": { "$ref": "#/$defs/component" },
+        "frontend": { "$ref": "#/$defs/component" },
+        "loan-export": { "$ref": "#/$defs/component" },
+        "loan-service": { "$ref": "#/$defs/component" },
+        "notification-service": { "$ref": "#/$defs/component" },
+        "user-service": { "$ref": "#/$defs/component" }
+      }
+    },
+    "loanExporterPromotion": {
+      "const": {
+        "eligibleEnvironments": [
+          "PROD"
+        ],
+        "decision": "PENDING_SEPARATE_APPROVAL",
+        "automaticPromotion": false
+      }
+    },
+    "verificationSha256": { "$ref": "#/$defs/hash" }
+  }
+}

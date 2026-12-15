@@ -4,6 +4,7 @@ import unittest
 from pathlib import Path
 
 from affected import TARGETS, plan, select
+from release_state import unchanged
 
 
 class ChangedPaths(unittest.TestCase):
@@ -55,8 +56,17 @@ class ChangedPaths(unittest.TestCase):
                 commit()
                 self.assertEqual(plan(baseline, "HEAD")["build"], ["book-service","frontend","user-service"])
                 previous = git("rev-parse", "HEAD")
+                with self.assertRaisesRegex(ValueError, "skips"):
+                    unchanged(baseline, previous)
+                with self.assertRaisesRegex(ValueError, "divergent"):
+                    unchanged(previous, baseline)
+                with self.assertRaisesRegex(ValueError, "divergent"):
+                    unchanged("0" * 40, previous)
                 Path("main.tf").write_text("fixture")
+                Path("README.md").write_text("documentation only")
                 commit()
+                no_images = git("rev-parse", "HEAD")
+                unchanged(previous, no_images)
                 for base in ["", baseline]:
                     result = plan(base, "HEAD", previous)
                     self.assertTrue(result["deferred"])
@@ -65,5 +75,12 @@ class ChangedPaths(unittest.TestCase):
                 target.write_text("updated")
                 commit()
                 self.assertEqual(plan(baseline, "HEAD")["build"], ["book-service", "frontend", "user-service"])
+                app = git("rev-parse", "HEAD")
+                values = Path("helm/libraflow/values-dev.yaml")
+                values.parent.mkdir(parents=True)
+                values.write_text("replicas: 1")
+                commit()
+                with self.assertRaisesRegex(ValueError, "skips"):
+                    unchanged(app, git("rev-parse", "HEAD"))
             finally:
                 os.chdir(current)
