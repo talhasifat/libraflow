@@ -18,6 +18,7 @@ pipeline {
                 script {
                     def checkoutInfo = checkout scm
                     env.REVISION = checkoutInfo.GIT_COMMIT
+                    env.PREVIOUS_SCM = checkoutInfo.GIT_PREVIOUS_COMMIT ?: ''
                     env.PUBLISH = fileExists('/etc/libraflow/ci/publish-ecr') ? 'true' : 'false'
                 }
                 sh '''#!/bin/bash
@@ -29,7 +30,15 @@ state="$HOME/.local/state/libraflow-main-ci"
 mkdir -p "$state"
 base=""
 if [[ -s "$state/$PUBLISH" ]]; then read -r base < "$state/$PUBLISH"; fi
-python3 jenkins/affected.py "$REVISION" --base "$base" > reports/selection.json
+if [[ ! -f "$state/infra-start" ]]; then
+  printf '%s\\n' "${PREVIOUS_SCM:-}" > "$state/infra-start.next"
+  mv "$state/infra-start.next" "$state/infra-start"
+fi
+read -r infra_base < "$state/infra-start"
+last_pass=''
+if [[ -s "$state/infra-reviewed" ]]; then read -r infra_base < "$state/infra-reviewed"; fi
+if [[ -s "$state/infra-passed" ]]; then read -r last_pass < "$state/infra-passed"; fi
+python3 jenkins/affected.py "$REVISION" --base "$base" --infra-base "$infra_base" --last-pass "$last_pass" > reports/selection.json
 cat reports/selection.json
 python3 - <<'PY'
 import json
@@ -43,12 +52,23 @@ PY
 '''
             }
         }
+        stage('Tracked source secrets') {
+            steps { sh 'bash jenkins/security.sh source' }
+        }
+        stage('Infrastructure validation') {
+            when { expression { fileExists('reports/terraform.required') } }
+            steps {
+                catchError(buildResult: 'FAILURE', stageResult: 'FAILURE', catchInterruptions: false) {
+                    sh 'bash jenkins/infrastructure.sh'
+                }
+            }
+        }
         stage('Tests and configuration') {
             steps {
                 sh '''#!/bin/bash
 set -euo pipefail
-python3 -B -m unittest discover -s jenkins -p test_affected.py
-while read -r svc; do bash jenkins/test-service.sh "$svc"; done < reports/test.list
+python3 -B -m unittest discover -s jenkins -p 'test_*.py'
+bash jenkins/security.sh tests
 if [[ -f reports/helm.required ]]; then
   chart=helm/libraflow
   helm lint "$chart" -f "$chart/values-dev.yaml"
@@ -59,14 +79,6 @@ if [[ -f reports/helm.required ]]; then
   done
   helm lint "$chart" "${opts[@]}"
   helm template libraflow "$chart" -n libraflow-prod "${opts[@]}" >/dev/null
-fi
-if [[ -f reports/terraform.required ]]; then
-  ci_terraform() { docker run --rm --user "$(id -u):$(id -g)" -e HOME=/tmp -v "$PWD:/repo" -w "/repo/$root" hashicorp/terraform:1.16.5 "$@"; }
-  for root in infra/terraform/aws{,/bootstrap,/prod}; do
-    ci_terraform fmt -check
-    ci_terraform init -backend=false -lockfile=readonly -input=false
-    ci_terraform validate
-  done
 fi
 '''
             }
@@ -91,39 +103,11 @@ done < reports/build.list
         }
         stage('Trivy security gate') {
             steps {
-                sh '''#!/bin/bash
-set -euo pipefail
-# Scan the tracked source only. Never archive raw secret matches or source excerpts.
-src=$(mktemp -d)
-trap 'rm -rf -- "$src"' EXIT
-git archive HEAD | tar -x -C "$src"
-trivy image --download-db-only
-trivy version --format json > reports/trivy-version.json
-python3 - <<'PY'
-import datetime as dt,json
-from pathlib import Path
-data=json.loads(Path("reports/trivy-version.json").read_text())
-stamp=dt.datetime.fromisoformat(data["VulnerabilityDB"]["UpdatedAt"].replace("Z","+00:00"))
-age=dt.datetime.now(dt.timezone.utc)-stamp
-if not dt.timedelta(0)<=age<=dt.timedelta(hours=48):raise SystemExit("Trivy DB outside 48-hour freshness window")
-PY
-fmt='{{range .}}{{range .Vulnerabilities}}{{println .VulnerabilityID .Severity}}{{end}}{{range .Secrets}}{{println .RuleID .Severity}}{{end}}{{range .Misconfigurations}}{{println .ID .Severity}}{{end}}{{end}}'
-finding_exit=1
-# Temporary report-only findings for runs with publishing disabled.
-if [[ "$PUBLISH" == false ]]; then finding_exit=0; fi
-args=(--ignorefile /dev/null --format template --template "$fmt")
-trivy fs --exit-code 1 --scanners secret "${args[@]}" --output reports/source-secrets.txt "$src"
-trivy fs --exit-code "$finding_exit" --scanners vuln,misconfig --severity HIGH,CRITICAL "${args[@]}" --output reports/source-security.txt "$src"
-while read -r svc; do
-  trivy image --image-src docker --exit-code 1 --scanners secret --severity HIGH,CRITICAL "${args[@]}" --output "reports/$svc-secrets.txt" "libraflow-ci/$svc:$REVISION"
-  trivy image --image-src docker --exit-code "$finding_exit" --scanners vuln --severity HIGH,CRITICAL "${args[@]}" \
-    --output "reports/$svc-scan.txt" "libraflow-ci/$svc:$REVISION"
-done < reports/build.list
-'''
+                sh 'bash jenkins/security.sh applications'
             }
         }
         stage('Publish immutable candidates') {
-            when { expression { env.PUBLISH == 'true' } }
+            when { expression { env.PUBLISH == 'true' && currentBuild.currentResult == 'SUCCESS' } }
             steps {
                 sh '''#!/bin/bash
 set -euo pipefail

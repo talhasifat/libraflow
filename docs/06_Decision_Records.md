@@ -35,3 +35,11 @@ ADRs 001–015 retain the Dec 3 design decisions. They are selected planning dir
 | 020 | Track final closure without duplicate Epics | Closure Story under W4; separate fifth Epic | Initial proposal: separate closure Epic. Revised on Dec 4 at user direction: include finalization and handover in W4 as Stories W4-S5 and W4-S6, keeping four Epics | CP4 still due Dec 24; W4 closes after handover on Dec 30; preserve any existing IDs and avoid duplicate issues | User-confirmed plan; lead review/live issue updates pending |
 
 **Change policy:** Update ADR when an important trade-off changes; add date, actual evidence and approval instead of rewriting historical decision context. References: H §5; A §§1–5; D §§1–6; R §§2–8; V; user decisions 3–4 Dec; Day 4 reported evidence. See [Technical Specification](05_Technical_Specification_v1.md).
+
+## ADR 007 amendment — Application and infrastructure gates, December 15, 2026
+
+Task #660735 retains one root Jenkinsfile on native DEV Jenkins. JCasC and Job DSL poll protected main. The application path selects six independent contexts, validates affected Helm configuration, checks tracked source for secrets and scans selected dependencies and every candidate image. Publishing requires passing tests, current scanner data, zero secrets and zero unapproved HIGH or CRITICAL vulnerabilities. Immutable Git tags and registry manifest digests identify each candidate. Deployment requires a later approval.
+
+Terraform changes, the publisher policy and the infrastructure checker select a separate validation stage. It runs formatting, backend-free validation and Trivy configuration checks. Mixed revisions run both paths and require both to pass for publication. A reviewed infrastructure failure stays visible and cannot advance infrastructure approval. Later application-only changes can proceed independently. An infrastructure release requires a successful check of its exact inputs and operator authorization. The job has no apply step.
+
+Retain SSE-S3, AWS-managed SecureString encryption and required outbound HTTPS. Track AWS-0132 and AWS-0104 in the infrastructure review. Scope any future image exception to a named approver, CVE, package version, candidate identity, demonstrated lack of a fix and expiry. See the [validation record](../evidence/660735/application-gates.md).
