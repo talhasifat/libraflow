@@ -37,6 +37,35 @@ class Scope(unittest.TestCase):
         self.assertNotIn('terraform', pipeline.lower())
         self.assertIn("!fileExists('reports/deferred')", pipeline)
 
+    def test_release_order_scope_and_test_discovery(self):
+        pipeline = (ROOT / 'Jenkinsfile').read_text()
+        steps = ['release_state.py preflight', 'jenkins/affected.py', 'security.sh applications',
+                 "stage('Publish immutable candidates')", "stage('Generate complete release manifest')",
+                 'release_state.py generate', 'release_state.py manifest-failed',
+                 'archiveArtifacts', 'release_state.py finish', 'dev_access.py --eligible',
+                 "stage('DEV access preflight')", "sh 'python3 -B jenkins/dev_access.py'",
+                 "stage('Deploy and verify DEV')", "sh 'python3 -B jenkins/dev_deploy.py'",
+                 "stage('DEV business smoke')", "sh 'python3 -B jenkins/dev_smoke.py'",
+                 'catch (deliveryFailure)', "currentBuild.result = 'FAILURE'", "stage('Recover verified DEV release')",
+                 "sh 'python3 -B jenkins/dev_rollback.py'", 'throw deliveryFailure',
+                 'reports/dev-deployment/*.json,reports/dev-smoke.json,reports/dev-rollback.json']
+        positions = [pipeline.index(step) for step in steps]
+        self.assertEqual(positions, sorted(positions))
+        self.assertNotIn("accept-recovery", pipeline)
+        self.assertIn("discover -s jenkins -p 'test_*.py'", pipeline)
+        from affected import TARGETS
+        for path in ['Jenkinsfile', 'jenkins/release_manifest.py', 'jenkins/release_state.py',
+                     'jenkins/release-manifest.schema.json', 'jenkins/test_release_manifest.py',
+                     'jenkins/release_files.py', 'jenkins/release_recovery.py',
+                     'jenkins/dev_access.py', 'jenkins/dev_backup.py', 'jenkins/dev_deploy.py',
+                     'scripts/dev/install-ecr-provider.sh', 'jenkins/dev_smoke.py', 'scripts/check-workflow.mjs',
+                     'jenkins/dev_rollback.py', 'jenkins/dev_rollback_drill.py']:
+            self.assertEqual(select([path])['build'], sorted(TARGETS))
+        self.assertIn("access == 'eligible'", pipeline)
+        self.assertNotIn('helm upgrade', pipeline)
+        self.assertNotIn('helm install', pipeline)
+        self.assertEqual(select(['docs/release-manifest.md'])['build'], [])
+
 
 class GateCommands(unittest.TestCase):
     def setUp(self):

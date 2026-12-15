@@ -81,9 +81,15 @@ def verify(image, registry_id, repo, tag, manifest_digest, config_digest):
     return actual_config
 
 
-def publish(service, revision, registry, reports):
+def identity(service, revision):
+    require(service in TARGETS and re.fullmatch(r"[0-9a-f]{40}", revision), "Invalid image identity")
     repo = "trainee-30260-libraflow-ecr-" + ("loan-service" if service == "loan-export" else service)
     tag = ("exporter-git-" if service == "loan-export" else "git-") + revision
+    return repo, tag
+
+
+def publish(service, revision, registry, reports, verified=None):
+    repo, tag = identity(service, revision)
     ref = f"{registry}/{repo}:{tag}"
     iid, manifest, config = local_identity(service, revision, reports)
     repository, = aws("describe-repositories", "--repository-names", repo)["repositories"]
@@ -98,10 +104,13 @@ def publish(service, revision, registry, reports):
     else:
         print(f"Verifying existing immutable tag {ref}", flush=True)
     config = verify(image, registry.split(".")[0], repo, tag, manifest, config)
-    return dict(commit=revision, service=service, tag=ref, digest=manifest, configDigest=config)
+    row = dict(commit=revision, service=service, tag=ref, digest=manifest, configDigest=config)
+    if verified is not None:
+        verified(row, image)
+    return row
 
 
-def main(revision, registry, reports=Path("reports")):
+def main(revision, registry, reports=Path("reports"), verified=None):
     selection = json.loads((reports / "selection.json").read_text())
     services = (reports / "build.list").read_text().splitlines()
     require(re.fullmatch(r"[0-9a-f]{40}", revision) and selection["head"] == revision,
@@ -111,7 +120,7 @@ def main(revision, registry, reports=Path("reports")):
     # Reconstruct the ledger from verified ECR responses on each attempt.
     with (reports / "release.jsonl").open("w") as release:
         for service in services:
-            record = publish(service, revision, registry, reports)
+            record = publish(service, revision, registry, reports, verified)
             print(json.dumps(record), file=release, flush=True)
 
 

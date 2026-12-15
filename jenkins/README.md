@@ -34,6 +34,30 @@ Publishing checks the local candidate ID against its archived `.iid`, verifies i
 
 On retry, only an explicit `ImageNotFound` for the requested tag permits a push. A matching immutable tag is verified and reused. A different manifest, even for the same Git revision, stops the run. Leave the existing image intact and investigate the difference. An incomplete run cannot advance the publication baseline.
 
+## Complete publication manifests (CD-02, local implementation)
+
+The [manifest contract and operator procedure](../docs/release-manifest.md) describe the Build #12 trust anchor and required preparation before merging. No operational state has been seeded. The existing unittest discovery covers manifest, state and publication regressions. CI implementation changes retain the full conservative application gate.
+
+After a verified publication, or a checked Helm-only change in publishing mode, Jenkins generates a six-component candidate and SHA-256 sidecar. The publisher journals selected records under the job's private local state before workspace cleanup. Preflight checks for pending recovery and reconciles a valid interrupted transaction before selection. The success hook coordinates the complete manifest pointer with the existing publishing cursor. Do not erase a pending receipt or bootstrap from an arbitrary image tag.
+
+Keep full Git history available for ancestry and affected-service checks. The commands `release_state.py check` and `recover --build N` are read-only. The latter previews hashes only. Preserve the original Jenkins archive immediately after a generation failure. Exceptional `accept-recovery` requires an independent protected decision and verified archive under the [recovery procedure](../docs/release-manifest.md#exceptional-generation-failure). Never add that command to the job. Hold scheduling during approved maintenance even though individual state operations use filesystem locks.
+
+## DEV access preflight (CD-03)
+
+After successful publication finalization, `dev_access.py --eligible` checks scope and accepted release identity. The pipeline invokes the DEV access stage only for eligible published application or Helm changes. It verifies the trusted five-image DEV subset, exec-based Kubernetes identity, Helm history, authorization and node/provider health. A failure prevents further delivery and preserves the successful publication cursor. The [DEV runbook](../docs/dev-ecr-access.md) covers enrollment, automatic token renewal, recovery and the separately authorized one-time pull drill. The pull key remains outside Jenkins. Never pass publisher credentials to the kubelet.
+
+## DEV delivery (CD-04)
+
+After a successful DEV preflight, `Deploy and verify DEV` invokes [dev_deploy.py](dev_deploy.py) under a delivery lock. It checks accepted release state, renders and compares the release chart, verifies database compatibility and private backups, upgrades only when needed, then checks rollouts, digests, storage and health. Jenkins archives the access receipt and sanitized reports before workspace cleanup. Application backups stay outside the workspace. A failed delivery stops the job without changing the finalized publication. Follow the [DEV runbook](../docs/dev-deployment.md) for recovery and retry. Revision 1 is unhealthy and must not be selected for rollback.
+
+## DEV business verification (CD-05)
+
+Immediately after successful deployment, `DEV business smoke` runs [dev_smoke.py](dev_smoke.py) and archives `reports/dev-smoke.json` before workspace cleanup. It uses the existing [workflow script](../scripts/check-workflow.mjs) and [DEV checks](../docs/dev-deployment.md#business-smoke-tests). A failed check fails delivery. A prior successful receipt cannot authorize a different release. Future promotion must require the successful current run and matching evidence. No promotion stage is enabled.
+
+## DEV recovery (CD-06)
+
+The Jenkinsfile wraps deployment and business smoke in one failure handler. It marks the job failed, invokes [dev_rollback.py](dev_rollback.py), rethrows the delivery failure and archives sanitized reports before cleanup. The handler refuses an unverified target or unrelated Helm revision. Recovery never calls the publisher, changes a CI cursor, reverses migrations or promotes a release. The [operator drill](dev_rollback_drill.py) is excluded from Jenkins. See [recovery safeguards](../docs/dev-deployment.md#automatic-recovery).
+
 ## Later release stages
 
-Extend the successful release record with the complete five-image manifest, previous stable Helm revision, migration compatibility decision and smoke results. Serialize Helm operations, bind a time-limited named approval to that exact record, recheck baseline revision before promotion, and deploy recorded digests over scoped SSM only while PROD is available. Rejection or timeout leaves DEV in place. On failed deployment or smoke, roll back the affected environment and verify health and business behavior. Block further delivery and alert on failed recovery. Helm cannot undo data migrations. Those stages and their operator drills remain pending.
+Reference the published checksum from a separate environment record with the previous stable Helm revision, migration compatibility decision and smoke results. Only the five long-running services are eligible for DEV. The exporter needs separate PROD approval. Serialize Helm operations, bind time-limited named approval to the exact record, recheck the baseline revision before promotion, and deploy approved digests over scoped SSM only while PROD is available. Rejection or timeout leaves DEV in place. Roll back the affected environment on failure and verify health and business behavior. Helm cannot undo data migrations. Those stages and operator drills remain pending.

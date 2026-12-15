@@ -1,0 +1,2 @@
+image-credential-provider-config: /etc/rancher/k3s/ecr-credential-provider.yaml
+image-credential-provider-bin-dir: /usr/local/libexec/libraflow
