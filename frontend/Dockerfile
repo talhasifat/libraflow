@@ -8,6 +8,10 @@ COPY src/ ./src/
 RUN npm run build
 
 FROM nginx/nginx-unprivileged:1.30-alpine-slim@sha256:2f4941bde3c236817a85477f838e0a327cca4f221a20d01bcd49d5b34153636f AS runtime
+USER root
+RUN apk add --no-cache --upgrade \
+        'busybox>=1.37.0-r32' 'busybox-binsh>=1.37.0-r32' 'ssl_client>=1.37.0-r32'
+USER 101:101
 ENV NGINX_ENTRYPOINT_LOCAL_RESOLVERS=1 \
     USER_SERVICE_ADDRESS=user-service:3001 \
     BOOK_SERVICE_ADDRESS=book-service:3002 \
@@ -15,7 +19,6 @@ ENV NGINX_ENTRYPOINT_LOCAL_RESOLVERS=1 \
     NOTIFICATION_SERVICE_ADDRESS=notification-service:3004
 COPY nginx.conf.template /etc/nginx/templates/default.conf.template
 COPY --from=build /app/dist/ /usr/share/nginx/html/
-USER 101:101
 EXPOSE 8080
 HEALTHCHECK --interval=10s --timeout=5s --start-period=10s --retries=5 \
     CMD wget -q -O /dev/null http://127.0.0.1:8080/ || exit 1

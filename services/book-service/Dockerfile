@@ -6,6 +6,11 @@ COPY package.json package-lock.json ./
 RUN npm ci --omit=dev --no-audit --no-fund
 
 FROM base AS runtime
+# npm is only needed for installation. Its bundled tar is not an app dependency.
+RUN apk add --no-cache --upgrade \
+        'busybox>=1.37.0-r31' 'busybox-binsh>=1.37.0-r31' 'ssl_client>=1.37.0-r31' \
+        'libcrypto3>=3.5.10-r0' 'libssl3>=3.5.10-r0' \
+    && rm -rf /usr/local/lib/node_modules/npm /usr/local/bin/npm /usr/local/bin/npx
 WORKDIR /app
 ENV NODE_ENV=production HOST=0.0.0.0 PORT=3002
 COPY package.json ./
