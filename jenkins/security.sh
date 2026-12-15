@@ -42,6 +42,9 @@ scan() {
   if [[ $scanner == vuln ]]; then
     options=(--template "$vuln_format" --severity HIGH,CRITICAL)
   fi
+  if [[ $scanner == misconfig ]]; then
+    options=(--template '{{range .}}{{range .Misconfigurations}}{{println .ID .Severity .Status}}{{end}}{{end}}' --severity HIGH,CRITICAL --misconfig-scanners dockerfile)
+  fi
   trivy "$@" --scanners "$scanner" --exit-code 42 "${common[@]}" "${options[@]}" --output "reports/$report.txt" || {
     status=$?
     if [[ $status != 42 ]]; then exit "$status"; fi
@@ -61,6 +64,10 @@ while read -r service; do
   fi
 done < reports/test.list
 while read -r service; do
+  context="services/$service"
+  if [[ $service == frontend ]]; then context=frontend; fi
+  test -s "$src/$context/Dockerfile"
+  scan "$service-dockerfile" misconfig fs "$src/$context/Dockerfile"
   image="libraflow-ci/$service:$REVISION"
   scan "$service-secrets" secret image --image-src docker "$image"
   scan "$service-scan" vuln image --image-src docker "$image"

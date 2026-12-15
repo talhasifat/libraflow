@@ -30,15 +30,7 @@ state="$HOME/.local/state/libraflow-main-ci"
 mkdir -p "$state"
 base=""
 if [[ -s "$state/$PUBLISH" ]]; then read -r base < "$state/$PUBLISH"; fi
-if [[ ! -f "$state/infra-start" ]]; then
-  printf '%s\\n' "${PREVIOUS_SCM:-}" > "$state/infra-start.next"
-  mv "$state/infra-start.next" "$state/infra-start"
-fi
-read -r infra_base < "$state/infra-start"
-last_pass=''
-if [[ -s "$state/infra-reviewed" ]]; then read -r infra_base < "$state/infra-reviewed"; fi
-if [[ -s "$state/infra-passed" ]]; then read -r last_pass < "$state/infra-passed"; fi
-python3 jenkins/affected.py "$REVISION" --base "$base" --infra-base "$infra_base" --last-pass "$last_pass" > reports/selection.json
+python3 jenkins/affected.py "$REVISION" --base "$base" --previous "$PREVIOUS_SCM" > reports/selection.json
 cat reports/selection.json
 python3 - <<'PY'
 import json
@@ -46,22 +38,14 @@ from pathlib import Path
 plan=json.loads(Path("reports/selection.json").read_text())
 for key in ["build","test"]:
     Path("reports/"+key+".list").write_text("".join(s+"\\n" for s in plan[key]))
-for key in ["helm","terraform"]:
-    if plan[key]: Path("reports/"+key+".required").touch()
+if plan["helm"]: Path("reports/helm.required").touch()
+if plan["deferred"]: Path("reports/deferred").touch()
 PY
 '''
             }
         }
         stage('Tracked source secrets') {
             steps { sh 'bash jenkins/security.sh source' }
-        }
-        stage('Infrastructure validation') {
-            when { expression { fileExists('reports/terraform.required') } }
-            steps {
-                catchError(buildResult: 'FAILURE', stageResult: 'FAILURE', catchInterruptions: false) {
-                    sh 'bash jenkins/infrastructure.sh'
-                }
-            }
         }
         stage('Tests and configuration') {
             steps {
@@ -172,7 +156,7 @@ if [[ -f reports/build.list ]]; then
 fi
 '''
             script {
-                if (currentBuild.currentResult == 'SUCCESS') {
+                if (currentBuild.currentResult == 'SUCCESS' && !fileExists('reports/deferred')) {
                     sh '''set -eu
 state="$HOME/.local/state/libraflow-main-ci"
 printf '%s\\n' "$REVISION" > "$state/$PUBLISH.next"

@@ -8,7 +8,7 @@ from affected import TARGETS, plan, select
 
 class ChangedPaths(unittest.TestCase):
     def test_first_build(self):
-        self.assertEqual(set(plan("", "HEAD")["build"]), set(TARGETS))
+        self.assertEqual(set(plan("", "HEAD", "HEAD")["build"]), set(TARGETS))
 
     def test_exporter_is_independent(self):
         result = select(["services/loan-export/Dockerfile"])
@@ -24,7 +24,7 @@ class ChangedPaths(unittest.TestCase):
         self.assertFalse(select(["docs/design.md"])["test"])
         self.assertEqual(set(select(["jenkins/plugins.txt"])["build"]), set(TARGETS))
         result = select(["helm/libraflow/templates/apps.yaml", "infra/terraform/aws/prod/iam.tf"])
-        self.assertTrue(result["helm"] and result["terraform"])
+        self.assertTrue(result["helm"])
         self.assertEqual(result["build"], [])
 
     def test_commits_since_success_including_rename_and_delete(self):
@@ -54,5 +54,16 @@ class ChangedPaths(unittest.TestCase):
                 p.write_text("FROM scratch")
                 commit()
                 self.assertEqual(plan(baseline, "HEAD")["build"], ["book-service","frontend","user-service"])
+                previous = git("rev-parse", "HEAD")
+                Path("main.tf").write_text("fixture")
+                commit()
+                for base in ["", baseline]:
+                    result = plan(base, "HEAD", previous)
+                    self.assertTrue(result["deferred"])
+                    self.assertEqual(result["build"], [])
+                self.assertFalse(plan("", "HEAD")["build"])
+                target.write_text("updated")
+                commit()
+                self.assertEqual(plan(baseline, "HEAD")["build"], ["book-service", "frontend", "user-service"])
             finally:
                 os.chdir(current)
