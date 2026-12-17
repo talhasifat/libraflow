@@ -3,7 +3,8 @@ pipeline {
     options {
         disableConcurrentBuilds()
         skipDefaultCheckout()
-        timeout(time: 100, unit: 'MINUTES')
+        // CI and DEV, bounded human review, then the serialized SSM rollout.
+        timeout(time: 180, unit: 'MINUTES')
         buildDiscarder(logRotator(numToKeepStr: '15', artifactNumToKeepStr: '8'))
     }
     environment {
@@ -183,6 +184,28 @@ mv "$state/$PUBLISH.next" "$state/$PUBLISH"
                                 } finally {
                                     archiveArtifacts artifacts: 'reports/dev-access.json,reports/dev-deployment/*.json,reports/dev-smoke.json,reports/dev-rollback.json', allowEmptyArchive: false
                                 }
+                                // Approval failure must never enter the DEV recovery handler.
+                                def approved
+                                stage('Manual PROD approval') {
+                                    approved = prodApproval()
+                                }
+                                stage('Deploy, verify and recover PROD via SSM') {
+                                    try {
+                                        timeout(time: 50, unit: 'MINUTES') {
+                                            withEnv(["PROD_REQUEST=${approved.request}", "PROD_RECEIPT=${approved.receipt}"]) {
+                                                withCredentials([
+                                                    file(credentialsId: 'libraflow-prod-aws', variable: 'PROD_AWS_FILE'),
+                                                    file(credentialsId: 'libraflow-prod-guard', variable: 'PROD_GUARD_KEY'),
+                                                    file(credentialsId: 'libraflow-prod-signing', variable: 'PROD_SIGNING_KEY')
+                                                ]) {
+                                                    sh 'python3 -B jenkins/prod_deploy.py'
+                                                }
+                                            }
+                                        }
+                                    } finally {
+                                        archiveArtifacts artifacts: 'reports/prod-deployment.json', allowEmptyArchive: false
+                                    }
+                                }
                             } else if (access != 'skip') {
                                 error('Invalid DEV eligibility result')
                             }
@@ -194,6 +217,42 @@ mv "$state/$PUBLISH.next" "$state/$PUBLISH"
                     deleteDir()
                 }
             }
+        }
+    }
+}
+
+def prodApproval() {
+    def review = sh(script: 'python3 -B jenkins/prod_approval.py prepare', returnStdout: true).trim().split('\n', 2)
+    withEnv(["PROD_REQUEST=${review[0]}"]) {
+        try {
+            def response
+            try {
+                timeout(time: 15, unit: 'MINUTES') {
+                    response = input(
+                        message: review[1], ok: 'Record decision',
+                        submitter: 'admin', submitterParameter: 'JENKINS_USER',
+                        parameters: [choice(name: 'DECISION', choices: ['REJECT', 'APPROVE'],
+                                            description: 'Five DEV-tested applications only. Loan Exporter excluded.')])
+                }
+            } catch (org.jenkinsci.plugins.workflow.steps.FlowInterruptedException stopped) {
+                withEnv(['PROD_DECISION=INTERRUPTED', 'PROD_ACTOR=']) {
+                    sh 'python3 -B jenkins/prod_approval.py decide'
+                }
+                throw stopped
+            }
+            withEnv(["PROD_ACTOR=${response.JENKINS_USER}", "PROD_DECISION=${response.DECISION}"]) {
+                timeout(time: 5, unit: 'MINUTES') {
+                    sh 'python3 -B jenkins/prod_approval.py decide'
+                }
+            }
+            if (response.DECISION != 'APPROVE') {
+                currentBuild.result = 'ABORTED'
+                error 'PROD promotion declined. Verified publication and DEV remain intact.'
+            }
+            def checksum = sh(script: 'sha256sum reports/prod-approval.json', returnStdout: true).trim().split(' ')[0]
+            return [request: review[0], receipt: checksum]
+        } finally {
+            archiveArtifacts artifacts: 'reports/prod-approval.json', allowEmptyArchive: false
         }
     }
 }

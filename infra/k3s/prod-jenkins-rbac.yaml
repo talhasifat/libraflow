@@ -1,0 +1,105 @@
+# Apply the policy and binding before granting the Role. The guard mints tokens locally.
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: jenkins-deployer
+  namespace: libraflow-prod
+automountServiceAccountToken: false
+---
+apiVersion: admissionregistration.k8s.io/v1
+kind: ValidatingAdmissionPolicy
+metadata:
+  name: libraflow-prod-jenkins
+spec:
+  failurePolicy: Fail
+  matchConstraints:
+    resourceRules:
+      - apiGroups: [""]
+        apiVersions: [v1]
+        operations: [CREATE, UPDATE, DELETE]
+        resources: [configmaps]
+      - apiGroups: [apps]
+        apiVersions: [v1]
+        operations: [UPDATE]
+        resources: [deployments]
+  matchConditions:
+    - name: prod-jenkins
+      expression: request.userInfo.username == 'system:serviceaccount:libraflow-prod:jenkins-deployer'
+  variables:
+    - name: target
+      expression: "request.operation == 'DELETE' ? oldObject : object"
+    - name: pod
+      expression: dyn(object).spec.template.spec
+    - name: app
+      expression: variables.pod.containers[0]
+  validations:
+    - expression: >-
+        request.namespace == 'libraflow-prod' &&
+        (request.resource.resource != 'configmaps' ||
+        variables.target.metadata.name.matches('^sh[.]helm[.]release[.]v1[.]libraflow[.]v[1-9][0-9]*$'))
+      message: Only LibraFlow Helm history records may be written.
+    - expression: >-
+        request.resource.resource != 'deployments' ||
+        (size(variables.pod.containers) == 1 &&
+        object.metadata.name == 'libraflow-' + variables.app.name &&
+        variables.app.image.startsWith('072262450408.dkr.ecr.us-east-2.amazonaws.com/trainee-30260-libraflow-ecr-' +
+          variables.app.name + '@') && variables.app.image.matches('^[^@]+@sha256:[0-9a-f]{64}$') &&
+        variables.pod.automountServiceAccountToken == false &&
+        (!has(variables.pod.serviceAccountName) || variables.pod.serviceAccountName in ['', 'default']) &&
+        has(variables.pod.volumes) == has(dyn(oldObject).spec.template.spec.volumes) &&
+        (!has(variables.pod.volumes) ||
+          (variables.pod.volumes == dyn(oldObject).spec.template.spec.volumes &&
+           variables.pod.volumes.all(v, !has(v.hostPath) &&
+             (!has(v.projected) || v.projected.sources.all(s, has(s.secret)))))) &&
+        variables.pod.securityContext.runAsNonRoot &&
+        (!has(variables.pod.initContainers) ||
+          variables.pod.initContainers.all(c, c.name == 'migrate' && c.image == variables.app.image)))
+      message: Only private digest-pinned application and matching migration images are allowed.
+---
+apiVersion: admissionregistration.k8s.io/v1
+kind: ValidatingAdmissionPolicyBinding
+metadata:
+  name: libraflow-prod-jenkins
+spec:
+  policyName: libraflow-prod-jenkins
+  validationActions: [Deny]
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata:
+  name: libraflow-helm
+  namespace: libraflow-prod
+rules:
+  - apiGroups: [""]
+    resources: [configmaps]
+    verbs: [get, list, watch, create, update, delete]
+  - apiGroups: [""]
+    resources: [pods, services, persistentvolumeclaims, serviceaccounts]
+    verbs: [get, list, watch]
+  - apiGroups: [apps]
+    resources: [deployments, replicasets, statefulsets]
+    verbs: [get, list, watch]
+  - apiGroups: [networking.k8s.io]
+    resources: [networkpolicies, ingresses]
+    verbs: [get, list, watch]
+  - apiGroups: [batch]
+    resources: [cronjobs]
+    verbs: [get, list, watch]
+  - apiGroups: [apps]
+    resources: [deployments]
+    resourceNames: [libraflow-frontend, libraflow-user-service, libraflow-book-service, libraflow-loan-service, libraflow-notification-service]
+    verbs: [patch]
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: libraflow-helm
+  namespace: libraflow-prod
+subjects:
+  - kind: ServiceAccount
+    name: jenkins-deployer
+    namespace: libraflow-prod
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: Role
+  name: libraflow-helm

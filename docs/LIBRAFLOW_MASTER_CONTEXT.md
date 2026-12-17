@@ -1,6 +1,26 @@
 # LibraFlow — Master Project Context
 
-Last updated: 2026-12-11 | Week 2, Checkpoint 2
+Last updated 2026-12-15 | Story #660738 | Task #660739
+
+**Milestone 1 completed through DEV.** Main `ac76927` passed SCM-triggered Jenkins Build #13 with 162 tests, 25 security checks, six immutable publications and 15 DEV business checks. Helm revision 5 is the verified DEV target. Manifest SHA-256 `b89f50f6dd9ded7a9c12a931762b27d08cc57861ad3d45b6b0d924a552c821e9`.
+
+**CD-07 is local.** The [manual approval gate](../jenkins/README.md#manual-prod-approval-cd-07) binds the owner-authorized human Jenkins ID `admin` to a single verified release of the five DEV applications. Loan Exporter is separate. The 55 focused tests and native syntax validation passed. Live input remains pending for the consolidated CD-07 through CD-09 integration. No PROD promotion occurred.
+
+## CD-08 | Scoped access provisioned
+
+**Verified December 15.** DEV plugin 1.2.896.0 passed signature, package and idempotence checks. The restricted guard, ServiceAccount, namespace RBAC and admission controls were provisioned. Temporary SSH access was tested and revoked. The corrected policy preserves the existing JWT Secret projections. Five current image dry runs passed and five foreign tags were denied. Helm upgrade and same-revision rollback previews passed. During a 675-second PROD access test Kubernetes rejected the expired first token and accepted the renewed one. Renewal is between steps. No single long-running Helm operation was exercised. All 72 focused offline tests passed. PROD remained at revision 6 with unchanged protected state.
+
+**Authorization.** On December 17, 2026, the project owner confirmed BJIT instructor authorization to use the assigned trainee IAM credential in protected Jenkins Credentials for unattended PROD delivery through AWS-managed SSM port forwarding. The ECR publisher keeps its separate identity.
+
+**Activation verified December 17.** Jenkins enrolled the three encrypted PROD credentials, installed the trust pins, and authenticated through both AWS-managed SSM tunnels. The forced command, release-signing key, renewable scoped tokens, RBAC and cleanup passed a non-deploying probe. Jenkins stayed at Build #13 and PROD at Helm revision 6. CD-09 and the consolidated pipeline run remain pending. [Activation and access rollback](prod-deployment.md).
+
+## CD-09 | PROD verification and recovery
+
+**CD-09 implementation prepared December 17.** The signed guard verifies all five PROD runtime digests against the approved DEV release. Automatic recovery uses the pinned previous known-good Helm revision, protects migrations and persistent resources, and verifies three health and digest samples before recording recovery. Short-lived tokens renew during Helm commands. Ambiguous writes and failed rollback retain the pending record. The 83 focused tests, native Jenkinsfile validation and read-only PROD dry runs passed. Live deployment and rollback remain pending. [Recovery runbook](prod-deployment.md#cd-09-recovery-and-integration).
+
+**Milestone 2 review, December 17.** Jenkins quiet-down is active at Build #13. The matching protocol-2 guard was installed after a checksum-verified backup of the CD-08 worker. PROD revision 6, eight ready workloads and four Bound claims passed the protected baseline readback. Token renewal during a read-only watch and a scoped rollback preview passed. Keep Jenkins on hold through PR review. A separate approval is required for deployment.
+
+### Historical snapshot | 2026-12-11 | Week 2, Checkpoint 2
 Status: The operator reported completed capacity and rolling-replacement verification. The scheduled PROD exporter and the first manual off-node backup passed their engineering checks. Isolated application restore and measured RTO/RPO remain pending.
 
 ## 1. Project overview

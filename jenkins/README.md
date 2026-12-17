@@ -12,7 +12,7 @@ From an approved clean checkout on the DEV VM, run `sudo bash jenkins/bootstrap.
 | Private GitHub checkout | SSH key ID libraflow-github-read | Bootstrap generates a dedicated Ed25519 key on DEV. Register its public half on this repository with read-only access. systemd supplies the private half to JCasC. Rotate by registering a replacement, verifying checkout, then revoking the old key. |
 | ECR publish | `trainee-30260-libraflow-ci` via `libraflow-ci` | systemd loads the protected `ECR_AWS_CREDENTIALS` file. The publish stage selects the existing AWS config, checks the exact caller and uses a temporary Docker login. Rotate the underlying access key separately. |
 | DEV Kubernetes | Existing /etc/libraflow/jenkins-kubeconfig.yaml; one-hour TokenRequest via scoped helper | Already provisioned. For later Helm and verification stages only. |
-| PROD, human approver and smoke members | Deferred to the delivery task | Obtain the named approver and synthetic accounts when implementing deployment. Provision separate scoped SSM authorization and smoke credentials then. Today's Jenkins job cannot promote releases. |
+| PROD approval | Human Jenkins ID `admin` only | CD-07 checks the returned identity independently. The automation administrator cannot approve. PROD execution and Loan Exporter authorization are separate. |
 
 On operational DEV, bootstrap pins the official GitHub Ed25519 host key and creates the protected deploy key. For a fresh installation register only the public file at /etc/libraflow/jenkins-secrets/GITHUB_DEPLOY_KEY.pub in the existing repository deploy-key settings. Leave write access unchecked. The December 14 key registration ID is 173166142.
 
@@ -52,12 +52,20 @@ After a successful DEV preflight, `Deploy and verify DEV` invokes [dev_deploy.py
 
 ## DEV business verification (CD-05)
 
-Immediately after successful deployment, `DEV business smoke` runs [dev_smoke.py](dev_smoke.py) and archives `reports/dev-smoke.json` before workspace cleanup. It uses the existing [workflow script](../scripts/check-workflow.mjs) and [DEV checks](../docs/dev-deployment.md#business-smoke-tests). A failed check fails delivery. A prior successful receipt cannot authorize a different release. Future promotion must require the successful current run and matching evidence. No promotion stage is enabled.
+Immediately after successful deployment, `DEV business smoke` runs [dev_smoke.py](dev_smoke.py) and archives `reports/dev-smoke.json` before workspace cleanup. It uses the existing [workflow script](../scripts/check-workflow.mjs) and [DEV checks](../docs/dev-deployment.md#business-smoke-tests). A failed check fails delivery. A prior successful receipt cannot authorize a different release. CD-07 and CD-08 require a successful current run and matching evidence.
 
 ## DEV recovery (CD-06)
 
 The Jenkinsfile wraps deployment and business smoke in one failure handler. It marks the job failed, invokes [dev_rollback.py](dev_rollback.py), rethrows the delivery failure and archives sanitized reports before cleanup. The handler refuses an unverified target or unrelated Helm revision. Recovery never calls the publisher, changes a CI cursor, reverses migrations or promotes a release. The [operator drill](dev_rollback_drill.py) is excluded from Jenkins. See [recovery safeguards](../docs/dev-deployment.md#automatic-recovery).
 
-## Later release stages
+## Manual PROD approval (CD-07)
 
-Reference the published checksum from a separate environment record with the previous stable Helm revision, migration compatibility decision and smoke results. Only the five long-running services are eligible for DEV. The exporter needs separate PROD approval. Serialize Helm operations, bind time-limited named approval to the exact record, recheck the baseline revision before promotion, and deploy approved digests over scoped SSM only while PROD is available. Rejection or timeout leaves DEV in place. Roll back the affected environment on failure and verify health and business behavior. Helm cannot undo data migrations. Those stages and operator drills remain pending.
+After the eligible DEV run passes business verification and records its known-good proof, [prod_approval.py](prod_approval.py) prepares a single request. Review the build, Git revision, SHA-256, changed images, exact digests, Trivy and DEV results. Only `admin` can select APPROVE for the five applications. REJECT is the default. The exporter is displayed for identification and remains excluded.
+
+The [Jenkins input step](https://www.jenkins.io/doc/pipeline/steps/pipeline-input-step/) lets administrators override its submitter list. The helper checks the returned Jenkins ID too. The job uses the existing read-only GitHub key and pinned SSH trust to confirm main before input and again when approving. It rechecks the current accepted manifest, private deployment and smoke evidence, live Helm revision, digests and health. The single executor can be occupied for 15 minutes awaiting input. Decision verification has a separate five-minute timeout. The overall limit is 180 minutes including CD-08.
+
+Find `prod-request.json` and `prod-approval.json` in the protected DEV attempt directory and the decision in Jenkins under `reports/prod-approval.json`. A cancelled or timed-out input has no approving identity. Rejection aborts promotion. A missing record, expired request, interrupted run or any mismatch blocks promotion without rolling back DEV. Never reuse an earlier decision. Only a successful same-build gate can lead into future PROD work. CD-07 has no deployment command.
+
+## Restricted PROD delivery (CD-08)
+
+After CD-07 the [sender](prod_deploy.py) binds the signed receipt to the exact DEV release and opens private [SSM forwards](prod_tunnel.py). The [node guard](prod_node.py) reuses the backup collector and issues a fresh restricted token for each image-only Helm step. It verifies progress and blocks replay. [Activation prerequisites](../docs/prod-deployment.md) include BJIT authorization before installing any trainee AWS credential. Keep the publisher separate. No live activation or CD-09 recovery is included.
