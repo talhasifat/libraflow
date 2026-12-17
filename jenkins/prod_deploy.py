@@ -64,7 +64,7 @@ def upgrade(port, step, payload, renew):
         values["applications"][name]["image"]["digest"] = digest
         data = node.canonical(values)
         require(node.sha(data) == step["valuesSha256"], "Unapproved Helm values")
-        node.window(gate.now(), starting=False, reserve=15)
+        node.shutdown_budget(payload["power"], gate.now(), minutes=15)
         try:
             api.run("helm", "upgrade", "libraflow", str(gate.dd.CHART), "--reset-values", "-f", "-", "--no-hooks",
                     "--wait", "--timeout", node.HELM_TIMEOUT, "--history-max", "20", timeout=node.CLIENT_TIMEOUT, data=data)
@@ -176,7 +176,11 @@ def main():
             report.update(step="authorization", manifest=approval["manifest"], build=approval["build"],
                           approvalSha256=rm.checksum(approval))
             env = tunnel.preflight()
-            report.update(step="tunnel")
+            report["step"] = "operational-preflight"
+            payload["power"] = tunnel.power_readback(env)
+            payload["issuedAt"] = gate.now().isoformat()
+            node.validate(payload, gate.now())
+            report.update(step="tunnel", shutdown=payload["power"])
             atomic(attempt / "prod-dispatch.json", rm.canonical(report))
             folder = attempt
             deliver(payload, report, env)

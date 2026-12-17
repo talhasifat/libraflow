@@ -106,9 +106,9 @@ class Upgrade(unittest.TestCase):
         self.data = node.canonical(intended)
         self.step = dict(component="frontend", revision=6, token="fake.test.token", valuesSha256=node.sha(self.data),
                          expires=(client.gate.now()+dt.timedelta(minutes=10)).isoformat())
-        self.payload = dict(approval=dict(digests={"frontend": digest}), manifest=dict(chart={"gitTree": "00"}))
+        self.payload = dict(approval=dict(digests={"frontend": digest}), manifest=dict(chart={"gitTree": "00"}), power={})
         self.enterContext(patch.object(client.gate.dd, "tree_id", return_value=b"\0"))
-        self.enterContext(patch.object(node, "window"))
+        self.enterContext(patch.object(node, "shutdown_budget"))
         self.context = self.enterContext(patch.object(node, "ScopedKube"))
         self.context.return_value.run.side_effect = self.run_command
         self.context.return_value.check_identity.side_effect = self.check_identity

@@ -4,7 +4,7 @@
 import argparse
 import base64
 from contextlib import closing
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 import gzip
 import hashlib
 import http.client
@@ -165,24 +165,46 @@ def sqlite_snapshot(source, target):
     return {**settings, "pending_runs": pending}
 
 
-def exporter_guard():
-    now = datetime.now(ZoneInfo("Asia/Dhaka"))
-    minutes = now.hour * 60 + now.minute
-    if 10 * 60 + 5 <= minutes < 11 * 60 + 30:
-        raise BackupError("Collect outside the 10:05–11:30 Asia/Dhaka exporter protection window.")
+def exporter_guard(seconds=600, *, at=None):
+    """Require an idle exporter and enough room before its next live schedule."""
     cron = get("cronjob", EXPORTER)
     status = cron.get("status", {})
-    scheduled = now.replace(hour=10, minute=30, second=0, microsecond=0)
-    if now.weekday() < 5 and 11 * 60 + 30 <= minutes < 12 * 60 + 40:
-        last_schedule = status.get("lastScheduleTime")
-        last_success = status.get("lastSuccessfulTime")
-        if (not last_schedule or not last_success or datetime.fromisoformat(last_schedule) < scheduled
-                or datetime.fromisoformat(last_success) < datetime.fromisoformat(last_schedule)):
-            raise BackupError("Today's exporter can still start. Wait for its completion or until 12:40 Asia/Dhaka.")
-    exporting = [job for job in get("jobs")["items"]
-                 if job["metadata"]["name"].startswith(EXPORTER + "-") and job.get("status", {}).get("active", 0)]
-    if status.get("active") or exporting:
-        raise BackupError("The loan exporter is active. Retry the backup after it completes.")
+    spec = cron["spec"]
+    def exporter_job(job):
+        pod = job.get("spec", {}).get("template", {}).get("spec", {})
+        return (job["metadata"]["name"].startswith(EXPORTER+"-")
+                or pod.get("serviceAccountName") == EXPORTER
+                or any(o.get("kind") == "CronJob" and o.get("name") == EXPORTER
+                       for o in job["metadata"].get("ownerReferences", [])))
+
+    active = status.get("active") or any(
+        job.get("status", {}).get("active", 0) or
+        not any(c.get("type") in ("Complete", "Failed") and c.get("status") == "True"
+                for c in job.get("status", {}).get("conditions", []))
+        for job in get("jobs")["items"] if exporter_job(job)
+    )
+    if active:
+        raise BackupError("The loan exporter has active or unfinished work.")
+    if spec.get("suspend") or spec.get("concurrencyPolicy") != "Forbid" or not spec.get("timeZone"):
+        raise BackupError("Unexpected loan exporter scheduling configuration.")
+    schedule = re.fullmatch(r"([0-5]?\d) ([01]?\d|2[0-3]) \* \* (\*|1-5)", spec["schedule"])
+    deadline = spec.get("startingDeadlineSeconds")
+    if not schedule or type(deadline) is not int or not 0 < deadline <= 86400:
+        raise BackupError("Cannot establish the next loan exporter dispatch.")
+    zone = ZoneInfo(spec["timeZone"])
+    current = (at or datetime.now(timezone.utc)).astimezone(zone)
+    previous = status.get("lastScheduleTime")
+    last = datetime.fromisoformat(previous) if previous else None
+    minute, hour, days = schedule.groups()
+    for offset in range(-1, 8):
+        day = current + timedelta(days=offset)
+        if days == "1-5" and day.weekday() >= 5:
+            continue
+        due = day.replace(hour=int(hour), minute=int(minute), second=0, microsecond=0)
+        if due <= current < due + timedelta(seconds=deadline) and (last is None or last < due):
+            raise BackupError("The scheduled loan exporter can still be dispatched.")
+        if current < due <= current + timedelta(seconds=seconds):
+            raise BackupError("The next loan exporter launch is too close for this operation.")
     return cron
 
 
@@ -298,7 +320,7 @@ def collect():
             postgres(data)
             mongo(data)
             rabbitmq(data)
-            cron = exporter_guard()
+            cron = exporter_guard(60)
             state = checkpoint(data, cron)
             write_json(data / "recovery.json", recovery_metadata(cron, state))
             receipt = archive_backup(data, stage / archive_name)
@@ -459,6 +481,8 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     commands = parser.add_subparsers(dest="command", required=True)
     commands.add_parser("collect")
+    idle = commands.add_parser("exporter-idle")
+    idle.add_argument("seconds", type=int, choices=(420, 600, 900), help="Required dispatch-free interval")
     sender = commands.add_parser("upload")
     sender.add_argument("archive")
     for command in ("send-grant", "verify"):
@@ -467,6 +491,9 @@ def main():
     try:
         if args.command == "collect":
             collect()
+        elif args.command == "exporter-idle":
+            require_prod_host()
+            exporter_guard(args.seconds)
         elif args.command == "upload":
             upload(args.archive)
         elif args.command == "send-grant":

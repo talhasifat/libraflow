@@ -1,4 +1,5 @@
 """One-shot PROD guard, invoked only by the pinned SSH forced command over SSM."""
+from contextlib import contextmanager
 import base64
 import copy
 import datetime as dt
@@ -15,7 +16,6 @@ import select
 import subprocess
 import sys
 import tempfile
-from zoneinfo import ZoneInfo
 
 import yaml
 
@@ -25,7 +25,9 @@ REGISTRY = "072262450408.dkr.ecr.us-east-2.amazonaws.com"
 NS = "libraflow-prod"
 APPS = ("user-service", "book-service", "loan-service", "notification-service", "frontend")
 ROOT = Path("/var/lib/libraflow/deployments")
-GUARD_PROTOCOL = 2
+GUARD_PROTOCOL = 3
+STOP_PREFIX = "trainee-30260-libraflow-schedule-stop-"
+BACKUPS = Path("/var/lib/libraflow/backups")
 PROVIDER = "93cb405e50ac98fe1bd18757a1900794c14111705bd996f19728791aca9b5590"
 
 
@@ -46,13 +48,39 @@ def now():
     return dt.datetime.now(dt.timezone.utc)
 
 
-def window(at, *, starting=True, reserve=None):
-    local = at.astimezone(ZoneInfo("Asia/Dhaka"))
-    minute = local.hour * 60 + local.minute
-    # Enabled project calendar, excluding export and allowing 45 minutes before shutdown.
-    reserve = (45 if starting else 7) if reserve is None else reserve
-    require((local.year, local.month) == (2026, 12) and local.day in (10, 11, 14, 15, 17, 18, 21, 22, 23, 24, 28, 29)
-            and (465 <= minute < 605-reserve or 760 <= minute < 1440-reserve), "Outside approved PROD rollout window")
+def shutdown_budget(power, at, *, minutes, fresh=False):
+    require(set(power) == {"observedAt", "stopAt", "schedule"} and
+            re.fullmatch(re.escape(STOP_PREFIX) + r"[0-9]{8}", power["schedule"]), "Missing PROD shutdown evidence")
+    observed, stop = (dt.datetime.fromisoformat(power[k]) for k in ("observedAt", "stopAt"))
+    require(observed.utcoffset() == dt.timedelta(0) and stop.utcoffset() == dt.timedelta(0) and
+            observed < stop, "Invalid PROD shutdown evidence")
+    if fresh:
+        require(-dt.timedelta(seconds=10) <= at-observed <= dt.timedelta(seconds=120), "Stale PROD shutdown evidence")
+    require(stop - at > dt.timedelta(minutes=minutes), "Insufficient time before scheduled PROD shutdown")
+
+
+def exporter_idle(seconds):
+    run("/usr/bin/python3", "-IB", "backup", "exporter-idle", str(seconds))
+
+
+@contextmanager
+def backup_idle():
+    # The standalone database collector uses this same lock. Hold it across all
+    # Helm actions and recovery, after the release's own backup has finished.
+    BACKUPS.mkdir(mode=0o700, exist_ok=True)
+    info = BACKUPS.lstat()
+    require(stat.S_ISDIR(info.st_mode) and info.st_uid == os.geteuid() and not info.st_mode & 0o077,
+            "Unsafe PROD backup directory")
+    fd = os.open(BACKUPS/".collect.lock", os.O_RDWR | os.O_CREAT | os.O_NOFOLLOW, 0o600)
+    with os.fdopen(fd, "r+b") as lock:
+        info = os.fstat(lock.fileno())
+        require(stat.S_ISREG(info.st_mode) and info.st_uid == os.geteuid() and
+                info.st_nlink == 1 and stat.S_IMODE(info.st_mode) == 0o600, "Unsafe PROD backup lock")
+        try:
+            fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        except BlockingIOError as exc:
+            raise ValueError("A conflicting PROD backup collection is active") from exc
+        yield
 
 
 def validate(payload, at):
@@ -77,7 +105,6 @@ def validate(payload, at):
         require(re.fullmatch("sha256:[a-f0-9]{64}", digest) and entry["manifestDigest"] == digest
                 and entry["security"]["gate"] == "PASSED" and entry["eligibleEnvironments"] == ["DEV", "PROD"]
                 and entry["imageRef"] == image(name, digest), "Unexpected deployment image")
-    window(at)
     return a
 
 
@@ -119,6 +146,7 @@ def signed_input(stream):
             and envelope["protocol"] == GUARD_PROTOCOL, "Unsupported PROD guard protocol")
     payload = envelope["payload"]
     validate(payload, now())
+    shutdown_budget(payload["power"], now(), minutes=45, fresh=True)
     require(tree(Path("chart")).hex() == payload["manifest"]["chart"]["gitTree"], "Wrong installed chart")
     return payload
 
@@ -232,7 +260,7 @@ def runtime(digests):
 
 def backup():
     info = json.loads(run("/usr/bin/python3", "-IB", "backup", "collect", timeout=480))
-    path = Path("/var/lib/libraflow/backups") / info["archive"]
+    path = BACKUPS / info["archive"]
     require(path.is_file() and not path.is_symlink() and path.stat().st_uid == 0
             and not path.stat().st_mode & 0o077 and path.stat().st_size == info["bytes"] > 0, "Missing private backup")
     with path.open("rb") as stream:
@@ -403,11 +431,12 @@ def verify_live(rev, expected, digests, guard):
     require(protected() == guard and revision() == rev, "Final PROD drift")
 
 
-def recover(target, chart, values, guard, candidates, folder, report):
+def recover(target, chart, values, guard, candidates, folder, report, power):
     """Recover only after the caller confirmed Helm stopped or the guard verified the step itself."""
     report.update(status="recovery-blocked", step="rollback-preflight")
     save(folder/"progress.json", report)
-    window(now(), starting=False)
+    shutdown_budget(power, now(), minutes=7)
+    exporter_idle(420)
     migrations()
     require(protected() == guard, "Protected PROD state changed")
     old = target["revision"]
@@ -434,7 +463,8 @@ def recover(target, chart, values, guard, candidates, folder, report):
             require(protected() == guard and release_objects(old) == chart, "Rollback target changed")
             observed, = json.loads(session.run("helm", "history", "libraflow", "--max", "1", "-o", "json"))
             require(observed == last, "Concurrent Helm operation before recovery")
-            window(now(), starting=False)
+            shutdown_budget(power, now(), minutes=7)
+            exporter_idle(420)
             session.run("helm", "rollback", "libraflow", str(old), "--wait", "--no-hooks",
                         "--timeout", HELM_TIMEOUT, "--history-max", "20", timeout=CLIENT_TIMEOUT)
         report.update(rollbackApplied=True, recoveryRevision=latest+1)
@@ -458,7 +488,11 @@ def recover(target, chart, values, guard, candidates, folder, report):
 
 def deploy(payload, folder, report):
     approval = validate(payload, now())
-    before = revision()
+    power = payload["power"]
+    shutdown_budget(power, now(), minutes=45)
+    exporter_idle(600)
+    with backup_idle():
+        before = revision()
     values = release_values()
     old = {n: values["applications"][n]["image"]["digest"] for n in APPS}
     original = release_objects()
@@ -485,42 +519,46 @@ def deploy(payload, folder, report):
         steps.append((name, filename, planned))
     report["step"] = "backup"
     if steps:
+        shutdown_budget(power, now(), minutes=18)
+        exporter_idle(600)
         report["backup"] = backup()
         migrations()
-    current = old.copy()
-    candidates = {before: target["renderedSha256"]}
-    try:
-        for name, filename, expected in steps:
-            window(now(), starting=False, reserve=15)
-            capacity()
-            require(revision() == report["revision"] and protected() == guard, "Concurrent PROD change")
-            next_rev = report["revision"] + 1
-            candidates[next_rev] = rendered(expected)
-            report.update(step="upgrade-in-flight", component=name, expectedRevision=next_rev)
-            save(folder/"progress.json", report)
-            # EOF, lost response or timeout is ambiguous. Leave pending rather than
-            # racing a possible Helm writer. Only a confirmed failure allows rollback.
-            request_upgrade(name, filename, report["revision"])
-            report.update(step="verify", revision=next_rev)
-            current[name] = approval["digests"][name]
-            verify_live(next_rev, expected, current, guard)
-            report["completed"].append(name)
-            save(folder/"progress.json", report)
-        report["step"] = "final-verification"
-        verify_live(report["revision"], planned, approval["digests"], guard)
-        require(current == approval["digests"] and release_values() == desired, "Final release differs from DEV")
-    except Exception as exc:
-        confirmed = isinstance(exc, UpgradeFailed) or report["step"] in ("verify", "final-verification")
-        if not steps or not confirmed:
-            raise
-        report["failureType"] = type(exc).__name__
-        recover(target, original, values, guard, candidates, folder, report)
-        return
+    with backup_idle():
+        current = old.copy()
+        candidates = {before: target["renderedSha256"]}
+        try:
+            for name, filename, expected in steps:
+                shutdown_budget(power, now(), minutes=15)
+                exporter_idle(900)
+                capacity()
+                require(revision() == report["revision"] and protected() == guard, "Concurrent PROD change")
+                next_rev = report["revision"] + 1
+                candidates[next_rev] = rendered(expected)
+                report.update(step="upgrade-in-flight", component=name, expectedRevision=next_rev)
+                save(folder/"progress.json", report)
+                # EOF, lost response or timeout is ambiguous. Leave pending rather than
+                # racing a possible Helm writer. Only a confirmed failure allows rollback.
+                request_upgrade(name, filename, report["revision"])
+                report.update(step="verify", revision=next_rev)
+                current[name] = approval["digests"][name]
+                verify_live(next_rev, expected, current, guard)
+                report["completed"].append(name)
+                save(folder/"progress.json", report)
+            report["step"] = "final-verification"
+            verify_live(report["revision"], planned, approval["digests"], guard)
+            require(current == approval["digests"] and release_values() == desired, "Final release differs from DEV")
+        except Exception as exc:
+            confirmed = isinstance(exc, UpgradeFailed) or report["step"] in ("verify", "final-verification")
+            if not steps or not confirmed:
+                raise
+            report["failureType"] = type(exc).__name__
+            recover(target, original, values, guard, candidates, folder, report, power)
+            return
 
-    accepted = record(report["revision"], current, planned, desired, guard)
-    save(ROOT/"known-good.json", accepted)
-    report.update(status="success", step="complete", digests=current, health=list(APPS),
-                  knownGoodSha256=sha(canonical(accepted)))
+        accepted = record(report["revision"], current, planned, desired, guard)
+        save(ROOT/"known-good.json", accepted)
+        report.update(status="success", step="complete", digests=current, health=list(APPS),
+                      knownGoodSha256=sha(canonical(accepted)))
 
 
 def dispatch(payload):
@@ -531,7 +569,7 @@ def dispatch(payload):
     folder.mkdir(mode=0o700)
     save(folder/"release.json", payload)
     report = dict(status="blocked", step="preflight", manifest=a["manifest"], build=a["build"],
-                  approvalSha256=sha(canonical(a)), instance=INSTANCE)
+                  approvalSha256=sha(canonical(a)), instance=INSTANCE, shutdown=payload["power"])
     save(pending, report)
     try:
         deploy(payload, folder, report)
