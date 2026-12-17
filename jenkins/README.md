@@ -8,7 +8,7 @@ From an approved clean checkout on the DEV VM, run `sudo bash jenkins/bootstrap.
 
 | Purpose | Credential and access | Supply, lifetime and consumer |
 |---|---|---|
-| Jenkins administration | Local user libraflow-ci-admin; existing admin retained | Bootstrap generates a root-only random password at /etc/libraflow/jenkins-secrets/CI_ADMIN_PASSWORD. systemd LoadCredential and JCasC inject it. Retrieve only in a private local session, rotate by replacing the protected file and rerunning bootstrap. Used for controller administration and verifier only. |
+| Jenkins administration | Local user libraflow-ci-admin; existing admin retained | Bootstrap generates a root-only random password at /etc/libraflow/jenkins-secrets/CI_ADMIN_PASSWORD. systemd LoadCredential and JCasC inject it. Retrieve only in a private local session, rotate by replacing the protected file and rerunning bootstrap. The owner uses this identity for manual PROD approval. |
 | Private GitHub checkout | SSH key ID libraflow-github-read | Bootstrap generates a dedicated Ed25519 key on DEV. Register its public half on this repository with read-only access. systemd supplies the private half to JCasC. Rotate by registering a replacement, verifying checkout, then revoking the old key. |
 | ECR publish | `trainee-30260-libraflow-ci` via `libraflow-ci` | systemd loads the protected `ECR_AWS_CREDENTIALS` file. The publish stage selects the existing AWS config, checks the exact caller and uses a temporary Docker login. Rotate the underlying access key separately. |
 | DEV Kubernetes | Existing /etc/libraflow/jenkins-kubeconfig.yaml; one-hour TokenRequest via scoped helper | Already provisioned. For later Helm and verification stages only. |
@@ -60,7 +60,7 @@ The Jenkinsfile wraps deployment and business smoke in one failure handler. It m
 
 ## Manual PROD approval (CD-07)
 
-After the eligible DEV run passes business verification and records its known-good proof, [prod_approval.py](prod_approval.py) prepares a single request. Review the build, Git revision, SHA-256, changed images, exact digests, Trivy and DEV results. Only `admin` can select APPROVE for the five applications. REJECT is the default. The exporter is displayed for identification and remains excluded.
+After the eligible DEV run passes business verification and records its known-good proof, [prod_approval.py](prod_approval.py) prepares a single request. Review the build, Git revision, SHA-256, changed images, exact digests, Trivy and DEV results. Sign in as `libraflow-ci-admin` to approve the five applications. REJECT is the default. The exporter is displayed for identification and remains excluded.
 
 The [Jenkins input step](https://www.jenkins.io/doc/pipeline/steps/pipeline-input-step/) lets administrators override its submitter list. The helper checks the returned Jenkins ID too. The job uses the existing read-only GitHub key and pinned SSH trust to confirm main before input and again when approving. It rechecks the current accepted manifest, private deployment and smoke evidence, live Helm revision, digests and health. The single executor can be occupied for 15 minutes awaiting input. Decision verification has a separate five-minute timeout. The overall limit is 180 minutes including CD-08.
 

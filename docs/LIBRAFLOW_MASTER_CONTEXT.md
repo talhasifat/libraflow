@@ -22,6 +22,8 @@ Last updated 2026-12-15 | Story #660738 | Task #660739
 
 **Operational checks replace the fixed PROD window.** Before dispatch, Jenkins verifies the assigned EC2 instance is running with healthy status checks and reads the next enabled shutdown from the live Scheduler calendar. The signed guard uses that deadline and checks for active or imminent Loan Exporter work from the live CronJob. It shares the backup collector’s lock during Helm writes and recovery and preserves the fresh backup, manual approval, strict Trivy, runtime digest and rollback requirements. Build #14 was cancelled during tests at the owner’s request. The fresh run requires the updated revision on main and the matching protocol-3 guard and collector.
 
+**Manual approval identity.** Build #15 passed CI, publication and DEV business verification and stopped at the original `admin`-only gate. The owner designated `libraflow-ci-admin` to submit the manual decision for a fresh verified release. The Jenkins input, decision validation and protocol-4 guard all enforce that identity. Build #15 retains its blocked receipt.
+
 ### Historical snapshot | 2026-12-11 | Week 2, Checkpoint 2
 Status: The operator reported completed capacity and rolling-replacement verification. The scheduled PROD exporter and the first manual off-node backup passed their engineering checks. Isolated application restore and measured RTO/RPO remain pending.
 

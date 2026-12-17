@@ -230,7 +230,7 @@ def prodApproval() {
                 timeout(time: 15, unit: 'MINUTES') {
                     response = input(
                         message: review[1], ok: 'Record decision',
-                        submitter: 'admin', submitterParameter: 'JENKINS_USER',
+                        submitter: 'libraflow-ci-admin', submitterParameter: 'JENKINS_USER',
                         parameters: [choice(name: 'DECISION', choices: ['REJECT', 'APPROVE'],
                                             description: 'Five DEV-tested applications only. Loan Exporter excluded.')])
                 }

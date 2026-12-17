@@ -25,7 +25,8 @@ REGISTRY = "072262450408.dkr.ecr.us-east-2.amazonaws.com"
 NS = "libraflow-prod"
 APPS = ("user-service", "book-service", "loan-service", "notification-service", "frontend")
 ROOT = Path("/var/lib/libraflow/deployments")
-GUARD_PROTOCOL = 3
+GUARD_PROTOCOL = 4
+APPROVER = "libraflow-ci-admin"
 STOP_PREFIX = "trainee-30260-libraflow-schedule-stop-"
 BACKUPS = Path("/var/lib/libraflow/backups")
 PROVIDER = "93cb405e50ac98fe1bd18757a1900794c14111705bd996f19728791aca9b5590"
@@ -90,7 +91,7 @@ def validate(payload, at):
     require(requested <= decided < expires == requested + dt.timedelta(minutes=15)
             and decided <= issued < decided + dt.timedelta(minutes=5)
             and issued <= at < issued + dt.timedelta(seconds=90), "Stale release")
-    require(payload["instance"] == INSTANCE and a["job"] == "libraflow-main-ci" and a["approver"] == "admin"
+    require(payload["instance"] == INSTANCE and a["job"] == "libraflow-main-ci" and a["approver"] == APPROVER
             and a["decision"] == "APPROVED" and a["loanExporterApproved"] is False
             and a["manifest"] == sha(canonical(m)) and a["revision"] == m["candidateRevision"]
             and m["jenkins"] == dict(job=a["job"], build=a["build"]) and type(a["build"]) is int
