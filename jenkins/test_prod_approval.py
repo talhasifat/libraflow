@@ -63,10 +63,10 @@ class Approval(unittest.TestCase):
         self.assertEqual(gate.REPORT.read_bytes(), (self.folder / "prod-approval.json").read_bytes())
         return gate.rollback.private(self.folder / "prod-approval.json")
 
-    def approve(self, actor="admin"):
+    def approve(self, actor="libraflow-ci-admin"):
         gate.decide(self.handle, "APPROVE", actor)
 
-    def assert_blocked(self, actor="admin"):
+    def assert_blocked(self, actor="libraflow-ci-admin"):
         with self.assertRaises(ValueError):
             self.approve(actor)
         self.assertEqual(self.result()["decision"], "BLOCKED")
@@ -74,14 +74,14 @@ class Approval(unittest.TestCase):
     def test_prompt_and_single_use_identity(self):
         self.prepare()
         for value in (self.proof["manifest"], self.proof["revision"], "#12", "15/15", "Trivy PASS",
-                      "EXCLUDED: loan-export", "Changed images", "DEV Helm 5"):
+                      "EXCLUDED: loan-export", "Changed images", "DEV Helm 5", "libraflow-ci-admin"):
             self.assertIn(value, self.prompt)
         for entry in self.candidate["components"].values():
             self.assertIn(entry["manifestDigest"], self.prompt)
         self.approve()
         result = self.result()
         self.assertEqual(result["decision"], "APPROVED")
-        self.assertEqual(result["approver"], "admin")
+        self.assertEqual(result["approver"], "libraflow-ci-admin")
         self.assertEqual(result["manifest"], self.proof["manifest"])
         self.assertEqual(result["smokeSha256"], rm.checksum(self.proof))
         self.assertEqual(result["decidedAt"], gate.now().isoformat())
@@ -96,7 +96,7 @@ class Approval(unittest.TestCase):
 
     def test_other_administrator_cannot_approve(self):
         self.prepare()
-        self.assert_blocked("libraflow-ci-admin")
+        self.assert_blocked("admin")
         self.live.assert_not_called()
 
     def test_missing_actor(self):
@@ -105,9 +105,9 @@ class Approval(unittest.TestCase):
 
     def test_reject_cannot_be_replayed(self):
         self.prepare()
-        gate.decide(self.handle, "REJECT", "admin")
+        gate.decide(self.handle, "REJECT", "libraflow-ci-admin")
         self.assertEqual(self.result()["decision"], "REJECTED")
-        self.assertEqual(self.result()["approver"], "admin")
+        self.assertEqual(self.result()["approver"], "libraflow-ci-admin")
         with self.assertRaises(ValueError):
             self.approve()
         self.live.assert_not_called()
@@ -208,7 +208,7 @@ class Approval(unittest.TestCase):
         offset = 0
         for item in order:
             offset = pipeline.index(item, offset) + len(item)
-        self.assertIn("submitter: 'admin', submitterParameter: 'JENKINS_USER'", pipeline)
+        self.assertIn("submitter: 'libraflow-ci-admin', submitterParameter: 'JENKINS_USER'", pipeline)
         self.assertIn("choices: ['REJECT', 'APPROVE']", pipeline)
         self.assertIn("timeout(time: 15, unit: 'MINUTES')", pipeline)
         self.assertIn("timeout(time: 180, unit: 'MINUTES')", pipeline)

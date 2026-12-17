@@ -10,11 +10,11 @@ import dev_deploy as dd
 import dev_rollback as rollback
 import dev_smoke as smoke
 import release_manifest as rm
+from prod_node import APPROVER
 from publish import require
 from release_files import atomic, inspect_path, locked
 
 REPORT = Path("reports/prod-approval.json")
-APPROVER = "admin"
 WINDOW = dt.timedelta(minutes=15)
 GRACE = dt.timedelta(minutes=5)
 
@@ -72,7 +72,7 @@ def message(candidate, proof):
              "Strict Trivy PASS. 0 HIGH / 0 CRITICAL at image verification. Inherited evidence retained.",
              f"DEV Helm {proof['helm']['revision']} | five digests matched | health passed | "
              f"{len(proof['checks'])}/{len(smoke.CHECKS)} business checks passed.",
-             "Approve only the five DEV-tested images below for this build (15 minutes)."]
+             f"Use {APPROVER} to decide on the five DEV-tested images below (15 minutes)."]
     for name, digest in sorted(proof["digests"].items()):
         lines.append(f"{name} {digest}")
     lines.append("EXCLUDED: loan-export " + candidate["components"]["loan-export"]["manifestDigest"]

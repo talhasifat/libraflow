@@ -32,7 +32,7 @@ class Delivery(unittest.TestCase):
                           revision=self.m["candidateRevision"], digests=self.d)
         self.req = dict(**gate.binding(self.m, self.proof), requestedAt=(NOW-gate.GRACE).isoformat(),
                         expiresAt=(NOW-gate.GRACE+gate.WINDOW).isoformat())
-        self.a = dict(**self.req, requestSha256=rm.checksum(self.req), decision="APPROVED", approver="admin",
+        self.a = dict(**self.req, requestSha256=rm.checksum(self.req), decision="APPROVED", approver="libraflow-ci-admin",
                       decidedAt=NOW.isoformat())
         self.payload = dict(instance=node.INSTANCE, manifest=self.m, approval=self.a, issuedAt=NOW.isoformat(),
                             power=dict(observedAt=NOW.isoformat(), stopAt=NOW.replace(hour=18).isoformat(),
@@ -63,7 +63,7 @@ class Delivery(unittest.TestCase):
             client.authorized(self.handle, rm.checksum(self.a))
 
     def test_rejected_actor_decision_and_exporter(self):
-        for change in (dict(approver="libraflow-ci-admin"), dict(decision="REJECTED"), dict(build=15),
+        for change in (dict(approver="admin"), dict(decision="REJECTED"), dict(build=15),
                        dict(loanExporterApproved=True), dict(digests=dict(self.d, extra="export")),
                        dict(requestSha256="a"*64), dict(revision="c"*40)):
             with self.subTest(change=change), self.assertRaises(ValueError):
