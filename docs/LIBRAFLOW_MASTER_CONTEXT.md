@@ -20,6 +20,8 @@ Last updated 2026-12-15 | Story #660738 | Task #660739
 
 **Milestone 2 review, December 17.** Jenkins quiet-down is active at Build #13. The matching protocol-2 guard was installed after a checksum-verified backup of the CD-08 worker. PROD revision 6, eight ready workloads and four Bound claims passed the protected baseline readback. Token renewal during a read-only watch and a scoped rollback preview passed. Keep Jenkins on hold through PR review. A separate approval is required for deployment.
 
+**Operational checks replace the fixed PROD window.** Before dispatch, Jenkins verifies the assigned EC2 instance is running with healthy status checks and reads the next enabled shutdown from the live Scheduler calendar. The signed guard uses that deadline and checks for active or imminent Loan Exporter work from the live CronJob. It shares the backup collector’s lock during Helm writes and recovery and preserves the fresh backup, manual approval, strict Trivy, runtime digest and rollback requirements. Build #14 was cancelled during tests at the owner’s request. The fresh run requires the updated revision on main and the matching protocol-3 guard and collector.
+
 ### Historical snapshot | 2026-12-11 | Week 2, Checkpoint 2
 Status: The operator reported completed capacity and rolling-replacement verification. The scheduled PROD exporter and the first manual off-node backup passed their engineering checks. Isolated application restore and measured RTO/RPO remain pending.
 

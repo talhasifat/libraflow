@@ -28,7 +28,8 @@ class Recovery(unittest.TestCase):
         self.report = {}
 
     def apply_recovery_fixtures(self):
-        self.enterContext(patch.object(node, "window"))
+        self.enterContext(patch.object(node, "shutdown_budget"))
+        self.enterContext(patch.object(node, "exporter_idle"))
         self.enterContext(patch.object(node, "migrations"))
         self.guarded = self.enterContext(patch.object(node, "protected", return_value=self.guard))
         self.enterContext(patch.object(node, "release_values", return_value=self.values))
@@ -41,7 +42,7 @@ class Recovery(unittest.TestCase):
 
     def recover(self):
         return node.recover(self.record, self.chart, self.values, self.guard,
-                            {6: node.rendered(self.chart), 8: node.rendered(self.candidate)}, self.root, self.report)
+                            {6: node.rendered(self.chart), 8: node.rendered(self.candidate)}, self.root, self.report, {})
 
     def test_seed_anchor_and_record_integrity(self):
         with self.assertRaisesRegex(ValueError, "Missing verified"):
@@ -76,7 +77,8 @@ class Recovery(unittest.TestCase):
             with self.subTest(row=row):
                 self.history[:] = [row]
                 # Use a single distinct fixture stack for each run.
-                with patch.object(node, "window"), patch.object(node, "migrations"), \
+                with patch.object(node, "shutdown_budget"), patch.object(node, "exporter_idle"), \
+                     patch.object(node, "migrations"), \
                      patch.object(node, "protected", return_value=self.guard), \
                      patch.object(node, "release_values", return_value=self.values), \
                      patch.object(node, "release_objects", return_value=self.chart), \

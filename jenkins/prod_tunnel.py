@@ -1,5 +1,8 @@
 """Two fixed loopback forwards. Only the AWS CLI receives the protected AWS file."""
+from concurrent.futures import ThreadPoolExecutor
 from contextlib import contextmanager
+import datetime as dt
+import json
 import os
 from pathlib import Path
 import re
@@ -10,7 +13,9 @@ import ssl
 import subprocess
 import time
 
-from prod_node import INSTANCE, sha
+from zoneinfo import ZoneInfo
+
+from prod_node import INSTANCE, STOP_PREFIX, now, sha, shutdown_budget
 from publish import require
 from release_files import ancestors, inspect_path
 
@@ -36,6 +41,56 @@ def preflight():
                             env=env, capture_output=True, check=True, timeout=20)
     require(caller.stdout.decode().strip() == expected, "Wrong AWS principal")
     return env
+
+
+def power_readback(env):
+    """Read the assigned instance and its enabled one-time shutdowns."""
+    def aws(service, command, *args):
+        result = subprocess.run(AWS + [service, command, *args, "--output", "json"],
+                                env=env, capture_output=True, check=True, timeout=20)
+        return json.loads(result.stdout)
+
+    rows = aws("ec2", "describe-instance-status", "--instance-ids", INSTANCE)["InstanceStatuses"]
+    require(len(rows) == 1 and rows[0]["InstanceId"] == INSTANCE and
+            rows[0]["InstanceState"]["Name"] == "running" and rows[0]["SystemStatus"]["Status"] == "ok" and
+            rows[0]["InstanceStatus"]["Status"] == "ok", "PROD EC2 is not running and healthy")
+    zone = ZoneInfo("Asia/Dhaka")
+    minimum_date = (now().astimezone(zone).date() - dt.timedelta(days=1)).strftime("%Y%m%d")
+    schedules = aws("scheduler", "list-schedules", "--group-name", "default",
+                    "--name-prefix", STOP_PREFIX, "--state", "ENABLED")["Schedules"]
+    require(0 < len(schedules) <= 64, "No bounded set of enabled PROD stop schedules")
+    names = []
+    for row in schedules:
+        name = row["Name"]
+        require(re.fullmatch(re.escape(STOP_PREFIX) + r"[0-9]{8}", name) and
+                row["GroupName"] == "default" and row["State"] == "ENABLED", "Unexpected PROD stop schedule")
+        if name[len(STOP_PREFIX):] >= minimum_date:
+            names.append(name)
+    with ThreadPoolExecutor(max_workers=6) as pool:
+        details = list(pool.map(lambda name: aws("scheduler", "get-schedule", "--name", name,
+                                                "--group-name", "default"), names))
+    observed = now()
+    future = []
+    for name, row in zip(names, details):
+        target = row["Target"]
+        expression = re.fullmatch(r"at\((\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2})\)", row["ScheduleExpression"])
+        require(row["Name"] == name and row["GroupName"] == "default" and row["State"] == "ENABLED" and
+                row["ScheduleExpressionTimezone"] == "Asia/Dhaka" and row["FlexibleTimeWindow"]["Mode"] == "OFF" and
+                target["Arn"] == "arn:aws:scheduler:::aws-sdk:ec2:stopInstances" and
+                target["RoleArn"] == "arn:aws:iam::072262450408:role/trainee-30260-libraflow-role-scheduler" and
+                json.loads(target["Input"]) == {"InstanceIds": [INSTANCE]} and expression, "Unsafe PROD shutdown target")
+        at = dt.datetime.fromisoformat(expression[1]).replace(tzinfo=zone).astimezone(dt.timezone.utc)
+        require(at.astimezone(zone).strftime("%Y%m%d") == name[len(STOP_PREFIX):], "Shutdown name differs from date")
+        retry = target.get("RetryPolicy", {}).get("MaximumEventAgeInSeconds", 86400)
+        require(type(retry) is int and 0 <= retry <= 86400, "Invalid shutdown retry age")
+        require(not at <= observed <= at + dt.timedelta(seconds=retry), "A scheduled PROD shutdown may still be retried")
+        if at > observed:
+            future.append((at, name))
+    require(future, "No future enabled PROD shutdown schedule")
+    stop, name = min(future)
+    proof = dict(observedAt=observed.isoformat(), stopAt=stop.isoformat(), schedule=name)
+    shutdown_budget(proof, observed, minutes=45, fresh=True)
+    return proof
 
 
 def stop(proc):

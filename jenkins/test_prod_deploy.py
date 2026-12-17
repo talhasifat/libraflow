@@ -34,7 +34,9 @@ class Delivery(unittest.TestCase):
                         expiresAt=(NOW-gate.GRACE+gate.WINDOW).isoformat())
         self.a = dict(**self.req, requestSha256=rm.checksum(self.req), decision="APPROVED", approver="admin",
                       decidedAt=NOW.isoformat())
-        self.payload = dict(instance=node.INSTANCE, manifest=self.m, approval=self.a, issuedAt=NOW.isoformat())
+        self.payload = dict(instance=node.INSTANCE, manifest=self.m, approval=self.a, issuedAt=NOW.isoformat(),
+                            power=dict(observedAt=NOW.isoformat(), stopAt=NOW.replace(hour=18).isoformat(),
+                                       schedule=node.STOP_PREFIX+"20261216"))
         self.enterContext(patch.object(gate, "now", return_value=NOW))
         self.enterContext(patch.object(node, "now", return_value=NOW))
         self.enterContext(patch.object(gate, "REPORT", self.folder/"workspace.json"))
@@ -47,7 +49,7 @@ class Delivery(unittest.TestCase):
 
     def test_binding_and_replay(self):
         folder, payload = client.authorized(self.handle, rm.checksum(self.a))
-        self.assertEqual(payload, self.payload)
+        self.assertEqual(payload, {k:v for k,v in self.payload.items() if k != "power"})
         (folder/"prod-dispatch.json").touch()
         with self.assertRaises(ValueError):
             client.authorized(self.handle, rm.checksum(self.a))
@@ -74,13 +76,14 @@ class Delivery(unittest.TestCase):
             node.validate(dict(self.payload, issuedAt=NOW.isoformat(),
                                approval=dict(self.a, decidedAt=(NOW-gate.GRACE).isoformat())), NOW)
 
-    def test_operating_window(self):
-        node.window(NOW.replace(hour=17))
-        for day, hour in [(16, 11), (19, 11), (15, 4), (15, 18)]:
-            with self.assertRaises(ValueError):
-                node.window(NOW.replace(day=day, hour=hour))
-        with self.assertRaises(ValueError):
-            node.window(NOW.replace(hour=17, minute=15))
+    def test_live_shutdown_budget(self):
+        power = self.payload["power"]
+        node.shutdown_budget(power, NOW, minutes=45, fresh=True)
+        node.shutdown_budget(power, NOW.replace(hour=17, minute=30), minutes=15)
+        with self.assertRaisesRegex(ValueError, "Stale PROD"):
+            node.shutdown_budget(power, NOW+dt.timedelta(minutes=3), minutes=45, fresh=True)
+        with self.assertRaisesRegex(ValueError, "Insufficient time"):
+            node.shutdown_budget(power, NOW.replace(hour=17, minute=50), minutes=15)
 
     def test_real_signature_and_chart_packaging(self):
         key = self.folder/"test-key"
@@ -153,6 +156,8 @@ class Delivery(unittest.TestCase):
         self.enterContext(patch.object(node, "ROOT", self.folder))
         self.enterContext(patch.object(node, "known_good", side_effect=lambda record: record))
         self.enterContext(patch.object(node, "kube"))
+        self.enterContext(patch.object(node, "exporter_idle"))
+        self.enterContext(patch.object(node, "backup_idle"))
         def remote(name, filename, revision):
             self.assertEqual(revision, 6 + len(self.upgrades))
             self.helm("upgrade", "-f", filename, "--wait")
@@ -266,6 +271,7 @@ class Delivery(unittest.TestCase):
         self.enterContext(patch.object(gate.dd, "DELIVERY", self.folder))
         self.enterContext(patch.dict(os.environ, PROD_REQUEST=self.handle, PROD_RECEIPT=rm.checksum(self.a)))
         self.enterContext(patch.object(tunnel, "preflight", return_value={}))
+        self.enterContext(patch.object(tunnel, "power_readback", return_value=self.payload["power"]))
         dispatch = self.enterContext(patch.object(client, "deliver", side_effect=TimeoutError))
         original = os.umask(0o077)
         try:
