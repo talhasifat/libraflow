@@ -21,13 +21,32 @@
 | [#660727](https://redmine.bjitgroup.com/issues/660727) | Scheduled exporter and controlled upload are merged | No missing completed implementation. The root Dockerfile predates main runtime hardening. | [PR #10](https://github.com/talhasifat/libraflow/pull/10) · `405b267` | Export chart, Terraform, broker and job helper blobs checked | Merged |
 | [#660728](https://redmine.bjitgroup.com/issues/660728) | Backup recovery inputs and later guard are merged | The root backup script predates the exporter-aware guard already in Git. | [PR #10](https://github.com/talhasifat/libraflow/pull/10) · `85e355c`; [PR #23](https://github.com/talhasifat/libraflow/pull/23) · `57da7f5` | Collector diff and test source compared | Merged |
 
+## Final branch and PR readback
+
+Initial audit base was `60436f7`. Final GitHub readback at 2026-12-18 08:20 UTC observed `main` at [`d7454bc`](https://github.com/talhasifat/libraflow/commit/d7454bcee50ac2f595f8b0ea85f29dd2f4468ac7). Branch pushes targeted their feature or documentation refs only. The merge commits on `main` were already present when read back.
+
+| Redmine | Push | GitHub status |
+| --- | --- | --- |
+| #660722 | Verified | Branch ready for review |
+| #660735 | Verified | Branch ready for review |
+| #660736 | Verified | Merged into main through [PR #29](https://github.com/talhasifat/libraflow/pull/29) |
+| #660737 | Verified | Merged into main through [PR #32](https://github.com/talhasifat/libraflow/pull/32) |
+| #660739 | Verified | Merged into main through [PR #34](https://github.com/talhasifat/libraflow/pull/34) |
+| #660740 | Verified | Branch ready for review |
+| #660741 | Verified | [PR #35](https://github.com/talhasifat/libraflow/pull/35) open |
+| #660743 | Verified | [PR #31](https://github.com/talhasifat/libraflow/pull/31) open |
+| #660744 | Verified | Merged into main through [PR #32](https://github.com/talhasifat/libraflow/pull/32) |
+| #660745 | Verified | [PR #30](https://github.com/talhasifat/libraflow/pull/30) open |
+| #660747 | Verified | [PR #36](https://github.com/talhasifat/libraflow/pull/36) open |
+| #663645 | Verified | Merged into main through [PR #33](https://github.com/talhasifat/libraflow/pull/33) |
+
 ## Review order and operational limits
 
-- Review #660736 before #660740. The existing Gold history starts at `dcf4bda`. Its three application predecessors are already on main and this audit preserved its local commit. Review #660745 after both reporting branches. The replay branch records the verification and can be reviewed independently of the notebook diffs.
-- Merge #660737 before the stacked #660744 branch. The optional CloudWatch reader is a proposed configuration, and no credentials or reader deployment were included. The workstation had five healthy DEV probes, no local listener on PROD tunnel port 19107, and zero healthy PROD probes at audit readback. Both AWS checks for the assigned running instance were OK. The tunnel gap is distinct from app health and remains for the monitoring operator.
-- Review #660739 before reusing the #660743 historical observer. Review #660747 after the supporting evidence branches. Approval or lead sign-off remains a separate human decision.
-- The published branches left GitHub `main` unchanged. The Jenkins SCM job watches `*/main`. A later manual merge can select Loan Export for Databricks files or trigger conservative full checking for previously unknown paths, including monitoring and bootstrap source. Keep the normal verification and human PROD approval in place for any such build.
-- #660748 is In Progress and #660749 is New. The loose loan-migration advisory-lock edit was absent from the running DEV image and was not treated as completed. Existing local credentials, raw payloads, backup archives, state, browser cache, superseded drafts and unrelated planning edits were left in place. The office browser automation fixture was excluded from Git; only its sanitized summaries were included.
+- #660736 has landed, so #660740 is ready for review. The existing Gold history starts at `dcf4bda`. Its three application predecessors are already on main and this audit preserved its local commit. Review #660745 after both reporting branches. The replay branch records the verification and can be reviewed independently of the notebook diffs.
+- PR #32 merged #660737 with its dependent #660744 branch. The optional CloudWatch reader is a proposed configuration, and no credentials or reader deployment were included. The workstation had five healthy DEV probes, no local listener on PROD tunnel port 19107, and zero healthy PROD probes at audit readback. Both AWS checks for the assigned running instance were OK. The tunnel gap is distinct from app health and remains for the monitoring operator.
+- #660739 has landed and supplies the helper for the #660743 historical observer. Review #660747 after the supporting evidence branches. Approval or lead sign-off remains a separate human decision.
+- The audit did not merge or manually trigger Jenkins. The Jenkins SCM job watches `*/main`. Merging can select Loan Export for Databricks files or trigger conservative full checking for previously unknown paths, including monitoring and bootstrap source. Keep the normal verification and human PROD approval in place for any such build.
+- #660748 is In Progress and #660749 is New. The loose loan-migration advisory-lock edit was absent from the running DEV image and was not treated as completed. The main DEV secret generator already includes the tested multiline-file rendering path. The older shared local helper still uses incompatible kubectl flags, and the historic rebuild VM is unavailable for source readback. The reviewed PROD SSM-based workflow is separately tracked in the #660722 branch. Existing local credentials, raw payloads, backup archives, state, browser cache, superseded drafts and unrelated planning edits were left in place. The office browser automation fixture was excluded from Git; only its sanitized summaries were included.
 - All staged files were reviewed and strict secret scanning returned zero findings. CloudWatch/SSM, Databricks and Jenkins live configurations were read back without applying deployments, starting runs, changing power state or recording approval. The historical Databricks replay and rollback evidence documents separate, earlier authorized work. Redmine notes preserve statuses, evidence, percent complete, existing custom fields and time values. No hours or AI contribution were entered.
 
 ## Checkpoint sources
