@@ -1,0 +1,167 @@
+{
+  "observed_utc": "2026-12-18T05:42:26.546956+00:00",
+  "volume": "pvc-15b41a19-eca3-4cb4-825e-dcf13250cd3d",
+  "phase": "Bound",
+  "reclaim": "Retain",
+  "cron_schedule": "30 10 * * 1-5",
+  "active_jobs": 0,
+  "read_mode": "mode=ro&immutable=1",
+  "before_sha256": "49dd813e4a81c4cea835bee48c215691f97d0229b3a594463c7c19828969187b",
+  "after_sha256": "49dd813e4a81c4cea835bee48c215691f97d0229b3a594463c7c19828969187b",
+  "settings": {
+    "first_date": "2026-12-08",
+    "next_date": "2026-12-18"
+  },
+  "runs": [
+    {
+      "day": "2026-12-08",
+      "manifest": {
+        "date": "2026-12-08",
+        "start_utc": "2026-12-07T18:00:00.000000Z",
+        "end_utc": "2026-12-08T18:00:00.000000Z",
+        "records": 0,
+        "borrows": 0,
+        "returns": 0,
+        "size": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "run_id": 727292491828779,
+      "complete": true
+    },
+    {
+      "day": "2026-12-09",
+      "manifest": {
+        "date": "2026-12-09",
+        "start_utc": "2026-12-08T18:00:00.000000Z",
+        "end_utc": "2026-12-09T18:00:00.000000Z",
+        "records": 0,
+        "borrows": 0,
+        "returns": 0,
+        "size": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "run_id": 151367370670103,
+      "complete": true
+    },
+    {
+      "day": "2026-12-10",
+      "manifest": {
+        "date": "2026-12-10",
+        "start_utc": "2026-12-09T18:00:00.000000Z",
+        "end_utc": "2026-12-10T18:00:00.000000Z",
+        "records": 10,
+        "borrows": 10,
+        "returns": 4,
+        "size": 3569,
+        "sha256": "115fbc7cd6355c6fbd3660eccfb72282006413207fa88a1d3e91cb3b9e3c68e6"
+      },
+      "run_id": 841918797018600,
+      "complete": true
+    },
+    {
+      "day": "2026-12-11",
+      "manifest": {
+        "date": "2026-12-11",
+        "start_utc": "2026-12-10T18:00:00.000000Z",
+        "end_utc": "2026-12-11T18:00:00.000000Z",
+        "records": 4,
+        "borrows": 4,
+        "returns": 3,
+        "size": 1454,
+        "sha256": "dd838a2bb61ff2a6be4423e9677224caf42f56784eb9522e95535c9f905766a4"
+      },
+      "run_id": 1104120586986251,
+      "complete": true
+    },
+    {
+      "day": "2026-12-12",
+      "manifest": {
+        "date": "2026-12-12",
+        "start_utc": "2026-12-11T18:00:00.000000Z",
+        "end_utc": "2026-12-12T18:00:00.000000Z",
+        "records": 0,
+        "borrows": 0,
+        "returns": 0,
+        "size": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "run_id": 694089443712623,
+      "complete": true
+    },
+    {
+      "day": "2026-12-13",
+      "manifest": {
+        "date": "2026-12-13",
+        "start_utc": "2026-12-12T18:00:00.000000Z",
+        "end_utc": "2026-12-13T18:00:00.000000Z",
+        "records": 0,
+        "borrows": 0,
+        "returns": 0,
+        "size": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "run_id": 964618267870634,
+      "complete": true
+    },
+    {
+      "day": "2026-12-14",
+      "manifest": {
+        "date": "2026-12-14",
+        "start_utc": "2026-12-13T18:00:00.000000Z",
+        "end_utc": "2026-12-14T18:00:00.000000Z",
+        "records": 1,
+        "borrows": 1,
+        "returns": 1,
+        "size": 376,
+        "sha256": "83afcbb49faba8fdc59f35a295492c38402de018ee8805283e13fb27b8e167b2"
+      },
+      "run_id": 728752818112635,
+      "complete": true
+    },
+    {
+      "day": "2026-12-15",
+      "manifest": {
+        "date": "2026-12-15",
+        "start_utc": "2026-12-14T18:00:00.000000Z",
+        "end_utc": "2026-12-15T18:00:00.000000Z",
+        "records": 0,
+        "borrows": 0,
+        "returns": 0,
+        "size": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "run_id": 608145580326338,
+      "complete": true
+    },
+    {
+      "day": "2026-12-16",
+      "manifest": {
+        "date": "2026-12-16",
+        "start_utc": "2026-12-15T18:00:00.000000Z",
+        "end_utc": "2026-12-16T18:00:00.000000Z",
+        "records": 0,
+        "borrows": 0,
+        "returns": 0,
+        "size": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "run_id": 67080870668115,
+      "complete": true
+    },
+    {
+      "day": "2026-12-17",
+      "manifest": {
+        "date": "2026-12-17",
+        "start_utc": "2026-12-16T18:00:00.000000Z",
+        "end_utc": "2026-12-17T18:00:00.000000Z",
+        "records": 0,
+        "borrows": 0,
+        "returns": 0,
+        "size": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "run_id": 1113334458227331,
+      "complete": true
+    }
+  ]
+}
