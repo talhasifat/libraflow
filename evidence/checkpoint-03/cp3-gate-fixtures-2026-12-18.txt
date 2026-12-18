@@ -1,0 +1,10 @@
+LibraFlow Jenkins gate regression, 18 December 2026
+Source: dcf4bda2b5000aaf1c1be4b6dbac0840abd20126 (Build #18 candidate)
+Execution: isolated Linux Git archive. python3 -B -m unittest discover -s jenkins -p test_gates.py -v
+Result: 12 tests passed.
+Verified affected-service selection, application-test failure, preview publication guard,
+running the scanner on affected images, failing vulnerability/dependency/Dockerfile gates,
+secret-scan rejection and failure of the scanner itself.
+The negative cases use simulated scanner exit status and reports. They verify gate behavior
+without launching Jenkins, publishing an image or changing either environment.
+Live passing scan and test records remain attached separately.
