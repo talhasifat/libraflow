@@ -1,0 +1,61 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "ReadCloudWatchMetricsInOhio",
+      "Effect": "Allow",
+      "Action": [
+        "cloudwatch:GetMetricData",
+        "cloudwatch:ListMetrics"
+      ],
+      "Resource": "*",
+      "Condition": {
+        "StringEquals": {
+          "aws:RequestedRegion": "us-east-2"
+        }
+      }
+    },
+    {
+      "Sid": "ListLogGroupsAndCancelQueriesInOhio",
+      "Effect": "Allow",
+      "Action": [
+        "logs:DescribeLogGroups",
+        "logs:StopQuery"
+      ],
+      "Resource": "*",
+      "Condition": {
+        "StringEquals": {
+          "aws:RequestedRegion": "us-east-2"
+        }
+      }
+    },
+    {
+      "Sid": "QueryTheSixLibraFlowProdLogGroups",
+      "Effect": "Allow",
+      "Action": [
+        "logs:StartQuery",
+        "logs:GetQueryResults",
+        "logs:FilterLogEvents"
+      ],
+      "Resource": [
+        "arn:aws:logs:us-east-2:072262450408:log-group:/trainee-30260/libraflow/prod/book-service",
+        "arn:aws:logs:us-east-2:072262450408:log-group:/trainee-30260/libraflow/prod/book-service:*",
+        "arn:aws:logs:us-east-2:072262450408:log-group:/trainee-30260/libraflow/prod/frontend",
+        "arn:aws:logs:us-east-2:072262450408:log-group:/trainee-30260/libraflow/prod/frontend:*",
+        "arn:aws:logs:us-east-2:072262450408:log-group:/trainee-30260/libraflow/prod/host",
+        "arn:aws:logs:us-east-2:072262450408:log-group:/trainee-30260/libraflow/prod/host:*",
+        "arn:aws:logs:us-east-2:072262450408:log-group:/trainee-30260/libraflow/prod/loan-service",
+        "arn:aws:logs:us-east-2:072262450408:log-group:/trainee-30260/libraflow/prod/loan-service:*",
+        "arn:aws:logs:us-east-2:072262450408:log-group:/trainee-30260/libraflow/prod/notification-service",
+        "arn:aws:logs:us-east-2:072262450408:log-group:/trainee-30260/libraflow/prod/notification-service:*",
+        "arn:aws:logs:us-east-2:072262450408:log-group:/trainee-30260/libraflow/prod/user-service",
+        "arn:aws:logs:us-east-2:072262450408:log-group:/trainee-30260/libraflow/prod/user-service:*"
+      ],
+      "Condition": {
+        "StringEquals": {
+          "aws:RequestedRegion": "us-east-2"
+        }
+      }
+    }
+  ]
+}
