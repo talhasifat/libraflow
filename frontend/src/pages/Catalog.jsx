@@ -4,6 +4,7 @@ import { Link, useNavigate, useParams, useSearchParams } from 'react-router-dom'
 import { Badge, BookCard, Cover, Empty, Feedback, Loading, Pager, SearchForm, Confirm } from '../components/ui.jsx'
 import { useAuth } from '../context/Auth.jsx'
 import { useQuery } from '../hooks/useQuery.js'
+import { createBorrowKey } from '../services/borrowKey.js'
 
 const heroImage = import.meta.env.BASE_URL + 'library.jpg'
 const itemsPath = '/books'
@@ -148,7 +149,7 @@ function BookDetailContent({ id }) {
     </article>
     {confirm && <Confirm title="Borrow this book?" description={'A copy of ' + book.title + ' will be added to your loans. You can see its due date in My loans.'}
       confirmLabel="Borrow book" onClose={() => setConfirm(false)} onConfirm={async () => {
-        key.current ??= crypto.randomUUID()
+        key.current ??= createBorrowKey()
         try {
           const { data } = await request('loans', '/loans/borrow', { method: 'POST', body: { book_id: id }, key: key.current })
           setLoan(data)
