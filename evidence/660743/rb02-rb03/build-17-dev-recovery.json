@@ -1,0 +1,181 @@
+{
+  "build": 17,
+  "revision": "c483bbce8c2914e5731fd1ede98832a5f9fab54c",
+  "trigger": "SCM polling",
+  "result": "FAILURE",
+  "change": "Frontend only",
+  "selection": {
+    "base": "260800ec9c47c69b80c30e1c562644d0d74d93de",
+    "head": "c483bbce8c2914e5731fd1ede98832a5f9fab54c",
+    "deferred": false,
+    "build": [
+      "frontend"
+    ],
+    "test": [
+      "frontend"
+    ],
+    "helm": false
+  },
+  "jenkinsUnitTests": 188,
+  "trivy": {
+    "source-secrets": 0,
+    "frontend-dependencies": 0,
+    "frontend-dockerfile": 0,
+    "frontend-secrets": 0,
+    "frontend-scan": 0
+  },
+  "publication": {
+    "commit": "c483bbce8c2914e5731fd1ede98832a5f9fab54c",
+    "service": "frontend",
+    "digest": "sha256:283f3ad4f08432d9501e1b3740bb3bddefe7b065a1ddc2c3d822d41c86cd0bc1",
+    "configDigest": "sha256:42fc3fdd1c67fcadf069bb0260e4b01f8d28057ae78370ec4add45e8ae5bd841"
+  },
+  "candidateReleaseSha256": "e22aff8f994b8fca7ef482708c84325931b451e66953db63925fe58d49c46d62",
+  "stages": {
+    "Checkout and select": "SUCCESS",
+    "Tracked source secrets": "SUCCESS",
+    "Tests and configuration": "SUCCESS",
+    "Build candidates": "SUCCESS",
+    "Trivy security gate": "SUCCESS",
+    "Publish immutable candidates": "SUCCESS",
+    "Generate complete release manifest": "SUCCESS",
+    "Declarative: Post Actions": "SUCCESS",
+    "DEV access preflight": "SUCCESS",
+    "Deploy and verify DEV": "SUCCESS",
+    "DEV business smoke": "FAILED",
+    "Recover verified DEV release": "SUCCESS"
+  },
+  "devDeployment": {
+    "status": "success",
+    "step": "complete",
+    "helm": {
+      "revision": 8,
+      "status": "deployed"
+    },
+    "manifest": "e22aff8f994b8fca7ef482708c84325931b451e66953db63925fe58d49c46d62",
+    "health": {
+      "book-service": "HTTP 2xx",
+      "frontend": "HTTP 200",
+      "loan-service": "HTTP 2xx",
+      "notification-service": "HTTP 2xx",
+      "user-service": "HTTP 2xx"
+    }
+  },
+  "candidateHtml": {
+    "title": "LibraFlow | Library Catalog and Loans",
+    "htmlSha256": "ea914a9012f8e809d8bbc6bff4298c8f737798b6803c00ced432ebf87f925eb6",
+    "imageDigest": "sha256:283f3ad4f08432d9501e1b3740bb3bddefe7b065a1ddc2c3d822d41c86cd0bc1",
+    "configDigest": "sha256:42fc3fdd1c67fcadf069bb0260e4b01f8d28057ae78370ec4add45e8ae5bd841",
+    "source": "verified DEV containerd content from previously deployed candidate"
+  },
+  "smokeFailure": {
+    "status": "blocked",
+    "step": "workflow",
+    "error": "CalledProcessError",
+    "checks": [
+      "librarian-login",
+      "member-registration"
+    ],
+    "helm": {
+      "revision": 8,
+      "status": "deployed"
+    }
+  },
+  "authServiceReadback": {
+    "window": [
+      "2026-12-17T07:56:34.414000Z",
+      "2026-12-17T07:57:34.751000Z"
+    ],
+    "requests": [
+      {
+        "at": "2026-12-17T07:57:18.773000Z",
+        "route": "/api/v1/auth/login",
+        "status": 200
+      },
+      {
+        "at": "2026-12-17T07:57:20.789000Z",
+        "route": "/api/v1/auth/register",
+        "status": 201
+      }
+    ]
+  },
+  "automaticDevRecovery": {
+    "status": "recovered",
+    "step": "complete",
+    "recoveredHelm": {
+      "revision": 9,
+      "status": "deployed"
+    },
+    "failedHelm": {
+      "revision": 8,
+      "status": "deployed"
+    },
+    "runtime": {
+      "book-service": [
+        {
+          "image": "072262450408.dkr.ecr.us-east-2.amazonaws.com/trainee-30260-libraflow-ecr-book-service@sha256:17d8d1261a08c7191d160818fa26f42d5dd2c96d3bccaf1a0666f31a51eef469",
+          "migrationExit": null,
+          "ready": true
+        }
+      ],
+      "frontend": [
+        {
+          "image": "072262450408.dkr.ecr.us-east-2.amazonaws.com/trainee-30260-libraflow-ecr-frontend@sha256:3fb23bdd3432d522153aac72561a7579170da0f58fe770375904b861d6dfd75e",
+          "migrationExit": null,
+          "ready": true
+        }
+      ],
+      "loan-service": [
+        {
+          "image": "072262450408.dkr.ecr.us-east-2.amazonaws.com/trainee-30260-libraflow-ecr-loan-service@sha256:7f6a7ecb70df4d6decd336b8447b2e575b845174ab2e457c8bd1c1d67dee58e4",
+          "migrationExit": 0,
+          "ready": true
+        }
+      ],
+      "notification-service": [
+        {
+          "image": "072262450408.dkr.ecr.us-east-2.amazonaws.com/trainee-30260-libraflow-ecr-notification-service@sha256:3f952c23c4b37fa590eefaacd57a632e113ea49343277cb6d538f95b50fd0e24",
+          "migrationExit": null,
+          "ready": true
+        }
+      ],
+      "user-service": [
+        {
+          "image": "072262450408.dkr.ecr.us-east-2.amazonaws.com/trainee-30260-libraflow-ecr-user-service@sha256:61cb3653d3e2c6a98cd8794edf9a91fc918c2aa58502939452eb8a365aa4ce9f",
+          "migrationExit": 0,
+          "ready": true
+        }
+      ]
+    },
+    "target": 7,
+    "manifest": "580e5e3bc908854ede57fd9f6ebf4a73a71df1816147911904d022bf6abd60cd",
+    "checks": [
+      "librarian-login",
+      "member-registration",
+      "member-login",
+      "catalog-create",
+      "catalog-search",
+      "borrow",
+      "active-loan",
+      "borrow-idempotency",
+      "inventory-decrement",
+      "single-active-loan",
+      "borrow-notification",
+      "return",
+      "inventory-restored",
+      "return-notification",
+      "returned-loan-history"
+    ],
+    "afterHealth": {
+      "book-service": "HTTP 2xx",
+      "frontend": "HTTP 200",
+      "loan-service": "HTTP 2xx",
+      "notification-service": "HTTP 2xx",
+      "user-service": "HTTP 2xx"
+    },
+    "persistenceVerified": true,
+    "secretsUnchanged": true,
+    "promotionAllowed": false
+  },
+  "prodApprovalReached": false
+}
