@@ -2,6 +2,10 @@
 
 Last updated 2026-12-15 | Story #660738 | Task #660739
 
+## Redmine-to-Git synchronization | December 18
+
+The audit compared Redmine completion records, deployed implementations, local worktrees, and GitHub main at `60436f7`. The Jenkins delivery and HTTP browser fixes were already merged. Separate review branches now carry the missing Bronze/Silver notebook, workstation monitoring and CloudWatch source, scoped CI publisher and PROD bootstrap configuration, and sanitized evidence. The existing Gold commit `d0afbaf` is preserved on its now-published feature branch. Review #660736 before #660740, #660737 before #660744, and #660739 before reusing the #660743 observer. The report lists verified remote tips, tests, merge order and pending evidence. GitHub readback found that PR #29 merged Bronze/Silver and PR #32 merged both monitoring branches. The Gold source and remaining review branches are listed in the audit report. Checkpoint acceptance, the first scheduled four-task reporting run, named dashboard reviewer access and the workstation PROD tunnel are still open. #660748 stays In Progress and #660749 stays New. [Audit report](../evidence/checkpoint-03/redmine-git-sync-2026-12-18.md) · [Checkpoint evidence branch](https://github.com/talhasifat/libraflow/tree/docs/task-660747-checkpoint-3-evidence)
+
 **Milestone 1 completed through DEV.** Main `ac76927` passed SCM-triggered Jenkins Build #13 with 162 tests, 25 security checks, six immutable publications and 15 DEV business checks. Helm revision 5 is the verified DEV target. Manifest SHA-256 `b89f50f6dd9ded7a9c12a931762b27d08cc57861ad3d45b6b0d924a552c821e9`.
 
 **CD-07 is local.** The [manual approval gate](../jenkins/README.md#manual-prod-approval-cd-07) binds the owner-authorized human Jenkins ID `admin` to a single verified release of the five DEV applications. Loan Exporter is separate. The 55 focused tests and native syntax validation passed. Live input remains pending for the consolidated CD-07 through CD-09 integration. No PROD promotion occurred.
