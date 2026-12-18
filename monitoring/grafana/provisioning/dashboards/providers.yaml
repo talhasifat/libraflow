@@ -1,0 +1,9 @@
+apiVersion: 1
+providers:
+  - name: LibraFlow
+    folder: LibraFlow
+    type: file
+    updateIntervalSeconds: 30
+    disableDeletion: true
+    options:
+      path: /var/lib/libraflow-dashboards

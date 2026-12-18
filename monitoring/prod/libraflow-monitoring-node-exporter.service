@@ -1,0 +1,18 @@
+[Unit]
+Description=LibraFlow PROD Node Exporter on loopback
+After=network.target
+
+[Service]
+ExecStart=/usr/bin/prometheus-node-exporter --web.listen-address=127.0.0.1:9100 --collector.disable-defaults --collector.cpu --collector.meminfo --collector.filesystem --collector.filesystem.mount-points-exclude=^/.+ --collector.netdev --collector.netdev.device-exclude= --collector.netdev.device-include=^(en|eth).+
+DynamicUser=yes
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+RestrictAddressFamilies=AF_INET AF_NETLINK AF_UNIX
+MemoryAccounting=yes
+CPUAccounting=yes
+MemoryMax=80M
+Restart=on-failure
+
+[Install]
+WantedBy=multi-user.target

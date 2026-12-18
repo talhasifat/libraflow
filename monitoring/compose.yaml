@@ -1,0 +1,67 @@
+name: libraflow-monitoring
+services:
+  prometheus:
+    image: prom/prometheus:v3.5.0
+    command: ["--config.file=/etc/prometheus/prometheus.yml", "--storage.tsdb.path=/prometheus", "--storage.tsdb.retention.time=7d", "--storage.tsdb.retention.size=1GB"]
+    volumes:
+      - ./prometheus.yml:/etc/prometheus/prometheus.yml:ro
+      - ./.runtime/targets:/etc/prometheus/targets:ro
+      - prometheus:/prometheus
+    ports: ["127.0.0.1:${PROMETHEUS_PORT:-9090}:9090"]
+    extra_hosts: ["host.docker.internal:host-gateway"]
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1:9090/-/ready"]
+      interval: 5s
+      timeout: 3s
+      retries: 12
+    restart: unless-stopped
+  blackbox:
+    image: prom/blackbox-exporter:v0.27.0
+    command: ["--config.file=/etc/blackbox/blackbox.yml"]
+    volumes: ["./blackbox.yml:/etc/blackbox/blackbox.yml:ro"]
+    extra_hosts: ["host.docker.internal:host-gateway"]
+    restart: unless-stopped
+  grafana:
+    image: grafana/grafana:12.3.0
+    env_file: ./.runtime/grafana.env
+    environment:
+      GF_AUTH_ANONYMOUS_ENABLED: "false"
+      GF_USERS_ALLOW_SIGN_UP: "false"
+      GF_ANALYTICS_REPORTING_ENABLED: "false"
+      GF_PLUGINS_PREINSTALL_DISABLED: "true"
+      GF_FEATURE_TOGGLES_ENABLE: dashboardNewLayouts
+      GF_SECURITY_ADMIN_PASSWORD__FILE: /run/grafana-admin-password
+      GF_PATHS_CONFIG: /run/libraflow-grafana.ini
+      AWS_CONFIG_FILE: /run/monitoring-aws/config
+      AWS_SHARED_CREDENTIALS_FILE: /run/monitoring-aws/credentials
+      AWS_PROFILE: ${MONITOR_AWS_PROFILE:-default}
+      AWS_EC2_METADATA_DISABLED: "true"
+    volumes:
+      - grafana:/var/lib/grafana
+      - ./.runtime/grafana-admin-password:/run/grafana-admin-password:ro
+      - ./.runtime/grafana.ini:/run/libraflow-grafana.ini:ro
+      - ./.runtime/smtp:/run/libraflow-smtp:ro
+      - ./.runtime/alerting:/etc/grafana/provisioning/alerting:ro
+      - ./grafana/provisioning/dashboards:/etc/grafana/provisioning/dashboards:ro
+      - ./grafana/provisioning/datasources:/etc/grafana/provisioning/datasources:ro
+      - ./.runtime/dashboard:/var/lib/libraflow-dashboards:ro
+      - ${MONITOR_AWS_DIR:-./.runtime/aws}:/run/monitoring-aws:ro
+    ports: ["127.0.0.1:${GRAFANA_PORT:-3000}:3000"]
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1:3000/api/health"]
+      interval: 5s
+      timeout: 3s
+      retries: 12
+    restart: unless-stopped
+  notification:
+    image: python:3.12-alpine
+    command: ["python3", "-IB", "/opt/notification.py"]
+    volumes:
+      - ./notification.py:/opt/notification.py:ro
+      - ./.runtime/canary:/run/canary:ro
+      - notifications:/data
+    restart: unless-stopped
+volumes:
+  prometheus:
+  grafana:
+  notifications:
