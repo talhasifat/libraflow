@@ -1,0 +1,301 @@
+{
+  "pullRequest": 26,
+  "revision": "dcf4bda2b5000aaf1c1be4b6dbac0840abd20126",
+  "jenkins": {
+    "_class": "org.jenkinsci.plugins.workflow.job.WorkflowRun",
+    "actions": [
+      {
+        "causes": [
+          {
+            "_class": "hudson.triggers.SCMTrigger$SCMTriggerCause",
+            "shortDescription": "Started by an SCM change"
+          }
+        ]
+      },
+      {
+        "lastBuiltRevision": {
+          "SHA1": "dcf4bda2b5000aaf1c1be4b6dbac0840abd20126"
+        }
+      }
+    ],
+    "building": false,
+    "duration": 796136,
+    "number": 18,
+    "result": "SUCCESS",
+    "timestamp": 1797496438387,
+    "stages": {
+      "Checkout and select": "SUCCESS",
+      "Tracked source secrets": "SUCCESS",
+      "Tests and configuration": "SUCCESS",
+      "Build candidates": "SUCCESS",
+      "Trivy security gate": "SUCCESS",
+      "Publish immutable candidates": "SUCCESS",
+      "Generate complete release manifest": "SUCCESS",
+      "Declarative: Post Actions": "SUCCESS",
+      "DEV access preflight": "SUCCESS",
+      "Deploy and verify DEV": "SUCCESS",
+      "DEV business smoke": "SUCCESS",
+      "Manual PROD approval": "SUCCESS",
+      "Deploy, verify and recover PROD via SSM": "SUCCESS"
+    },
+    "finishedAt": "2026-12-17T08:47:14.523Z",
+    "unitTests": 188,
+    "frontendBuild": true,
+    "trivyFindingsByReport": {
+      "source-secrets": 0,
+      "frontend-dependencies": 0,
+      "frontend-dockerfile": 0,
+      "frontend-secrets": 0,
+      "frontend-scan": 0
+    }
+  },
+  "selection": {
+    "base": "c483bbce8c2914e5731fd1ede98832a5f9fab54c",
+    "head": "dcf4bda2b5000aaf1c1be4b6dbac0840abd20126",
+    "deferred": false,
+    "build": [
+      "frontend"
+    ],
+    "test": [
+      "frontend"
+    ],
+    "helm": false
+  },
+  "ecr": {
+    "digest": "sha256:8052f90a51ac75f913e6201c24cdffd9fc05368ff477a2151e138064235c326b",
+    "tags": [
+      "git-dcf4bda2b5000aaf1c1be4b6dbac0840abd20126"
+    ]
+  },
+  "releaseManifestSha256": "3caf212de80aaa31a3feb3a87b7eddff348d256a69fa6a8b6bc327f0c8b1f00a",
+  "approved": {
+    "decision": "APPROVED",
+    "decidedAt": "2026-12-17T08:43:54.897476+00:00",
+    "approver": "libraflow-ci-admin",
+    "manifest": "3caf212de80aaa31a3feb3a87b7eddff348d256a69fa6a8b6bc327f0c8b1f00a",
+    "build": 18,
+    "revision": "dcf4bda2b5000aaf1c1be4b6dbac0840abd20126"
+  },
+  "dev": {
+    "status": "success",
+    "step": "complete",
+    "build": 18,
+    "helm": {
+      "revision": 10,
+      "status": "deployed"
+    },
+    "checks": [
+      "librarian-login",
+      "member-registration",
+      "member-login",
+      "catalog-create",
+      "catalog-search",
+      "borrow",
+      "active-loan",
+      "borrow-idempotency",
+      "inventory-decrement",
+      "single-active-loan",
+      "borrow-notification",
+      "return",
+      "inventory-restored",
+      "return-notification",
+      "returned-loan-history"
+    ],
+    "digests": {
+      "book-service": "sha256:17d8d1261a08c7191d160818fa26f42d5dd2c96d3bccaf1a0666f31a51eef469",
+      "frontend": "sha256:8052f90a51ac75f913e6201c24cdffd9fc05368ff477a2151e138064235c326b",
+      "loan-service": "sha256:7f6a7ecb70df4d6decd336b8447b2e575b845174ab2e457c8bd1c1d67dee58e4",
+      "notification-service": "sha256:3f952c23c4b37fa590eefaacd57a632e113ea49343277cb6d538f95b50fd0e24",
+      "user-service": "sha256:61cb3653d3e2c6a98cd8794edf9a91fc918c2aa58502939452eb8a365aa4ce9f"
+    },
+    "manifest": "3caf212de80aaa31a3feb3a87b7eddff348d256a69fa6a8b6bc327f0c8b1f00a",
+    "afterHealth": {
+      "book-service": "HTTP 2xx",
+      "frontend": "HTTP 200",
+      "loan-service": "HTTP 2xx",
+      "notification-service": "HTTP 2xx",
+      "user-service": "HTTP 2xx"
+    },
+    "browser": {
+      "title": "LibraFlow | Library Management System",
+      "htmlSha256": "243e55ecdb6da18d43cfb5868f1cd679bf6f62cc78583b7cbfd40140ad0d964b",
+      "readyEndpoints": 1,
+      "frontendDigest": "sha256:8052f90a51ac75f913e6201c24cdffd9fc05368ff477a2151e138064235c326b",
+      "assets": {
+        "/assets/index-BWVajhDl.js": {
+          "bytes": 281996,
+          "media": "application/javascript",
+          "sha256": "3fdceda150cefab121834d61394032d82f5463851fe8954f397667ee7bdafa4e"
+        },
+        "/assets/index-Bl6axz7N.css": {
+          "bytes": 24956,
+          "media": "text/css",
+          "sha256": "272f651fdd0e496c9ad28004cb25f0a0b271790a16a4b8ddf253996ee2e5d298"
+        },
+        "/library.jpg": {
+          "bytes": 246495,
+          "media": "image/jpeg",
+          "sha256": "e1311824c7a8edb69f2b02d01be20cbffcee3e456875fe00ac133ece61c80892"
+        }
+      }
+    }
+  },
+  "prod": {
+    "applicationHealth": 5,
+    "boundPvcs": 4,
+    "knownGoodRevision": 14,
+    "knownGoodSha256": "7b079610150167d01a5ed53e7b473b53fc56efc2ecfc55d24974d8d6d54e9dcb",
+    "onlyChangedApplication": "frontend",
+    "pending": false,
+    "prodRevision": 14,
+    "protectedMatchesPrevious": true,
+    "readyStatefulSets": 3,
+    "runtimeDigests": {
+      "book-service": "sha256:17d8d1261a08c7191d160818fa26f42d5dd2c96d3bccaf1a0666f31a51eef469",
+      "frontend": "sha256:8052f90a51ac75f913e6201c24cdffd9fc05368ff477a2151e138064235c326b",
+      "loan-service": "sha256:7f6a7ecb70df4d6decd336b8447b2e575b845174ab2e457c8bd1c1d67dee58e4",
+      "notification-service": "sha256:3f952c23c4b37fa590eefaacd57a632e113ea49343277cb6d538f95b50fd0e24",
+      "user-service": "sha256:61cb3653d3e2c6a98cd8794edf9a91fc918c2aa58502939452eb8a365aa4ce9f"
+    },
+    "previousRevision": 13,
+    "jenkinsDigests": {
+      "book-service": "sha256:17d8d1261a08c7191d160818fa26f42d5dd2c96d3bccaf1a0666f31a51eef469",
+      "frontend": "sha256:8052f90a51ac75f913e6201c24cdffd9fc05368ff477a2151e138064235c326b",
+      "loan-service": "sha256:7f6a7ecb70df4d6decd336b8447b2e575b845174ab2e457c8bd1c1d67dee58e4",
+      "notification-service": "sha256:3f952c23c4b37fa590eefaacd57a632e113ea49343277cb6d538f95b50fd0e24",
+      "user-service": "sha256:61cb3653d3e2c6a98cd8794edf9a91fc918c2aa58502939452eb8a365aa4ce9f"
+    },
+    "publicBrowser": {
+      "url": "http://18.216.112.86/",
+      "status": 200,
+      "title": "LibraFlow | Library Management System"
+    }
+  },
+  "devProdDigestEquality": true,
+  "traffic": {
+    "byEndpoint": {
+      "asset:/assets/index-BWVajhDl.js": {
+        "failedAt": [],
+        "http200": 637,
+        "p95Ms": 31.4,
+        "passed": 637,
+        "statuses": {
+          "200": 637
+        }
+      },
+      "asset:/assets/index-Bl6axz7N.css": {
+        "failedAt": [],
+        "http200": 637,
+        "p95Ms": 29,
+        "passed": 637,
+        "statuses": {
+          "200": 637
+        }
+      },
+      "asset:/library.jpg": {
+        "failedAt": [],
+        "http200": 637,
+        "p95Ms": 30.7,
+        "passed": 637,
+        "statuses": {
+          "200": 637
+        }
+      },
+      "book-service": {
+        "failedAt": [],
+        "http200": 637,
+        "p95Ms": 20.9,
+        "passed": 637,
+        "statuses": {
+          "200": 637
+        }
+      },
+      "catalog": {
+        "failedAt": [],
+        "http200": 637,
+        "p95Ms": 35.8,
+        "passed": 637,
+        "statuses": {
+          "200": 637
+        }
+      },
+      "frontend": {
+        "failedAt": [],
+        "http200": 637,
+        "p95Ms": 16.2,
+        "passed": 637,
+        "statuses": {
+          "200": 637
+        }
+      },
+      "ingress": {
+        "failedAt": [],
+        "http200": 637,
+        "p95Ms": 27.4,
+        "passed": 637,
+        "statuses": {
+          "200": 637
+        }
+      },
+      "loan-service": {
+        "failedAt": [],
+        "http200": 637,
+        "p95Ms": 30.3,
+        "passed": 637,
+        "statuses": {
+          "200": 637
+        }
+      },
+      "notification-service": {
+        "failedAt": [],
+        "http200": 637,
+        "p95Ms": 24.8,
+        "passed": 637,
+        "statuses": {
+          "200": 637
+        }
+      },
+      "user-service": {
+        "failedAt": [],
+        "http200": 637,
+        "p95Ms": 18.2,
+        "passed": 637,
+        "statuses": {
+          "200": 637
+        }
+      }
+    },
+    "durationSeconds": 1272.093179,
+    "first": "2026-12-17T08:46:05.603813+00:00",
+    "frontendFirstCandidate": "2026-12-17T08:46:27.605402+00:00",
+    "frontendLastBaseline": "2026-12-17T08:46:49.606915+00:00",
+    "frontendVersions": {
+      "baseline": 18,
+      "candidate": 619
+    },
+    "grade": "node-local monitoring",
+    "http200": 6370,
+    "ingressFirstCandidate": "2026-12-17T08:46:27.605402+00:00",
+    "ingressLastBaseline": "2026-12-17T08:46:45.606560+00:00",
+    "ingressVersions": {
+      "baseline": 16,
+      "candidate": 621
+    },
+    "last": "2026-12-17T09:07:17.696992+00:00",
+    "maxRoundGapSeconds": 2.00114,
+    "p95Ms": 27.9,
+    "passed": 6370,
+    "requestCount": 6370,
+    "rounds": 637,
+    "sampleLogSha256": "246b28e2482946cb81b2969661ea87427c706670a1d63097ec8a58e473c7271a",
+    "stderrBytes": 0,
+    "stopped": true,
+    "secondsAfterApproval": 130.706
+  },
+  "changedImageProdRollback": "deferred",
+  "observerCleanup": {
+    "processStopped": true,
+    "stagingRemoved": true,
+    "operatorSsmExitCode": 0
+  }
+}
