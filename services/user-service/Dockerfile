@@ -10,7 +10,7 @@ RUN npm ci --omit=dev --no-audit --no-fund && npm run generate
 FROM base AS runtime
 # Prisma migrations use the local CLI directly. Keep npm in the build stage only.
 RUN apk add --no-cache --upgrade \
-        'busybox>=1.37.0-r31' 'busybox-binsh>=1.37.0-r31' 'ssl_client>=1.37.0-r31' \
+        'busybox>=1.37.0-r34' 'busybox-binsh>=1.37.0-r34' 'ssl_client>=1.37.0-r34' \
     && rm -rf /usr/local/lib/node_modules/npm /usr/local/bin/npm /usr/local/bin/npx
 ENV NODE_ENV=production HOST=0.0.0.0 PORT=3001
 COPY package.json ./
