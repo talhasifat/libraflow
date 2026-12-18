@@ -1,0 +1,52 @@
+{
+  "mode": "prod",
+  "origin": "http://3.139.85.244",
+  "started": "2026-12-18T07:54:56.119Z",
+  "finished": "2026-12-18T07:55:16.847Z",
+  "browser": "Edg/159.0.4402.55",
+  "crypto": {
+    "secureContext": false,
+    "randomUUID": "undefined",
+    "getRandomValues": "function"
+  },
+  "result": "passed",
+  "bundle_sha256": "14e74e9ffc46a72a3a2a12397651e72dabc076d7cf6e6b4159c6895ae5a5f003",
+  "initial_http_status": 201,
+  "replay_http_status": 200,
+  "return_http_status": 200,
+  "same_key": true,
+  "same_loan": true,
+  "initial_response_dropped_by_browser_test": true,
+  "counts": [
+    {
+      "phase": "before borrow",
+      "loans": 0,
+      "available_copies": 4,
+      "loan_statuses": []
+    },
+    {
+      "phase": "after server committed, before browser retry",
+      "loans": 1,
+      "available_copies": 3,
+      "loan_statuses": [
+        "ACTIVE"
+      ]
+    },
+    {
+      "phase": "after same-key browser retry",
+      "loans": 1,
+      "available_copies": 3,
+      "loan_statuses": [
+        "ACTIVE"
+      ]
+    },
+    {
+      "phase": "after browser return",
+      "loans": 1,
+      "available_copies": 4,
+      "loan_statuses": [
+        "RETURNED"
+      ]
+    }
+  ]
+}

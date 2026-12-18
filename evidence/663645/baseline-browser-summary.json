@@ -1,0 +1,29 @@
+{
+  "mode": "baseline",
+  "origin": "http://192.168.56.57",
+  "started": "2026-12-18T06:03:16.218Z",
+  "finished": "2026-12-18T06:03:20.631Z",
+  "browser": "Chrome/158.0.8127.109",
+  "crypto": {
+    "secureContext": false,
+    "randomUUID": "undefined",
+    "getRandomValues": "function"
+  },
+  "result": "passed",
+  "borrow_post_count": 0,
+  "visible_error": "crypto.randomUUID is not a function",
+  "counts": [
+    {
+      "phase": "before borrow",
+      "loans": 0,
+      "available_copies": 1,
+      "loan_statuses": []
+    },
+    {
+      "phase": "after failed browser confirmation",
+      "loans": 0,
+      "available_copies": 1,
+      "loan_statuses": []
+    }
+  ]
+}
