@@ -1,0 +1,1515 @@
+{
+  "observed_utc": "2026-12-15T15:02:20.031123+00:00",
+  "observed_dhaka": "2026-12-15T21:02:20.031123+06:00",
+  "errors": {
+    "Cost allocation tag status": "AccessDeniedException"
+  },
+  "filter": {
+    "And": [
+      {
+        "Tags": {
+          "Key": "Owner",
+          "Values": [
+            "trainee-30260"
+          ]
+        }
+      },
+      {
+        "Tags": {
+          "Key": "Project",
+          "Values": [
+            "libraflow"
+          ]
+        }
+      }
+    ]
+  },
+  "utc_period_start_inclusive": "2026-12-01",
+  "utc_period_end_exclusive": "2026-12-16",
+  "metric": "UnblendedCost",
+  "aws_estimated_by_utc_date": {
+    "2026-12-01": true,
+    "2026-12-02": true,
+    "2026-12-03": true,
+    "2026-12-04": true,
+    "2026-12-05": true,
+    "2026-12-06": true,
+    "2026-12-07": true,
+    "2026-12-08": true,
+    "2026-12-09": true,
+    "2026-12-10": true,
+    "2026-12-11": true,
+    "2026-12-12": true,
+    "2026-12-13": true,
+    "2026-12-14": true,
+    "2026-12-15": true
+  },
+  "billing_rows": [
+    {
+      "date_utc": "2026-12-07",
+      "aws_estimated": true,
+      "service": "Amazon Simple Storage Service",
+      "usage_type": "Global-Bucket-Hrs-FreeTier",
+      "charge": {
+        "Amount": "0",
+        "Unit": "USD"
+      },
+      "quantity": {
+        "Amount": "0.001344086",
+        "Unit": "Bucket-Mo"
+      }
+    },
+    {
+      "date_utc": "2026-12-07",
+      "aws_estimated": true,
+      "service": "Amazon Simple Storage Service",
+      "usage_type": "USE2-DataTransfer-In-Bytes",
+      "charge": {
+        "Amount": "0",
+        "Unit": "USD"
+      },
+      "quantity": {
+        "Amount": "0.000001595",
+        "Unit": "GB"
+      }
+    },
+    {
+      "date_utc": "2026-12-07",
+      "aws_estimated": true,
+      "service": "Amazon Simple Storage Service",
+      "usage_type": "USE2-DataTransfer-Out-Bytes",
+      "charge": {
+        "Amount": "0",
+        "Unit": "USD"
+      },
+      "quantity": {
+        "Amount": "0.0000108147",
+        "Unit": "GB"
+      }
+    },
+    {
+      "date_utc": "2026-12-07",
+      "aws_estimated": true,
+      "service": "Amazon Simple Storage Service",
+      "usage_type": "USE2-Requests-Tier1",
+      "charge": {
+        "Amount": "0.00005",
+        "Unit": "USD"
+      },
+      "quantity": {
+        "Amount": "10",
+        "Unit": "Requests"
+      }
+    },
+    {
+      "date_utc": "2026-12-07",
+      "aws_estimated": true,
+      "service": "Amazon Simple Storage Service",
+      "usage_type": "USE2-Requests-Tier2",
+      "charge": {
+        "Amount": "0.000018",
+        "Unit": "USD"
+      },
+      "quantity": {
+        "Amount": "45",
+        "Unit": "Requests"
+      }
+    },
+    {
+      "date_utc": "2026-12-08",
+      "aws_estimated": true,
+      "service": "Amazon Simple Storage Service",
+      "usage_type": "Global-Bucket-Hrs-FreeTier",
+      "charge": {
+        "Amount": "0",
+        "Unit": "USD"
+      },
+      "quantity": {
+        "Amount": "0.002688172",
+        "Unit": "Bucket-Mo"
+      }
+    },
+    {
+      "date_utc": "2026-12-08",
+      "aws_estimated": true,
+      "service": "Amazon Simple Storage Service",
+      "usage_type": "USE2-DataTransfer-In-Bytes",
+      "charge": {
+        "Amount": "0",
+        "Unit": "USD"
+      },
+      "quantity": {
+        "Amount": "0.0002226163",
+        "Unit": "GB"
+      }
+    },
+    {
+      "date_utc": "2026-12-08",
+      "aws_estimated": true,
+      "service": "Amazon Simple Storage Service",
+      "usage_type": "USE2-DataTransfer-Out-Bytes",
+      "charge": {
+        "Amount": "0",
+        "Unit": "USD"
+      },
+      "quantity": {
+        "Amount": "0.0004049205",
+        "Unit": "GB"
+      }
+    },
+    {
+      "date_utc": "2026-12-08",
+      "aws_estimated": true,
+      "service": "Amazon Simple Storage Service",
+      "usage_type": "USE2-Requests-Tier1",
+      "charge": {
+        "Amount": "0.00023",
+        "Unit": "USD"
+      },
+      "quantity": {
+        "Amount": "46",
+        "Unit": "Requests"
+      }
+    },
+    {
+      "date_utc": "2026-12-08",
+      "aws_estimated": true,
+      "service": "Amazon Simple Storage Service",
+      "usage_type": "USE2-Requests-Tier2",
+      "charge": {
+        "Amount": "0.0000312",
+        "Unit": "USD"
+      },
+      "quantity": {
+        "Amount": "78",
+        "Unit": "Requests"
+      }
+    },
+    {
+      "date_utc": "2026-12-08",
+      "aws_estimated": true,
+      "service": "Amazon Simple Storage Service",
+      "usage_type": "USE2-TimedStorage-ByteHrs",
+      "charge": {
+        "Amount": "0.0000000004",
+        "Unit": "USD"
+      },
+      "quantity": {
+        "Amount": "0.0000000122",
+        "Unit": "GB-Month"
+      }
+    },
+    {
+      "date_utc": "2026-12-09",
+      "aws_estimated": true,
+      "service": "Amazon EC2 Container Registry (ECR)",
+      "usage_type": "USE2-TimedStorage-ByteHrs",
+      "charge": {
+        "Amount": "0.0009925473",
+        "Unit": "USD"
+      },
+      "quantity": {
+        "Amount": "0.0099254726",
+        "Unit": "GB-Month"
+      }
+    },
+    {
+      "date_utc": "2026-12-09",
+      "aws_estimated": true,
+      "service": "EC2 - Other",
+      "usage_type": "USE2-DataTransfer-Regional-Bytes",
+      "charge": {
+        "Amount": "0",
+        "Unit": "USD"
+      },
+      "quantity": {
+        "Amount": "0.0006346896",
+        "Unit": "GB"
+      }
+    },
+    {
+      "date_utc": "2026-12-09",
+      "aws_estimated": true,
+      "service": "EC2 - Other",
+      "usage_type": "USE2-EBS:VolumeUsage.gp3",
+      "charge": {
+        "Amount": "0.0612903235",
+        "Unit": "USD"
+      },
+      "quantity": {
+        "Amount": "0.7661290314",
+        "Unit": "GB-Month"
+      }
+    },
+    {
+      "date_utc": "2026-12-09",
+      "aws_estimated": true,
+      "service": "EC2 - Other",
+      "usage_type": "USE2-EU-AWS-In-Bytes",
+      "charge": {
+        "Amount": "0",
+        "Unit": "USD"
+      },
+      "quantity": {
+        "Amount": "0.00001405",
+        "Unit": "GB"
+      }
+    },
+    {
+      "date_utc": "2026-12-09",
+      "aws_estimated": true,
+      "service": "EC2 - Other",
+      "usage_type": "USE2-EU-AWS-Out-Bytes",
+      "charge": {
+        "Amount": "0.0000000466",
+        "Unit": "USD"
+      },
+      "quantity": {
+        "Amount": "0.0000023292",
+        "Unit": "GB"
+      }
+    },
+    {
+      "date_utc": "2026-12-09",
+      "aws_estimated": true,
+      "service": "EC2 - Other",
+      "usage_type": "USE2-EUW3-AWS-In-Bytes",
+      "charge": {
+        "Amount": "0",
+        "Unit": "USD"
+      },
+      "quantity": {
+        "Amount": "0.0000059288",
+        "Unit": "GB"
+      }
+    },
+    {
+      "date_utc": "2026-12-09",
+      "aws_estimated": true,
+      "service": "EC2 - Other",
+      "usage_type": "USE2-EUW3-AWS-Out-Bytes",
+      "charge": {
+        "Amount": "0.0000000629",
+        "Unit": "USD"
+      },
+      "quantity": {
+        "Amount": "0.0000031469",
+        "Unit": "GB"
+      }
+    },
+    {
+      "date_utc": "2026-12-09",
+      "aws_estimated": true,
+      "service": "EC2 - Other",
+      "usage_type": "USE2-USE1-AWS-In-Bytes",
+      "charge": {
+        "Amount": "0",
+        "Unit": "USD"
+      },
+      "quantity": {
+        "Amount": "0.00050958",
+        "Unit": "GB"
+      }
+    },
+    {
+      "date_utc": "2026-12-09",
+      "aws_estimated": true,
+      "service": "EC2 - Other",
+      "usage_type": "USE2-USE1-AWS-Out-Bytes",
+      "charge": {
+        "Amount": "0.0000046551",
+        "Unit": "USD"
+      },
+      "quantity": {
+        "Amount": "0.00046551",
+        "Unit": "GB"
+      }
+    },
+    {
+      "date_utc": "2026-12-09",
+      "aws_estimated": true,
+      "service": "Amazon Elastic Compute Cloud - Compute",
+      "usage_type": "USE2-BoxUsage:t3a.medium",
+      "charge": {
+        "Amount": "0.4859173208",
+        "Unit": "USD"
+      },
+      "quantity": {
+        "Amount": "12.923333",
+        "Unit": "Hrs"
+      }
+    },
+    {
+      "date_utc": "2026-12-09",
+      "aws_estimated": true,
+      "service": "Amazon Elastic Compute Cloud - Compute",
+      "usage_type": "USE2-CloudFront-In-Bytes",
+      "charge": {
+        "Amount": "0",
+        "Unit": "USD"
+      },
+      "quantity": {
+        "Amount": "0.70016583",
+        "Unit": "GB"
+      }
+    },
+    {
+      "date_utc": "2026-12-09",
+      "aws_estimated": true,
+      "service": "Amazon Elastic Compute Cloud - Compute",
+      "usage_type": "USE2-CloudFront-Out-Bytes",
+      "charge": {
+        "Amount": "0",
+        "Unit": "USD"
+      },
+      "quantity": {
+        "Amount": "0.00078693",
+        "Unit": "GB"
+      }
+    },
+    {
+      "date_utc": "2026-12-09",
+      "aws_estimated": true,
+      "service": "Amazon Elastic Compute Cloud - Compute",
+      "usage_type": "USE2-DataTransfer-In-Bytes",
+      "charge": {
+        "Amount": "0",
+        "Unit": "USD"
+      },
+      "quantity": {
+        "Amount": "0.1779788365",
+        "Unit": "GB"
+      }
+    },
+    {
+      "date_utc": "2026-12-09",
+      "aws_estimated": true,
+      "service": "Amazon Elastic Compute Cloud - Compute",
+      "usage_type": "USE2-DataTransfer-Out-Bytes",
+      "charge": {
+        "Amount": "0",
+        "Unit": "USD"
+      },
+      "quantity": {
+        "Amount": "0.0005414215",
+        "Unit": "GB"
+      }
+    },
+    {
+      "date_utc": "2026-12-09",
+      "aws_estimated": true,
+      "service": "Amazon Simple Storage Service",
+      "usage_type": "Global-Bucket-Hrs-FreeTier",
+      "charge": {
+        "Amount": "0",
+        "Unit": "USD"
+      },
+      "quantity": {
+        "Amount": "0.002688172",
+        "Unit": "Bucket-Mo"
+      }
+    },
+    {
+      "date_utc": "2026-12-09",
+      "aws_estimated": true,
+      "service": "Amazon Simple Storage Service",
+      "usage_type": "USE2-DataTransfer-In-Bytes",
+      "charge": {
+        "Amount": "0",
+        "Unit": "USD"
+      },
+      "quantity": {
+        "Amount": "0.0003343495",
+        "Unit": "GB"
+      }
+    },
+    {
+      "date_utc": "2026-12-09",
+      "aws_estimated": true,
+      "service": "Amazon Simple Storage Service",
+      "usage_type": "USE2-DataTransfer-Out-Bytes",
+      "charge": {
+        "Amount": "0",
+        "Unit": "USD"
+      },
+      "quantity": {
+        "Amount": "0.0017926731",
+        "Unit": "GB"
+      }
+    },
+    {
+      "date_utc": "2026-12-09",
+      "aws_estimated": true,
+      "service": "Amazon Simple Storage Service",
+      "usage_type": "USE2-Requests-Tier1",
+      "charge": {
+        "Amount": "0.00026",
+        "Unit": "USD"
+      },
+      "quantity": {
+        "Amount": "52",
+        "Unit": "Requests"
+      }
+    },
+    {
+      "date_utc": "2026-12-09",
+      "aws_estimated": true,
+      "service": "Amazon Simple Storage Service",
+      "usage_type": "USE2-Requests-Tier2",
+      "charge": {
+        "Amount": "0.0000296",
+        "Unit": "USD"
+      },
+      "quantity": {
+        "Amount": "74",
+        "Unit": "Requests"
+      }
+    },
+    {
+      "date_utc": "2026-12-09",
+      "aws_estimated": true,
+      "service": "Amazon Simple Storage Service",
+      "usage_type": "USE2-TimedStorage-ByteHrs",
+      "charge": {
+        "Amount": "0.0000001646",
+        "Unit": "USD"
+      },
+      "quantity": {
+        "Amount": "0.0000071591",
+        "Unit": "GB-Month"
+      }
+    },
+    {
+      "date_utc": "2026-12-09",
+      "aws_estimated": true,
+      "service": "Amazon Virtual Private Cloud",
+      "usage_type": "USE2-PublicIPv4:InUseAddress",
+      "charge": {
+        "Amount": "0.06470139",
+        "Unit": "USD"
+      },
+      "quantity": {
+        "Amount": "12.940278",
+        "Unit": "Hrs"
+      }
+    },
+    {
+      "date_utc": "2026-12-10",
+      "aws_estimated": true,
+      "service": "Amazon EC2 Container Registry (ECR)",
+      "usage_type": "USE2-TimedStorage-ByteHrs",
+      "charge": {
+        "Amount": "0.0011797626",
+        "Unit": "USD"
+      },
+      "quantity": {
+        "Amount": "0.0117976184",
+        "Unit": "GB-Month"
+      }
+    },
+    {
+      "date_utc": "2026-12-10",
+      "aws_estimated": true,
+      "service": "EC2 - Other",
+      "usage_type": "USE2-DataTransfer-Regional-Bytes",
+      "charge": {
+        "Amount": "0",
+        "Unit": "USD"
+      },
+      "quantity": {
+        "Amount": "0.0003462918",
+        "Unit": "GB"
+      }
+    },
+    {
+      "date_utc": "2026-12-10",
+      "aws_estimated": true,
+      "service": "EC2 - Other",
+      "usage_type": "USE2-EBS:VolumeUsage.gp3",
+      "charge": {
+        "Amount": "0.077419351",
+        "Unit": "USD"
+      },
+      "quantity": {
+        "Amount": "0.9677419005",
+        "Unit": "GB-Month"
+      }
+    },
+    {
+      "date_utc": "2026-12-10",
+      "aws_estimated": true,
+      "service": "EC2 - Other",
+      "usage_type": "USE2-EU-AWS-In-Bytes",
+      "charge": {
+        "Amount": "0",
+        "Unit": "USD"
+      },
+      "quantity": {
+        "Amount": "0.0000054222",
+        "Unit": "GB"
+      }
+    },
+    {
+      "date_utc": "2026-12-10",
+      "aws_estimated": true,
+      "service": "EC2 - Other",
+      "usage_type": "USE2-EU-AWS-Out-Bytes",
+      "charge": {
+        "Amount": "0.000000024",
+        "Unit": "USD"
+      },
+      "quantity": {
+        "Amount": "0.0000011986",
+        "Unit": "GB"
+      }
+    },
+    {
+      "date_utc": "2026-12-10",
+      "aws_estimated": true,
+      "service": "EC2 - Other",
+      "usage_type": "USE2-EUW3-AWS-In-Bytes",
+      "charge": {
+        "Amount": "0",
+        "Unit": "USD"
+      },
+      "quantity": {
+        "Amount": "0.0000059083",
+        "Unit": "GB"
+      }
+    },
+    {
+      "date_utc": "2026-12-10",
+      "aws_estimated": true,
+      "service": "EC2 - Other",
+      "usage_type": "USE2-EUW3-AWS-Out-Bytes",
+      "charge": {
+        "Amount": "0.0000000629",
+        "Unit": "USD"
+      },
+      "quantity": {
+        "Amount": "0.0000031469",
+        "Unit": "GB"
+      }
+    },
+    {
+      "date_utc": "2026-12-10",
+      "aws_estimated": true,
+      "service": "Amazon Elastic Compute Cloud - Compute",
+      "usage_type": "USE2-BoxUsage:t3a.medium",
+      "charge": {
+        "Amount": "0.610906",
+        "Unit": "USD"
+      },
+      "quantity": {
+        "Amount": "16.2475",
+        "Unit": "Hrs"
+      }
+    },
+    {
+      "date_utc": "2026-12-10",
+      "aws_estimated": true,
+      "service": "Amazon Elastic Compute Cloud - Compute",
+      "usage_type": "USE2-CloudFront-In-Bytes",
+      "charge": {
+        "Amount": "0",
+        "Unit": "USD"
+      },
+      "quantity": {
+        "Amount": "0.1553339157",
+        "Unit": "GB"
+      }
+    },
+    {
+      "date_utc": "2026-12-10",
+      "aws_estimated": true,
+      "service": "Amazon Elastic Compute Cloud - Compute",
+      "usage_type": "USE2-CloudFront-Out-Bytes",
+      "charge": {
+        "Amount": "0",
+        "Unit": "USD"
+      },
+      "quantity": {
+        "Amount": "0.0002135127",
+        "Unit": "GB"
+      }
+    },
+    {
+      "date_utc": "2026-12-10",
+      "aws_estimated": true,
+      "service": "Amazon Elastic Compute Cloud - Compute",
+      "usage_type": "USE2-DataTransfer-In-Bytes",
+      "charge": {
+        "Amount": "0",
+        "Unit": "USD"
+      },
+      "quantity": {
+        "Amount": "0.011399433",
+        "Unit": "GB"
+      }
+    },
+    {
+      "date_utc": "2026-12-10",
+      "aws_estimated": true,
+      "service": "Amazon Elastic Compute Cloud - Compute",
+      "usage_type": "USE2-DataTransfer-Out-Bytes",
+      "charge": {
+        "Amount": "0",
+        "Unit": "USD"
+      },
+      "quantity": {
+        "Amount": "0.000140353",
+        "Unit": "GB"
+      }
+    },
+    {
+      "date_utc": "2026-12-10",
+      "aws_estimated": true,
+      "service": "Amazon Simple Storage Service",
+      "usage_type": "Global-Bucket-Hrs-FreeTier",
+      "charge": {
+        "Amount": "0",
+        "Unit": "USD"
+      },
+      "quantity": {
+        "Amount": "0.002688172",
+        "Unit": "Bucket-Mo"
+      }
+    },
+    {
+      "date_utc": "2026-12-10",
+      "aws_estimated": true,
+      "service": "Amazon Simple Storage Service",
+      "usage_type": "USE2-DataTransfer-In-Bytes",
+      "charge": {
+        "Amount": "0",
+        "Unit": "USD"
+      },
+      "quantity": {
+        "Amount": "0.0002748296",
+        "Unit": "GB"
+      }
+    },
+    {
+      "date_utc": "2026-12-10",
+      "aws_estimated": true,
+      "service": "Amazon Simple Storage Service",
+      "usage_type": "USE2-DataTransfer-Out-Bytes",
+      "charge": {
+        "Amount": "0",
+        "Unit": "USD"
+      },
+      "quantity": {
+        "Amount": "0.0008245181",
+        "Unit": "GB"
+      }
+    },
+    {
+      "date_utc": "2026-12-10",
+      "aws_estimated": true,
+      "service": "Amazon Simple Storage Service",
+      "usage_type": "USE2-Requests-Tier1",
+      "charge": {
+        "Amount": "0.00016",
+        "Unit": "USD"
+      },
+      "quantity": {
+        "Amount": "32",
+        "Unit": "Requests"
+      }
+    },
+    {
+      "date_utc": "2026-12-10",
+      "aws_estimated": true,
+      "service": "Amazon Simple Storage Service",
+      "usage_type": "USE2-Requests-Tier2",
+      "charge": {
+        "Amount": "0.0000152",
+        "Unit": "USD"
+      },
+      "quantity": {
+        "Amount": "38",
+        "Unit": "Requests"
+      }
+    },
+    {
+      "date_utc": "2026-12-10",
+      "aws_estimated": true,
+      "service": "Amazon Simple Storage Service",
+      "usage_type": "USE2-TimedStorage-ByteHrs",
+      "charge": {
+        "Amount": "0.0000005134",
+        "Unit": "USD"
+      },
+      "quantity": {
+        "Amount": "0.0000223214",
+        "Unit": "GB-Month"
+      }
+    },
+    {
+      "date_utc": "2026-12-10",
+      "aws_estimated": true,
+      "service": "Amazon Virtual Private Cloud",
+      "usage_type": "USE2-PublicIPv4:InUseAddress",
+      "charge": {
+        "Amount": "0.081294445",
+        "Unit": "USD"
+      },
+      "quantity": {
+        "Amount": "16.258889",
+        "Unit": "Hrs"
+      }
+    },
+    {
+      "date_utc": "2026-12-11",
+      "aws_estimated": true,
+      "service": "Amazon EC2 Container Registry (ECR)",
+      "usage_type": "USE2-TimedStorage-ByteHrs",
+      "charge": {
+        "Amount": "0.0012089427",
+        "Unit": "USD"
+      },
+      "quantity": {
+        "Amount": "0.0120894178",
+        "Unit": "GB-Month"
+      }
+    },
+    {
+      "date_utc": "2026-12-11",
+      "aws_estimated": true,
+      "service": "EC2 - Other",
+      "usage_type": "USE2-DataTransfer-Regional-Bytes",
+      "charge": {
+        "Amount": "0.0000012294",
+        "Unit": "USD"
+      },
+      "quantity": {
+        "Amount": "0.0001229421",
+        "Unit": "GB"
+      }
+    },
+    {
+      "date_utc": "2026-12-11",
+      "aws_estimated": true,
+      "service": "EC2 - Other",
+      "usage_type": "USE2-EBS:VolumeUsage.gp3",
+      "charge": {
+        "Amount": "0.077419356",
+        "Unit": "USD"
+      },
+      "quantity": {
+        "Amount": "0.9677419344",
+        "Unit": "GB-Month"
+      }
+    },
+    {
+      "date_utc": "2026-12-11",
+      "aws_estimated": true,
+      "service": "EC2 - Other",
+      "usage_type": "USE2-EU-AWS-In-Bytes",
+      "charge": {
+        "Amount": "0",
+        "Unit": "USD"
+      },
+      "quantity": {
+        "Amount": "0.0000140478",
+        "Unit": "GB"
+      }
+    },
+    {
+      "date_utc": "2026-12-11",
+      "aws_estimated": true,
+      "service": "EC2 - Other",
+      "usage_type": "USE2-EU-AWS-Out-Bytes",
+      "charge": {
+        "Amount": "0.0000000466",
+        "Unit": "USD"
+      },
+      "quantity": {
+        "Amount": "0.0000023292",
+        "Unit": "GB"
+      }
+    },
+    {
+      "date_utc": "2026-12-11",
+      "aws_estimated": true,
+      "service": "EC2 - Other",
+      "usage_type": "USE2-EUW3-AWS-In-Bytes",
+      "charge": {
+        "Amount": "0",
+        "Unit": "USD"
+      },
+      "quantity": {
+        "Amount": "0.0000059288",
+        "Unit": "GB"
+      }
+    },
+    {
+      "date_utc": "2026-12-11",
+      "aws_estimated": true,
+      "service": "EC2 - Other",
+      "usage_type": "USE2-EUW3-AWS-Out-Bytes",
+      "charge": {
+        "Amount": "0.0000000629",
+        "Unit": "USD"
+      },
+      "quantity": {
+        "Amount": "0.0000031469",
+        "Unit": "GB"
+      }
+    },
+    {
+      "date_utc": "2026-12-11",
+      "aws_estimated": true,
+      "service": "Amazon Elastic Compute Cloud - Compute",
+      "usage_type": "USE2-BoxUsage:t3a.medium",
+      "charge": {
+        "Amount": "0.6110417736",
+        "Unit": "USD"
+      },
+      "quantity": {
+        "Amount": "16.251111",
+        "Unit": "Hrs"
+      }
+    },
+    {
+      "date_utc": "2026-12-11",
+      "aws_estimated": true,
+      "service": "Amazon Elastic Compute Cloud - Compute",
+      "usage_type": "USE2-DataTransfer-In-Bytes",
+      "charge": {
+        "Amount": "0",
+        "Unit": "USD"
+      },
+      "quantity": {
+        "Amount": "0.0107120443",
+        "Unit": "GB"
+      }
+    },
+    {
+      "date_utc": "2026-12-11",
+      "aws_estimated": true,
+      "service": "Amazon Elastic Compute Cloud - Compute",
+      "usage_type": "USE2-DataTransfer-Out-Bytes",
+      "charge": {
+        "Amount": "0",
+        "Unit": "USD"
+      },
+      "quantity": {
+        "Amount": "0.0029291328",
+        "Unit": "GB"
+      }
+    },
+    {
+      "date_utc": "2026-12-11",
+      "aws_estimated": true,
+      "service": "Amazon Simple Storage Service",
+      "usage_type": "Global-Bucket-Hrs-FreeTier",
+      "charge": {
+        "Amount": "0",
+        "Unit": "USD"
+      },
+      "quantity": {
+        "Amount": "0.0040322552",
+        "Unit": "Bucket-Mo"
+      }
+    },
+    {
+      "date_utc": "2026-12-11",
+      "aws_estimated": true,
+      "service": "Amazon Simple Storage Service",
+      "usage_type": "USE2-DataTransfer-In-Bytes",
+      "charge": {
+        "Amount": "0",
+        "Unit": "USD"
+      },
+      "quantity": {
+        "Amount": "0.0003027293",
+        "Unit": "GB"
+      }
+    },
+    {
+      "date_utc": "2026-12-11",
+      "aws_estimated": true,
+      "service": "Amazon Simple Storage Service",
+      "usage_type": "USE2-DataTransfer-Out-Bytes",
+      "charge": {
+        "Amount": "0",
+        "Unit": "USD"
+      },
+      "quantity": {
+        "Amount": "0.0023171228",
+        "Unit": "GB"
+      }
+    },
+    {
+      "date_utc": "2026-12-11",
+      "aws_estimated": true,
+      "service": "Amazon Simple Storage Service",
+      "usage_type": "USE2-Requests-Annotation-Tier1",
+      "charge": {
+        "Amount": "0.000005",
+        "Unit": "USD"
+      },
+      "quantity": {
+        "Amount": "1",
+        "Unit": "Requests"
+      }
+    },
+    {
+      "date_utc": "2026-12-11",
+      "aws_estimated": true,
+      "service": "Amazon Simple Storage Service",
+      "usage_type": "USE2-Requests-Tier1",
+      "charge": {
+        "Amount": "0.00021",
+        "Unit": "USD"
+      },
+      "quantity": {
+        "Amount": "42",
+        "Unit": "Requests"
+      }
+    },
+    {
+      "date_utc": "2026-12-11",
+      "aws_estimated": true,
+      "service": "Amazon Simple Storage Service",
+      "usage_type": "USE2-Requests-Tier2",
+      "charge": {
+        "Amount": "0.0001304",
+        "Unit": "USD"
+      },
+      "quantity": {
+        "Amount": "326",
+        "Unit": "Requests"
+      }
+    },
+    {
+      "date_utc": "2026-12-11",
+      "aws_estimated": true,
+      "service": "Amazon Simple Storage Service",
+      "usage_type": "USE2-TimedStorage-ByteHrs",
+      "charge": {
+        "Amount": "0.0000006177",
+        "Unit": "USD"
+      },
+      "quantity": {
+        "Amount": "0.0000268586",
+        "Unit": "GB-Month"
+      }
+    },
+    {
+      "date_utc": "2026-12-11",
+      "aws_estimated": true,
+      "service": "Amazon Virtual Private Cloud",
+      "usage_type": "USE2-PublicIPv4:InUseAddress",
+      "charge": {
+        "Amount": "0.081308335",
+        "Unit": "USD"
+      },
+      "quantity": {
+        "Amount": "16.261667",
+        "Unit": "Hrs"
+      }
+    },
+    {
+      "date_utc": "2026-12-12",
+      "aws_estimated": true,
+      "service": "Amazon EC2 Container Registry (ECR)",
+      "usage_type": "USE2-TimedStorage-ByteHrs",
+      "charge": {
+        "Amount": "0.001209336",
+        "Unit": "USD"
+      },
+      "quantity": {
+        "Amount": "0.0120933794",
+        "Unit": "GB-Month"
+      }
+    },
+    {
+      "date_utc": "2026-12-12",
+      "aws_estimated": true,
+      "service": "EC2 - Other",
+      "usage_type": "USE2-EBS:VolumeUsage.gp3",
+      "charge": {
+        "Amount": "0.077419356",
+        "Unit": "USD"
+      },
+      "quantity": {
+        "Amount": "0.9677419344",
+        "Unit": "GB-Month"
+      }
+    },
+    {
+      "date_utc": "2026-12-12",
+      "aws_estimated": true,
+      "service": "Amazon Simple Storage Service",
+      "usage_type": "Global-Bucket-Hrs-FreeTier",
+      "charge": {
+        "Amount": "0",
+        "Unit": "USD"
+      },
+      "quantity": {
+        "Amount": "0.004032258",
+        "Unit": "Bucket-Mo"
+      }
+    },
+    {
+      "date_utc": "2026-12-12",
+      "aws_estimated": true,
+      "service": "Amazon Simple Storage Service",
+      "usage_type": "USE2-Requests-Tier2",
+      "charge": {
+        "Amount": "0.0000036",
+        "Unit": "USD"
+      },
+      "quantity": {
+        "Amount": "9",
+        "Unit": "Requests"
+      }
+    },
+    {
+      "date_utc": "2026-12-12",
+      "aws_estimated": true,
+      "service": "Amazon Simple Storage Service",
+      "usage_type": "USE2-TimedStorage-ByteHrs",
+      "charge": {
+        "Amount": "0.0000009075",
+        "Unit": "USD"
+      },
+      "quantity": {
+        "Amount": "0.0000394605",
+        "Unit": "GB-Month"
+      }
+    },
+    {
+      "date_utc": "2026-12-13",
+      "aws_estimated": true,
+      "service": "Amazon EC2 Container Registry (ECR)",
+      "usage_type": "USE2-TimedStorage-ByteHrs",
+      "charge": {
+        "Amount": "0.001209336",
+        "Unit": "USD"
+      },
+      "quantity": {
+        "Amount": "0.0120933793",
+        "Unit": "GB-Month"
+      }
+    },
+    {
+      "date_utc": "2026-12-13",
+      "aws_estimated": true,
+      "service": "EC2 - Other",
+      "usage_type": "USE2-EBS:VolumeUsage.gp3",
+      "charge": {
+        "Amount": "0.0774193512",
+        "Unit": "USD"
+      },
+      "quantity": {
+        "Amount": "0.9677419035",
+        "Unit": "GB-Month"
+      }
+    },
+    {
+      "date_utc": "2026-12-13",
+      "aws_estimated": true,
+      "service": "Amazon Simple Storage Service",
+      "usage_type": "Global-Bucket-Hrs-FreeTier",
+      "charge": {
+        "Amount": "0",
+        "Unit": "USD"
+      },
+      "quantity": {
+        "Amount": "0.004032258",
+        "Unit": "Bucket-Mo"
+      }
+    },
+    {
+      "date_utc": "2026-12-13",
+      "aws_estimated": true,
+      "service": "Amazon Simple Storage Service",
+      "usage_type": "USE2-TimedStorage-ByteHrs",
+      "charge": {
+        "Amount": "0.0000009075",
+        "Unit": "USD"
+      },
+      "quantity": {
+        "Amount": "0.0000394577",
+        "Unit": "GB-Month"
+      }
+    },
+    {
+      "date_utc": "2026-12-14",
+      "aws_estimated": true,
+      "service": "Amazon EC2 Container Registry (ECR)",
+      "usage_type": "USE2-DataTransfer-Out-Bytes",
+      "charge": {
+        "Amount": "0",
+        "Unit": "USD"
+      },
+      "quantity": {
+        "Amount": "0.2510011243",
+        "Unit": "GB"
+      }
+    },
+    {
+      "date_utc": "2026-12-14",
+      "aws_estimated": true,
+      "service": "Amazon EC2 Container Registry (ECR)",
+      "usage_type": "USE2-TimedStorage-ByteHrs",
+      "charge": {
+        "Amount": "0.001209348",
+        "Unit": "USD"
+      },
+      "quantity": {
+        "Amount": "0.0120934728",
+        "Unit": "GB-Month"
+      }
+    },
+    {
+      "date_utc": "2026-12-14",
+      "aws_estimated": true,
+      "service": "EC2 - Other",
+      "usage_type": "USE2-DataTransfer-Regional-Bytes",
+      "charge": {
+        "Amount": "0.0000011939",
+        "Unit": "USD"
+      },
+      "quantity": {
+        "Amount": "0.0001193909",
+        "Unit": "GB"
+      }
+    },
+    {
+      "date_utc": "2026-12-14",
+      "aws_estimated": true,
+      "service": "EC2 - Other",
+      "usage_type": "USE2-EBS:VolumeUsage.gp3",
+      "charge": {
+        "Amount": "0.070967743",
+        "Unit": "USD"
+      },
+      "quantity": {
+        "Amount": "0.8870967732",
+        "Unit": "GB-Month"
+      }
+    },
+    {
+      "date_utc": "2026-12-14",
+      "aws_estimated": true,
+      "service": "EC2 - Other",
+      "usage_type": "USE2-EU-AWS-In-Bytes",
+      "charge": {
+        "Amount": "0",
+        "Unit": "USD"
+      },
+      "quantity": {
+        "Amount": "0.0000194692",
+        "Unit": "GB"
+      }
+    },
+    {
+      "date_utc": "2026-12-14",
+      "aws_estimated": true,
+      "service": "EC2 - Other",
+      "usage_type": "USE2-EU-AWS-Out-Bytes",
+      "charge": {
+        "Amount": "0.0000000706",
+        "Unit": "USD"
+      },
+      "quantity": {
+        "Amount": "0.0000035278",
+        "Unit": "GB"
+      }
+    },
+    {
+      "date_utc": "2026-12-14",
+      "aws_estimated": true,
+      "service": "EC2 - Other",
+      "usage_type": "USE2-EUW3-AWS-In-Bytes",
+      "charge": {
+        "Amount": "0",
+        "Unit": "USD"
+      },
+      "quantity": {
+        "Amount": "0.0000059083",
+        "Unit": "GB"
+      }
+    },
+    {
+      "date_utc": "2026-12-14",
+      "aws_estimated": true,
+      "service": "EC2 - Other",
+      "usage_type": "USE2-EUW3-AWS-Out-Bytes",
+      "charge": {
+        "Amount": "0.0000000629",
+        "Unit": "USD"
+      },
+      "quantity": {
+        "Amount": "0.0000031469",
+        "Unit": "GB"
+      }
+    },
+    {
+      "date_utc": "2026-12-14",
+      "aws_estimated": true,
+      "service": "Amazon Elastic Compute Cloud - Compute",
+      "usage_type": "USE2-BoxUsage:t3a.medium",
+      "charge": {
+        "Amount": "0.6112089056",
+        "Unit": "USD"
+      },
+      "quantity": {
+        "Amount": "16.255556",
+        "Unit": "Hrs"
+      }
+    },
+    {
+      "date_utc": "2026-12-14",
+      "aws_estimated": true,
+      "service": "Amazon Elastic Compute Cloud - Compute",
+      "usage_type": "USE2-DataTransfer-In-Bytes",
+      "charge": {
+        "Amount": "0",
+        "Unit": "USD"
+      },
+      "quantity": {
+        "Amount": "0.0108802673",
+        "Unit": "GB"
+      }
+    },
+    {
+      "date_utc": "2026-12-14",
+      "aws_estimated": true,
+      "service": "Amazon Elastic Compute Cloud - Compute",
+      "usage_type": "USE2-DataTransfer-Out-Bytes",
+      "charge": {
+        "Amount": "0",
+        "Unit": "USD"
+      },
+      "quantity": {
+        "Amount": "0.0001546718",
+        "Unit": "GB"
+      }
+    },
+    {
+      "date_utc": "2026-12-14",
+      "aws_estimated": true,
+      "service": "Amazon Simple Storage Service",
+      "usage_type": "Global-Bucket-Hrs-FreeTier",
+      "charge": {
+        "Amount": "0",
+        "Unit": "USD"
+      },
+      "quantity": {
+        "Amount": "0.004032258",
+        "Unit": "Bucket-Mo"
+      }
+    },
+    {
+      "date_utc": "2026-12-14",
+      "aws_estimated": true,
+      "service": "Amazon Simple Storage Service",
+      "usage_type": "USE2-DataTransfer-In-Bytes",
+      "charge": {
+        "Amount": "0",
+        "Unit": "USD"
+      },
+      "quantity": {
+        "Amount": "0.0000037597",
+        "Unit": "GB"
+      }
+    },
+    {
+      "date_utc": "2026-12-14",
+      "aws_estimated": true,
+      "service": "Amazon Simple Storage Service",
+      "usage_type": "USE2-DataTransfer-Out-Bytes",
+      "charge": {
+        "Amount": "0",
+        "Unit": "USD"
+      },
+      "quantity": {
+        "Amount": "0.0000060696",
+        "Unit": "GB"
+      }
+    },
+    {
+      "date_utc": "2026-12-14",
+      "aws_estimated": true,
+      "service": "Amazon Simple Storage Service",
+      "usage_type": "USE2-Requests-Tier1",
+      "charge": {
+        "Amount": "0.00005",
+        "Unit": "USD"
+      },
+      "quantity": {
+        "Amount": "10",
+        "Unit": "Requests"
+      }
+    },
+    {
+      "date_utc": "2026-12-14",
+      "aws_estimated": true,
+      "service": "Amazon Simple Storage Service",
+      "usage_type": "USE2-Requests-Tier2",
+      "charge": {
+        "Amount": "0.000004",
+        "Unit": "USD"
+      },
+      "quantity": {
+        "Amount": "10",
+        "Unit": "Requests"
+      }
+    },
+    {
+      "date_utc": "2026-12-14",
+      "aws_estimated": true,
+      "service": "Amazon Simple Storage Service",
+      "usage_type": "USE2-TimedStorage-ByteHrs",
+      "charge": {
+        "Amount": "0.0000009087",
+        "Unit": "USD"
+      },
+      "quantity": {
+        "Amount": "0.0000395108",
+        "Unit": "GB-Month"
+      }
+    },
+    {
+      "date_utc": "2026-12-14",
+      "aws_estimated": true,
+      "service": "Amazon Virtual Private Cloud",
+      "usage_type": "USE2-PublicIPv4:InUseAddress",
+      "charge": {
+        "Amount": "0.081308335",
+        "Unit": "USD"
+      },
+      "quantity": {
+        "Amount": "16.261667",
+        "Unit": "Hrs"
+      }
+    },
+    {
+      "date_utc": "2026-12-15",
+      "aws_estimated": true,
+      "service": "Amazon EC2 Container Registry (ECR)",
+      "usage_type": "USE2-TimedStorage-ByteHrs",
+      "charge": {
+        "Amount": "0.0001818239",
+        "Unit": "USD"
+      },
+      "quantity": {
+        "Amount": "0.0018182377",
+        "Unit": "GB-Month"
+      }
+    },
+    {
+      "date_utc": "2026-12-15",
+      "aws_estimated": true,
+      "service": "EC2 - Other",
+      "usage_type": "USE2-EUW3-AWS-In-Bytes",
+      "charge": {
+        "Amount": "0",
+        "Unit": "USD"
+      },
+      "quantity": {
+        "Amount": "0.0000066292",
+        "Unit": "GB"
+      }
+    },
+    {
+      "date_utc": "2026-12-15",
+      "aws_estimated": true,
+      "service": "EC2 - Other",
+      "usage_type": "USE2-EUW3-AWS-Out-Bytes",
+      "charge": {
+        "Amount": "0.0000000531",
+        "Unit": "USD"
+      },
+      "quantity": {
+        "Amount": "0.0000026552",
+        "Unit": "GB"
+      }
+    },
+    {
+      "date_utc": "2026-12-15",
+      "aws_estimated": true,
+      "service": "Amazon Elastic Compute Cloud - Compute",
+      "usage_type": "USE2-DataTransfer-In-Bytes",
+      "charge": {
+        "Amount": "0",
+        "Unit": "USD"
+      },
+      "quantity": {
+        "Amount": "0.0005857153",
+        "Unit": "GB"
+      }
+    },
+    {
+      "date_utc": "2026-12-15",
+      "aws_estimated": true,
+      "service": "Amazon Elastic Compute Cloud - Compute",
+      "usage_type": "USE2-DataTransfer-Out-Bytes",
+      "charge": {
+        "Amount": "0",
+        "Unit": "USD"
+      },
+      "quantity": {
+        "Amount": "0.0000172528",
+        "Unit": "GB"
+      }
+    },
+    {
+      "date_utc": "2026-12-15",
+      "aws_estimated": true,
+      "service": "Amazon Virtual Private Cloud",
+      "usage_type": "USE2-PublicIPv4:InUseAddress",
+      "charge": {
+        "Amount": "0.00618889",
+        "Unit": "USD"
+      },
+      "quantity": {
+        "Amount": "1.237778",
+        "Unit": "Hrs"
+      }
+    }
+  ],
+  "totals": [
+    {
+      "currency": "USD",
+      "aws_estimated": true,
+      "amount": "3.0842105629"
+    }
+  ],
+  "by_service": [
+    {
+      "service": "Amazon EC2 Container Registry (ECR)",
+      "currency": "USD",
+      "amount": "0.0071910965"
+    },
+    {
+      "service": "Amazon Elastic Compute Cloud - Compute",
+      "currency": "USD",
+      "amount": "2.3190740000"
+    },
+    {
+      "service": "Amazon Simple Storage Service",
+      "currency": "USD",
+      "amount": "0.0012010198"
+    },
+    {
+      "service": "Amazon Virtual Private Cloud",
+      "currency": "USD",
+      "amount": "0.314801395"
+    },
+    {
+      "service": "EC2 - Other",
+      "currency": "USD",
+      "amount": "0.4419430516"
+    }
+  ],
+  "allocation_tag_status": null,
+  "project_budgets": [],
+  "budgets_read_succeeded": true,
+  "latest_utc_date_with_nonzero_returned_charge": "2026-12-15"
+}

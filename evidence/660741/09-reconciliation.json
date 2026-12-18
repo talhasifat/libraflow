@@ -1,0 +1,74 @@
+{
+  "calendar_source_sha256": {
+    "schedule.tf": "3a7ae263df7b6c95d8bd40fed43464e0bc0833752611eb102d4d8ee675f983f1",
+    "schedule.tfvars": "759fe30d99625e35cd6bb2479c3182d52544496661231b3ef56211e7e105cefc"
+  },
+  "calendar_count": 25,
+  "start_count": 12,
+  "stop_count": 13,
+  "victory_day_start_present": false,
+  "upcoming_scheduled_stop_dhaka": "2026-12-16T00:00:00+06:00",
+  "next_start_dhaka": "2026-12-17T07:45:00+06:00",
+  "most_recent_live_ec2_readback": {
+    "observed_dhaka": "2026-12-15T21:10:12.193791+06:00",
+    "state": "running"
+  },
+  "backup_archive_and_all_eight_members_match": true,
+  "checkpoint_s3_databricks_matches": [
+    {
+      "day": "2026-12-10",
+      "records": 10,
+      "bytes": 3569,
+      "run_id": 841918797018600
+    },
+    {
+      "day": "2026-12-11",
+      "records": 4,
+      "bytes": 1454,
+      "run_id": 1104120586986251
+    },
+    {
+      "day": "2026-12-12",
+      "records": 0,
+      "bytes": 0,
+      "run_id": 694089443712623
+    },
+    {
+      "day": "2026-12-13",
+      "records": 0,
+      "bytes": 0,
+      "run_id": 964618267870634
+    },
+    {
+      "day": "2026-12-14",
+      "records": 1,
+      "bytes": 376,
+      "run_id": 728752818112635
+    }
+  ],
+  "six_configured_private_images_exist_in_ecr": [
+    "072262450408.dkr.ecr.us-east-2.amazonaws.com/trainee-30260-libraflow-ecr-book-service@sha256:49e86ef24862d1494b4abb35d3120b3f39ce94c4567149435096348cb8d2b829",
+    "072262450408.dkr.ecr.us-east-2.amazonaws.com/trainee-30260-libraflow-ecr-frontend@sha256:22de9a6238ef42e682a10c9a9fd6dedba5672401a6cff768c00e0692b0736004",
+    "072262450408.dkr.ecr.us-east-2.amazonaws.com/trainee-30260-libraflow-ecr-loan-service@sha256:c1d9d604b718b218b74ef7b15bfd0a4588f60866c8d436fc9c3f886f3e013e20",
+    "072262450408.dkr.ecr.us-east-2.amazonaws.com/trainee-30260-libraflow-ecr-loan-service@sha256:f81c6f6b7fbb245576af5e2f70a3b1403859a4c859b95604ff2a139185ae0153",
+    "072262450408.dkr.ecr.us-east-2.amazonaws.com/trainee-30260-libraflow-ecr-notification-service@sha256:a75fd62ea4bee246772e8cc57a394dcbacd35e48553edee7b2f6c7712755f817",
+    "072262450408.dkr.ecr.us-east-2.amazonaws.com/trainee-30260-libraflow-ecr-user-service@sha256:ab4b77206175f406c0552dc36282a50104a40a8faaa2370aa6fd127b6bdb422f"
+  ],
+  "host_restart_inputs": {
+    "provider_observed_utc": "2026-12-15T15:11:27Z",
+    "provider_path": "/usr/local/libexec/libraflow/ecr-credential-provider",
+    "provider_executable": true,
+    "provider_sha256_matches_cloud_init": "93cb405e50ac98fe1bd18757a1900794c14111705bd996f19728791aca9b5590",
+    "provider_config_path": "/etc/rancher/k3s/ecr-credential-provider.yaml",
+    "matches_configured_ohio_registry": true,
+    "k3s_credential_flags_checked_utc": "2026-12-15T15:12:59Z",
+    "named_libraflow_systemd_backup_timers_found": 0,
+    "named_libraflow_backup_jobs_in_etc_cron_d": 0,
+    "system_package_backup_timer_excluded": "dpkg-db-backup.timer"
+  },
+  "cost_model_usd": {
+    "retained_storage_month": "2.59",
+    "12_configured_workdays": "10.90",
+    "20_workdays": "16.44"
+  }
+}
