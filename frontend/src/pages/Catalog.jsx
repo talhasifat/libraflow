@@ -4,7 +4,7 @@ import { Link, useNavigate, useParams, useSearchParams } from 'react-router-dom'
 import { Badge, BookCard, Cover, Empty, Feedback, Loading, Pager, SearchForm, Confirm } from '../components/ui.jsx'
 import { useAuth } from '../context/Auth.jsx'
 import { useQuery } from '../hooks/useQuery.js'
-import { createBorrowKey } from '../services/borrowKey.js'
+import { createBorrowKey, shouldResetBorrowKey } from '../services/borrowKey.js'
 
 const heroImage = import.meta.env.BASE_URL + 'library.jpg'
 const itemsPath = '/books'
@@ -155,7 +155,7 @@ function BookDetailContent({ id }) {
           setLoan(data)
           result.refresh()
         } catch (error) {
-          if (error.status < 500) key.current = null
+          if (shouldResetBorrowKey(error.status)) key.current = null
           throw error
         }
       }} />}

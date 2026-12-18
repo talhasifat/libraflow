@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
-import { createBorrowKey } from './borrowKey.js'
+import { createBorrowKey, shouldResetBorrowKey } from './borrowKey.js'
 
 test('uses native randomUUID when available', () => {
   const uuid = '07831796-7314-454a-b21a-15317eeb3e58'
@@ -28,4 +28,16 @@ test('generates a fresh key on each fallback call using Web Crypto', () => {
   assert.match(first, uuidV4)
   assert.match(second, uuidV4)
   assert.notEqual(first, second)
+})
+
+test('keeps the borrow key when a successful response cannot be read', () => {
+  for (const status of [200, 201, 202, 503, undefined]) {
+    assert.equal(shouldResetBorrowKey(status), false)
+  }
+})
+
+test('clears the borrow key on a client error', () => {
+  for (const status of [400, 403, 404, 409, 422]) {
+    assert.equal(shouldResetBorrowKey(status), true)
+  }
 })
