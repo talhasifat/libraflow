@@ -1,0 +1,12 @@
+{
+  "agent": {"metrics_collection_interval": 300, "region": "us-east-2", "omit_hostname": true},
+  "metrics": {
+    "namespace": "LibraFlow/Host",
+    "append_dimensions": {"InstanceId": "${aws:InstanceId}"},
+    "aggregation_dimensions": [["InstanceId"]],
+    "metrics_collected": {
+      "mem": {"measurement": ["mem_used_percent"]},
+      "disk": {"measurement": ["used_percent"], "resources": ["/"], "drop_device": true, "drop_original_metrics": ["disk_used_percent"]}
+    }
+  }
+}

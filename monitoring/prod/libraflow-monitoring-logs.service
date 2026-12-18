@@ -1,0 +1,17 @@
+[Unit]
+Description=LibraFlow lightweight PROD CloudWatch Logs collector
+After=network-online.target k3s.service
+Wants=network-online.target
+
+[Service]
+ExecStart=/opt/fluent-bit/bin/fluent-bit -c /etc/libraflow-monitoring/fluent-bit.conf
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+ReadWritePaths=/var/lib/libraflow-fluent-bit
+MemoryMax=96M
+Restart=on-failure
+
+[Install]
+WantedBy=multi-user.target
