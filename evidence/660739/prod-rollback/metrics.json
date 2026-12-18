@@ -1,0 +1,159 @@
+{
+  "endpoints": {
+    "book-service": {
+      "codes": {
+        "200": 32
+      },
+      "maxMs": 27.1,
+      "p95Ms": 26.0,
+      "success": 32,
+      "timeoutsOrTransportErrors": 0,
+      "total": 32,
+      "unsuccessful": 0
+    },
+    "catalog": {
+      "codes": {
+        "200": 32
+      },
+      "maxMs": 41.4,
+      "p95Ms": 39.6,
+      "success": 32,
+      "timeoutsOrTransportErrors": 0,
+      "total": 32,
+      "unsuccessful": 0
+    },
+    "frontend": {
+      "codes": {
+        "200": 32
+      },
+      "maxMs": 18.4,
+      "p95Ms": 17.1,
+      "success": 32,
+      "timeoutsOrTransportErrors": 0,
+      "total": 32,
+      "unsuccessful": 0
+    },
+    "ingress": {
+      "codes": {
+        "200": 32
+      },
+      "maxMs": 37.9,
+      "p95Ms": 37.7,
+      "success": 32,
+      "timeoutsOrTransportErrors": 0,
+      "total": 32,
+      "unsuccessful": 0
+    },
+    "loan-service": {
+      "codes": {
+        "200": 32
+      },
+      "maxMs": 35.0,
+      "p95Ms": 33.0,
+      "success": 32,
+      "timeoutsOrTransportErrors": 0,
+      "total": 32,
+      "unsuccessful": 0
+    },
+    "notification-service": {
+      "codes": {
+        "200": 32
+      },
+      "maxMs": 30.3,
+      "p95Ms": 25.3,
+      "success": 32,
+      "timeoutsOrTransportErrors": 0,
+      "total": 32,
+      "unsuccessful": 0
+    },
+    "user-service": {
+      "codes": {
+        "200": 32
+      },
+      "maxMs": 22.5,
+      "p95Ms": 20.8,
+      "success": 32,
+      "timeoutsOrTransportErrors": 0,
+      "total": 32,
+      "unsuccessful": 0
+    }
+  },
+  "firstAt": "2026-12-17T05:17:23.122568+00:00",
+  "lastAt": "2026-12-17T05:18:25.128046+00:00",
+  "maxRoundGapSeconds": 2.001,
+  "overall": {
+    "codes": {
+      "200": 224
+    },
+    "maxMs": 41.4,
+    "p95Ms": 32.0,
+    "success": 224,
+    "timeoutsOrTransportErrors": 0,
+    "total": 224,
+    "unsuccessful": 0
+  },
+  "phases": {
+    "automaticRecovery": {
+      "codes": {
+        "200": 105
+      },
+      "maxMs": 41.4,
+      "p95Ms": 34.7,
+      "rounds": 15,
+      "success": 105,
+      "timeoutsOrTransportErrors": 0,
+      "total": 105,
+      "unsuccessful": 0
+    },
+    "baseline": {
+      "codes": {
+        "200": 49
+      },
+      "maxMs": 37.9,
+      "p95Ms": 32.6,
+      "rounds": 7,
+      "success": 49,
+      "timeoutsOrTransportErrors": 0,
+      "total": 49,
+      "unsuccessful": 0
+    },
+    "candidate": {
+      "codes": {
+        "200": 28
+      },
+      "maxMs": 39.6,
+      "p95Ms": 31.2,
+      "rounds": 4,
+      "success": 28,
+      "timeoutsOrTransportErrors": 0,
+      "total": 28,
+      "unsuccessful": 0
+    },
+    "postRecovery": {
+      "codes": {
+        "200": 42
+      },
+      "maxMs": 24.0,
+      "p95Ms": 22.5,
+      "rounds": 6,
+      "success": 42,
+      "timeoutsOrTransportErrors": 0,
+      "total": 42,
+      "unsuccessful": 0
+    }
+  },
+  "rounds": 32,
+  "samplingSpanSeconds": 62.005,
+  "timing": {
+    "candidateStartedAt": "2026-12-17T05:17:36.560061+00:00",
+    "candidateToFailureSeconds": 6.963,
+    "candidateToVerifiedRecoverySeconds": 37.62,
+    "failureDetectedAt": "2026-12-17T05:17:43.523287+00:00",
+    "failureToVerifiedRecoverySeconds": 30.657,
+    "helmRollbackObservedSeconds": 3.508,
+    "observerCadenceSeconds": 0.25,
+    "recoveryVerifiedAt": "2026-12-17T05:18:14.180175+00:00",
+    "rollbackReturnedObservedAt": "2026-12-17T05:17:50.313924+00:00",
+    "rollbackStartedObservedAt": "2026-12-17T05:17:46.806282+00:00"
+  }
+}
