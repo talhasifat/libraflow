@@ -1,0 +1,159 @@
+apiVersion: admissionregistration.k8s.io/v1
+kind: ValidatingAdmissionPolicy
+metadata:
+  name: libraflow-prod-private-deployer
+spec:
+  failurePolicy: Fail
+  matchConstraints:
+    resourceRules:
+      - apiGroups: [""]
+        apiVersions: [v1]
+        operations: [CREATE, UPDATE, DELETE]
+        resources: [configmaps, persistentvolumeclaims, secrets, services]
+      - apiGroups: [apps]
+        apiVersions: [v1]
+        operations: [CREATE, UPDATE]
+        resources: [deployments, statefulsets]
+      - apiGroups: [networking.k8s.io]
+        apiVersions: [v1]
+        operations: [CREATE, UPDATE]
+        resources: [networkpolicies]
+      - apiGroups: [""]
+        apiVersions: [v1]
+        operations: [CONNECT]
+        resources: [pods/portforward]
+  matchConditions:
+    - name: libraflow-prod-deployment-identity
+      expression: request.namespace == 'libraflow-prod' && request.userInfo.username == 'libraflow-prod-deployer-bjit'
+  variables:
+    - name: target
+      expression: "request.operation == 'DELETE' ? oldObject : object"
+    - name: name
+      expression: variables.target.metadata.name
+    - name: applications
+      expression: "['frontend', 'user-service', 'book-service', 'loan-service', 'notification-service']"
+    - name: stores
+      expression: "['postgres', 'mongodb', 'rabbitmq']"
+    - name: components
+      expression: variables.applications + variables.stores
+    - name: helmRecord
+      expression: variables.name.matches('^sh[.]helm[.]release[.]v1[.]libraflow[.]v[1-9][0-9]*$')
+  validations:
+    - expression: >-
+        request.operation == 'CONNECT' ? request.name.matches('^libraflow-frontend-[a-z0-9]+-[a-z0-9]+$') :
+        (request.operation == 'DELETE' ? request.resource.resource == 'configmaps' && variables.helmRecord :
+        (request.resource.resource == 'configmaps' && (variables.helmRecord || variables.components.exists(c, variables.name == 'libraflow-' + c + '-config'))) ||
+        (request.resource.resource == 'deployments' && variables.applications.exists(c, variables.name == 'libraflow-' + c)) ||
+        (request.resource.resource == 'statefulsets' && variables.stores.exists(c, variables.name == 'libraflow-' + c)) ||
+        (request.resource.resource == 'persistentvolumeclaims' && variables.stores.exists(c, variables.name == 'libraflow-' + c + '-data')) ||
+        (request.resource.resource == 'networkpolicies' && variables.components.exists(c, variables.name == 'libraflow-' + c)) ||
+        (request.resource.resource == 'services' && (variables.components.exists(c, variables.name == 'libraflow-' + c) || variables.stores.exists(c, variables.name == 'libraflow-' + c + '-headless'))) ||
+        (request.resource.resource == 'secrets' && (variables.name == 'libraflow-jwt-public' || (variables.name != 'libraflow-frontend-secret' && variables.components.exists(c, variables.name == 'libraflow-' + c + '-secret')))))
+      message: This deployment identity may change only private LibraFlow release objects and forward to frontend pods.
+    - expression: >-
+        request.resource.resource != 'services' || request.operation == 'DELETE' ||
+        (dyn(object).spec.type == 'ClusterIP' && (!has(dyn(object).spec.externalIPs) || size(dyn(object).spec.externalIPs) == 0))
+      message: This deployment identity may use only private ClusterIP Services.
+    - expression: >-
+        request.resource.resource != 'secrets' || request.operation == 'DELETE' || dyn(object).type == 'Opaque'
+      message: This deployment identity may manage only Opaque application Secrets.
+    - expression: >-
+        !(request.resource.resource in ['deployments', 'statefulsets']) ||
+        (has(dyn(object).spec.template.spec.automountServiceAccountToken) &&
+        !dyn(object).spec.template.spec.automountServiceAccountToken &&
+        (!has(dyn(object).spec.template.spec.serviceAccountName) || dyn(object).spec.template.spec.serviceAccountName in ['', 'default']) &&
+        (!has(dyn(object).spec.template.spec.volumes) ||
+        dyn(object).spec.template.spec.volumes.all(v, !has(v.projected) || v.projected.sources.all(s, !has(s.serviceAccountToken)))))
+      message: Private release workloads may not select another service account or mount a Kubernetes API token.
+---
+apiVersion: admissionregistration.k8s.io/v1
+kind: ValidatingAdmissionPolicyBinding
+metadata:
+  name: libraflow-prod-private-deployer
+spec:
+  policyName: libraflow-prod-private-deployer
+  validationActions: [Deny]
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata:
+  name: libraflow-private-deployer
+  namespace: libraflow-prod
+rules:
+  - apiGroups: [""]
+    resources: [configmaps]
+    verbs: [get, list, create, update, patch, delete]
+  - apiGroups: [""]
+    resources: [services, persistentvolumeclaims]
+    verbs: [get, list, create, patch]
+  - apiGroups: [apps]
+    resources: [deployments, statefulsets]
+    verbs: [get, list, create, patch]
+  - apiGroups: [apps]
+    resources: [replicasets]
+    verbs: [get, list]
+  - apiGroups: [networking.k8s.io]
+    resources: [networkpolicies]
+    verbs: [get, create, patch]
+  - apiGroups: [""]
+    resources: [pods]
+    verbs: [get, list, watch]
+  - apiGroups: [""]
+    resources: [pods/log]
+    verbs: [get]
+  - apiGroups: [""]
+    resources: [pods/portforward]
+    verbs: [get, create]
+  # RBAC cannot name-limit top-level create. The admission policy enforces the allowlist.
+  - apiGroups: [""]
+    resources: [secrets]
+    verbs: [create]
+  - apiGroups: [""]
+    resources: [secrets]
+    resourceNames:
+      - libraflow-jwt-public
+      - libraflow-user-service-secret
+      - libraflow-book-service-secret
+      - libraflow-loan-service-secret
+      - libraflow-notification-service-secret
+      - libraflow-postgres-secret
+      - libraflow-mongodb-secret
+      - libraflow-rabbitmq-secret
+    verbs: [patch]
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: libraflow-private-deployer
+  namespace: libraflow-prod
+subjects:
+  - kind: User
+    name: libraflow-prod-deployer-bjit
+    apiGroup: rbac.authorization.k8s.io
+roleRef:
+  kind: Role
+  name: libraflow-private-deployer
+  apiGroup: rbac.authorization.k8s.io
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata:
+  name: libraflow-prod-namespace-lookup
+rules:
+  - apiGroups: [""]
+    resources: [namespaces]
+    resourceNames: [libraflow-prod]
+    verbs: [get]
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRoleBinding
+metadata:
+  name: libraflow-prod-namespace-lookup
+subjects:
+  - kind: User
+    name: libraflow-prod-deployer-bjit
+    apiGroup: rbac.authorization.k8s.io
+roleRef:
+  kind: ClusterRole
+  name: libraflow-prod-namespace-lookup
+  apiGroup: rbac.authorization.k8s.io
