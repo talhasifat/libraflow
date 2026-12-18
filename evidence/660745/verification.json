@@ -1,0 +1,708 @@
+{
+  "verification_date": "2026-12-18",
+  "job_id": 1027691409186832,
+  "runs": [
+    {
+      "id": 1036697421517615,
+      "purpose": "Dec 14 replay 1",
+      "result": "SUCCESS",
+      "start_utc": "2026-12-18T05:16:46.796Z",
+      "end_utc": "2026-12-18T05:18:08.909Z",
+      "parameters": {
+        "export_path": "/Volumes/workspace/default/libraflow_checkpoint1/loans/date=2026-12-14/loans-daily.jsonl",
+        "export_date": "2026-12-14",
+        "sha256": "83afcbb49faba8fdc59f35a295492c38402de018ee8805283e13fb27b8e167b2",
+        "expected_rows": "1",
+        "borrows": "1",
+        "returns": "1"
+      },
+      "tasks": [
+        {
+          "task": "process_gold",
+          "run_id": 780039819421040,
+          "result": "SUCCESS"
+        },
+        {
+          "task": "refresh_daily_report_dashboard",
+          "run_id": 776339020290251,
+          "result": "SUCCESS"
+        },
+        {
+          "task": "validate_loan_export",
+          "run_id": 793347618241771,
+          "result": "SUCCESS"
+        },
+        {
+          "task": "process_bronze_silver",
+          "run_id": 337845813675634,
+          "result": "SUCCESS"
+        }
+      ],
+      "validated_manifest": {
+        "borrows": 1,
+        "date": "2026-12-14",
+        "records": 1,
+        "returns": 1,
+        "sha256": "83afcbb49faba8fdc59f35a295492c38402de018ee8805283e13fb27b8e167b2"
+      }
+    },
+    {
+      "id": 77180572059817,
+      "purpose": "Dec 14 replay 2",
+      "result": "SUCCESS",
+      "start_utc": "2026-12-18T05:19:02.332Z",
+      "end_utc": "2026-12-18T05:20:05.461Z",
+      "parameters": {
+        "export_path": "/Volumes/workspace/default/libraflow_checkpoint1/loans/date=2026-12-14/loans-daily.jsonl",
+        "export_date": "2026-12-14",
+        "sha256": "83afcbb49faba8fdc59f35a295492c38402de018ee8805283e13fb27b8e167b2",
+        "expected_rows": "1",
+        "borrows": "1",
+        "returns": "1"
+      },
+      "tasks": [
+        {
+          "task": "process_gold",
+          "run_id": 252854243877238,
+          "result": "SUCCESS"
+        },
+        {
+          "task": "refresh_daily_report_dashboard",
+          "run_id": 550655738680169,
+          "result": "SUCCESS"
+        },
+        {
+          "task": "validate_loan_export",
+          "run_id": 734718164729654,
+          "result": "SUCCESS"
+        },
+        {
+          "task": "process_bronze_silver",
+          "run_id": 710066356194744,
+          "result": "SUCCESS"
+        }
+      ],
+      "validated_manifest": {
+        "borrows": 1,
+        "date": "2026-12-14",
+        "records": 1,
+        "returns": 1,
+        "sha256": "83afcbb49faba8fdc59f35a295492c38402de018ee8805283e13fb27b8e167b2"
+      }
+    },
+    {
+      "id": 750631724059009,
+      "purpose": "Dec 4 recovery",
+      "result": "SUCCESS",
+      "start_utc": "2026-12-18T05:24:38.067Z",
+      "end_utc": "2026-12-18T05:25:41.066Z",
+      "parameters": {
+        "export_path": "/Volumes/workspace/default/libraflow_checkpoint1/loans/date=2026-12-04/loans-daily.jsonl",
+        "export_date": "2026-12-04",
+        "sha256": "f1680d7bbd715ec93401cccb3c8c180ba3387a046d5f773ff21353174eebbc45",
+        "expected_rows": "1",
+        "borrows": "1",
+        "returns": "1"
+      },
+      "tasks": [
+        {
+          "task": "process_gold",
+          "run_id": 386710494807437,
+          "result": "SUCCESS"
+        },
+        {
+          "task": "refresh_daily_report_dashboard",
+          "run_id": 641272732840734,
+          "result": "SUCCESS"
+        },
+        {
+          "task": "validate_loan_export",
+          "run_id": 1004607297311428,
+          "result": "SUCCESS"
+        },
+        {
+          "task": "process_bronze_silver",
+          "run_id": 175415354396231,
+          "result": "SUCCESS"
+        }
+      ],
+      "validated_manifest": {
+        "borrows": 1,
+        "date": "2026-12-04",
+        "records": 1,
+        "returns": 1,
+        "sha256": "f1680d7bbd715ec93401cccb3c8c180ba3387a046d5f773ff21353174eebbc45"
+      }
+    },
+    {
+      "id": 749500626790769,
+      "purpose": "Dec 4 replay",
+      "result": "SUCCESS",
+      "start_utc": "2026-12-18T05:27:01.525Z",
+      "end_utc": "2026-12-18T05:28:05.045Z",
+      "parameters": {
+        "export_path": "/Volumes/workspace/default/libraflow_checkpoint1/loans/date=2026-12-04/loans-daily.jsonl",
+        "export_date": "2026-12-04",
+        "sha256": "f1680d7bbd715ec93401cccb3c8c180ba3387a046d5f773ff21353174eebbc45",
+        "expected_rows": "1",
+        "borrows": "1",
+        "returns": "1"
+      },
+      "tasks": [
+        {
+          "task": "process_gold",
+          "run_id": 671496496010309,
+          "result": "SUCCESS"
+        },
+        {
+          "task": "refresh_daily_report_dashboard",
+          "run_id": 1102067650179721,
+          "result": "SUCCESS"
+        },
+        {
+          "task": "validate_loan_export",
+          "run_id": 889375876577436,
+          "result": "SUCCESS"
+        },
+        {
+          "task": "process_bronze_silver",
+          "run_id": 447648751929705,
+          "result": "SUCCESS"
+        }
+      ],
+      "validated_manifest": {
+        "borrows": 1,
+        "date": "2026-12-04",
+        "records": 1,
+        "returns": 1,
+        "sha256": "f1680d7bbd715ec93401cccb3c8c180ba3387a046d5f773ff21353174eebbc45"
+      }
+    },
+    {
+      "id": 482831215162702,
+      "purpose": "Invalid checksum",
+      "result": "FAILED",
+      "start_utc": "2026-12-18T05:29:35.568Z",
+      "end_utc": "2026-12-18T05:30:57.314Z",
+      "parameters": {
+        "export_path": "/Volumes/workspace/default/libraflow_checkpoint1/loans/date=2026-12-14/loans-daily.jsonl",
+        "export_date": "2026-12-14",
+        "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+        "expected_rows": "1",
+        "borrows": "1",
+        "returns": "1"
+      },
+      "tasks": [
+        {
+          "task": "process_gold",
+          "run_id": 705970410770115,
+          "result": "UPSTREAM_FAILED"
+        },
+        {
+          "task": "refresh_daily_report_dashboard",
+          "run_id": 258056602065069,
+          "result": "UPSTREAM_FAILED"
+        },
+        {
+          "task": "validate_loan_export",
+          "run_id": 1062640543086636,
+          "result": "FAILED"
+        },
+        {
+          "task": "validate_loan_export",
+          "run_id": 800900040090166,
+          "result": "FAILED"
+        },
+        {
+          "task": "process_bronze_silver",
+          "run_id": 576113335683826,
+          "result": "UPSTREAM_FAILED"
+        }
+      ],
+      "validation_error": "ValueError: Daily file SHA-256 or size check failed"
+    },
+    {
+      "id": 287611943130524,
+      "purpose": "Invalid loan",
+      "result": "FAILED",
+      "start_utc": "2026-12-18T05:32:13.714Z",
+      "end_utc": "2026-12-18T05:32:28.978Z",
+      "parameters": {
+        "export_path": "/Volumes/workspace/default/libraflow_checkpoint1/loans/date=2026-12-07/loans-daily.jsonl",
+        "export_date": "2026-12-07",
+        "sha256": "a56bf52b19559436267d4c5d44110d767875f3868e84521383176ff96342d0d6",
+        "expected_rows": "2",
+        "borrows": "2",
+        "returns": "0"
+      },
+      "tasks": [
+        {
+          "task": "process_gold",
+          "run_id": 349666812689421,
+          "result": "UPSTREAM_FAILED"
+        },
+        {
+          "task": "refresh_daily_report_dashboard",
+          "run_id": 501211648459237,
+          "result": "UPSTREAM_FAILED"
+        },
+        {
+          "task": "validate_loan_export",
+          "run_id": 753803125226376,
+          "result": "FAILED"
+        },
+        {
+          "task": "process_bronze_silver",
+          "run_id": 610169226600914,
+          "result": "UPSTREAM_FAILED"
+        }
+      ],
+      "validation_error": "ValueError: Missing or duplicate loan ID, or update outside the extraction window"
+    }
+  ],
+  "delta_history": [
+    {
+      "table": "loans_bronze",
+      "readback_statement": "01f1faa5-5bb2-1fa1-b5a8-ce066ea31434",
+      "commits": [
+        {
+          "version": 7,
+          "committed_at": "2026-12-18T05:17:24.000Z",
+          "operation": "MERGE",
+          "job_run": 1036697421517615,
+          "task_run": 337845813675634,
+          "inserted": 0,
+          "updated": 0,
+          "deleted": 0
+        },
+        {
+          "version": 8,
+          "committed_at": "2026-12-18T05:19:26.000Z",
+          "operation": "MERGE",
+          "job_run": 77180572059817,
+          "task_run": 710066356194744,
+          "inserted": 0,
+          "updated": 0,
+          "deleted": 0
+        },
+        {
+          "version": 9,
+          "committed_at": "2026-12-18T05:25:03.000Z",
+          "operation": "MERGE",
+          "job_run": 750631724059009,
+          "task_run": 175415354396231,
+          "inserted": 1,
+          "updated": 0,
+          "deleted": 0
+        },
+        {
+          "version": 10,
+          "committed_at": "2026-12-18T05:27:27.000Z",
+          "operation": "MERGE",
+          "job_run": 749500626790769,
+          "task_run": 447648751929705,
+          "inserted": 0,
+          "updated": 0,
+          "deleted": 0
+        }
+      ]
+    },
+    {
+      "table": "loans_silver",
+      "readback_statement": "01f1faa5-5e28-1f88-bde6-ecaac33b59a1",
+      "commits": [
+        {
+          "version": 7,
+          "committed_at": "2026-12-18T05:17:31.000Z",
+          "operation": "MERGE",
+          "job_run": 1036697421517615,
+          "task_run": 337845813675634,
+          "inserted": 0,
+          "updated": 0,
+          "deleted": 0
+        },
+        {
+          "version": 8,
+          "committed_at": "2026-12-18T05:19:29.000Z",
+          "operation": "MERGE",
+          "job_run": 77180572059817,
+          "task_run": 710066356194744,
+          "inserted": 0,
+          "updated": 0,
+          "deleted": 0
+        },
+        {
+          "version": 9,
+          "committed_at": "2026-12-18T05:25:06.000Z",
+          "operation": "MERGE",
+          "job_run": 750631724059009,
+          "task_run": 175415354396231,
+          "inserted": 1,
+          "updated": 0,
+          "deleted": 0
+        },
+        {
+          "version": 10,
+          "committed_at": "2026-12-18T05:27:29.000Z",
+          "operation": "MERGE",
+          "job_run": 749500626790769,
+          "task_run": 447648751929705,
+          "inserted": 0,
+          "updated": 0,
+          "deleted": 0
+        }
+      ]
+    },
+    {
+      "table": "loans_gold_daily",
+      "readback_statement": "01f1faa5-5f7b-18a0-adc5-9062757fb66f",
+      "commits": [
+        {
+          "version": 4,
+          "committed_at": "2026-12-18T05:17:43.000Z",
+          "operation": "MERGE",
+          "job_run": 1036697421517615,
+          "task_run": 780039819421040,
+          "inserted": 0,
+          "updated": 3,
+          "deleted": 0
+        },
+        {
+          "version": 5,
+          "committed_at": "2026-12-18T05:19:40.000Z",
+          "operation": "MERGE",
+          "job_run": 77180572059817,
+          "task_run": 252854243877238,
+          "inserted": 0,
+          "updated": 3,
+          "deleted": 0
+        },
+        {
+          "version": 6,
+          "committed_at": "2026-12-18T05:25:16.000Z",
+          "operation": "MERGE",
+          "job_run": 750631724059009,
+          "task_run": 386710494807437,
+          "inserted": 1,
+          "updated": 3,
+          "deleted": 0
+        },
+        {
+          "version": 7,
+          "committed_at": "2026-12-18T05:27:40.000Z",
+          "operation": "MERGE",
+          "job_run": 749500626790769,
+          "task_run": 671496496010309,
+          "inserted": 0,
+          "updated": 4,
+          "deleted": 0
+        }
+      ]
+    }
+  ],
+  "snapshots_statement": "01f1faa5-a4d5-1f73-9b94-18a4040f05da",
+  "snapshot_counts": [
+    {
+      "layer": "bronze",
+      "version": 6,
+      "rows": 15,
+      "distinct_loans": 15
+    },
+    {
+      "layer": "silver",
+      "version": 6,
+      "rows": 15,
+      "distinct_loans": 15
+    },
+    {
+      "layer": "bronze",
+      "version": 7,
+      "rows": 15,
+      "distinct_loans": 15
+    },
+    {
+      "layer": "silver",
+      "version": 7,
+      "rows": 15,
+      "distinct_loans": 15
+    },
+    {
+      "layer": "bronze",
+      "version": 8,
+      "rows": 15,
+      "distinct_loans": 15
+    },
+    {
+      "layer": "silver",
+      "version": 8,
+      "rows": 15,
+      "distinct_loans": 15
+    },
+    {
+      "layer": "bronze",
+      "version": 9,
+      "rows": 16,
+      "distinct_loans": 16
+    },
+    {
+      "layer": "silver",
+      "version": 9,
+      "rows": 16,
+      "distinct_loans": 16
+    },
+    {
+      "layer": "bronze",
+      "version": 10,
+      "rows": 16,
+      "distinct_loans": 16
+    },
+    {
+      "layer": "silver",
+      "version": 10,
+      "rows": 16,
+      "distinct_loans": 16
+    },
+    {
+      "layer": "gold",
+      "version": 3,
+      "rows": 3,
+      "borrowed": 15,
+      "returned": 8,
+      "distinct_report_dates": 3
+    },
+    {
+      "layer": "gold",
+      "version": 4,
+      "rows": 3,
+      "borrowed": 15,
+      "returned": 8,
+      "distinct_report_dates": 3
+    },
+    {
+      "layer": "gold",
+      "version": 5,
+      "rows": 3,
+      "borrowed": 15,
+      "returned": 8,
+      "distinct_report_dates": 3
+    },
+    {
+      "layer": "gold",
+      "version": 6,
+      "rows": 4,
+      "borrowed": 16,
+      "returned": 9,
+      "distinct_report_dates": 4
+    },
+    {
+      "layer": "gold",
+      "version": 7,
+      "rows": 4,
+      "borrowed": 16,
+      "returned": 9,
+      "distinct_report_dates": 4
+    }
+  ],
+  "independent_reconciliation": {
+    "statement": "01f1faa5-a8b0-12ba-9921-a80d84e10023",
+    "reporting_timezone": "Asia/Dhaka",
+    "daily": [
+      {
+        "date": "2026-12-04",
+        "borrowed": 1,
+        "returned": 1,
+        "gold_rows": 1
+      },
+      {
+        "date": "2026-12-10",
+        "borrowed": 10,
+        "returned": 4,
+        "gold_rows": 1
+      },
+      {
+        "date": "2026-12-11",
+        "borrowed": 4,
+        "returned": 3,
+        "gold_rows": 1
+      },
+      {
+        "date": "2026-12-14",
+        "borrowed": 1,
+        "returned": 1,
+        "gold_rows": 1
+      }
+    ],
+    "totals": {
+      "borrowed": 16,
+      "returned": 9
+    }
+  },
+  "dashboard": {
+    "published_url": "https://dbc-c1a34bef-fdf6.cloud.databricks.com/dashboardsv3/01f1fa9cd92e15c28a901e091c300903/published",
+    "published_revision_created_utc": "2026-12-18T04:40:54.988Z",
+    "dataset": "workspace.default.loans_gold_daily",
+    "measures": [
+      {
+        "name": "Books Borrowed",
+        "expr": "SUM(books_borrowed)"
+      },
+      {
+        "name": "Books Returned",
+        "expr": "SUM(books_returned)"
+      },
+      {
+        "name": "Last Refresh",
+        "expr": "MAX(refreshed_at)"
+      }
+    ],
+    "refresh_task_run_id": 1102067650179721,
+    "refresh_result": "SUCCESS"
+  },
+  "stable_key": {
+    "original_isolated_query_history": {
+      "merge": "d0eaa493-7ac1-45ac-90f8-3c0c05d90117",
+      "status_check": "d6c7dbd3-0f78-48bb-9654-d5f6bbe8f255",
+      "uniqueness_check": "153a19c4-607d-419d-9484-6d182eb2ea98"
+    },
+    "independent_synthetic_sql": {
+      "create": {
+        "statement": "01f1faa6-5c73-1bbc-baff-647e81410a20",
+        "columns": [
+          "num_affected_rows",
+          "num_inserted_rows"
+        ],
+        "rows": []
+      },
+      "before": {
+        "statement": "01f1faa6-5f12-1637-9a33-459da09465a5",
+        "columns": [
+          "rows",
+          "unique_loans",
+          "status",
+          "returns"
+        ],
+        "rows": [
+          [
+            "1",
+            "1",
+            "ACTIVE",
+            "0"
+          ]
+        ]
+      },
+      "merge": {
+        "statement": "01f1faa6-6034-1a96-b949-49fe8a81de7a",
+        "columns": [
+          "num_affected_rows",
+          "num_updated_rows",
+          "num_deleted_rows",
+          "num_inserted_rows"
+        ],
+        "rows": [
+          [
+            "1",
+            "1",
+            "0",
+            "0"
+          ]
+        ]
+      },
+      "after": {
+        "statement": "01f1faa6-62b9-1264-9ac6-2f7413f6d99b",
+        "columns": [
+          "rows",
+          "unique_loans",
+          "status",
+          "returns"
+        ],
+        "rows": [
+          [
+            "1",
+            "1",
+            "RETURNED",
+            "1"
+          ]
+        ]
+      },
+      "replay": {
+        "statement": "01f1faa6-63c3-1161-aea3-d2ad4be87faf",
+        "columns": [
+          "num_affected_rows",
+          "num_updated_rows",
+          "num_deleted_rows",
+          "num_inserted_rows"
+        ],
+        "rows": [
+          [
+            "0",
+            "0",
+            "0",
+            "0"
+          ]
+        ]
+      },
+      "repeat": {
+        "statement": "01f1faa6-6571-1132-be2c-03f335859eef",
+        "columns": [
+          "rows",
+          "unique_loans",
+          "status",
+          "returns"
+        ],
+        "rows": [
+          [
+            "1",
+            "1",
+            "RETURNED",
+            "1"
+          ]
+        ]
+      },
+      "drop": {
+        "statement": "01f1faa6-6675-1509-98a1-a6957cfcf94c",
+        "rows": []
+      },
+      "check-absent": {
+        "statement": "01f1faa6-67a8-1ef5-a28f-bee1b5c1acad",
+        "columns": [
+          "database",
+          "tableName",
+          "isTemporary"
+        ],
+        "rows": []
+      }
+    }
+  },
+  "dec04_provenance": {
+    "original_validation_run": 353088600707713,
+    "original_validation_result": "SUCCESS",
+    "original_s3": {
+      "bucket": "trainee-30260-libraflow-s3-data-raw",
+      "key": "loans/date=2026-12-04/loans-f1680d7bbd71.jsonl",
+      "version": "V7aKsN2CKf66_JP6lklcZbcx4co_ZIp7",
+      "last_modified_utc": "2026-12-07T03:08:38Z",
+      "checksum_sha256_base64": "8WgNe71xXsk0AczLPIwYC6M4egRtX3c/8hNTF07rvEU="
+    },
+    "matching_volume_files": [
+      "loans-f1680d7bbd71.jsonl",
+      "loans-daily.jsonl"
+    ],
+    "size_bytes": 385,
+    "sha256": "f1680d7bbd715ec93401cccb3c8c180ba3387a046d5f773ff21353174eebbc45",
+    "row_status": "RETURNED",
+    "borrow_date": "2026-12-04",
+    "return_date": "2026-12-04",
+    "recovery_manifest_source": "Databricks run parameters and validation output; no standalone manifest listed in S3 or the Databricks volume for this date."
+  },
+  "dec07_investigation": {
+    "exporter_first_date": "2026-12-08",
+    "classification": "Outside configured export coverage",
+    "business_activity": "Unverified",
+    "s3_prefix": "loans/date=2026-12-07/",
+    "s3_object_versions": 0,
+    "s3_delete_markers": 0,
+    "volume_directory_and_synthetic_file": "Not found (Databricks Files API)",
+    "historical_checkpoint": "evidence/660727/08-prod-persistent-checkpoint.json",
+    "historical_exporter_logs": "evidence/660727/07a-historical-manual-completion-retry-and-catch-up.json"
+  }
+}
