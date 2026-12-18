@@ -8,3 +8,8 @@ export function createBorrowKey(browserCrypto = globalThis.crypto) {
   const hex = Array.from(bytes, byte => byte.toString(16).padStart(2, '0')).join('')
   return `${hex.slice(0, 8)}-${hex.slice(8, 12)}-${hex.slice(12, 16)}-${hex.slice(16, 20)}-${hex.slice(20)}`
 }
+
+export function shouldResetBorrowKey(status) {
+  // An unreadable success response can still mean the loan was created.
+  return status >= 400 && status < 500
+}
