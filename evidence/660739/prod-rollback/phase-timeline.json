@@ -1,0 +1,26 @@
+[
+  {
+    "at": "2026-12-17T05:17:43.550984+00:00",
+    "file": "progress.json",
+    "status": "recovery-blocked",
+    "step": "rollback-preflight"
+  },
+  {
+    "at": "2026-12-17T05:17:46.806282+00:00",
+    "file": "progress.json",
+    "status": "rollback-failed",
+    "step": "helm-rollback"
+  },
+  {
+    "at": "2026-12-17T05:17:50.313924+00:00",
+    "file": "progress.json",
+    "status": "rollback-failed",
+    "step": "verify-recovery"
+  },
+  {
+    "at": "2026-12-17T05:18:26.377647+00:00",
+    "file": "result.json",
+    "status": "recovered",
+    "step": "rollback-verified"
+  }
+]
