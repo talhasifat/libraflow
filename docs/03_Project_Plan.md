@@ -24,6 +24,8 @@ No work on Saturdays/Sundays (Dec 5–6, 12–13, 19–20, 26–27) or Dec 16 an
 
 [#660752](https://redmine.bjitgroup.com/issues/660752) covers isolated backup restoration. [#660753](https://redmine.bjitgroup.com/issues/660753) covers recovery of one stateless application pod, with measured recovery duration, sampled application impact and observed data consistency. The two tasks cover MH06.
 
+[#660754](https://redmine.bjitgroup.com/issues/660754) covers MH07 under Story #660751. [#663647](https://redmine.bjitgroup.com/issues/663647) covers MH02 and MH10 with configuration validation, image provenance, Week 2 evidence and the rebuild runbook. Its estimate remains 2 h for Dec 21–23. The instructor-requested timed rebuild remains outstanding and the alternative is pending lead approval.
+
 ## 3. Current status and immediate plan
 
 Day 1–2: 16 h estimated; 16 h 30 min spent as displayed on Epic #658901. Selection #658905 Resolved; repository #658911 Submitted; guideline analysis #659106, BRD #659108 and Project Plan #659110 Submitted. Preserve existing review statuses. Individual historical dates/hours and subsequent actual hours are unverified.

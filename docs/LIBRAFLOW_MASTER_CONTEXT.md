@@ -1,6 +1,6 @@
 # LibraFlow — Master Project Context
 
-Last updated 2026-12-15 | Story #660738 | Task #660739
+Last updated 2026-12-21 | Story #660751
 
 ## Week 4 recovery and security | #660751
 
@@ -9,6 +9,8 @@ Last updated 2026-12-15 | Story #660738 | Task #660739
 **Workload recovery | #660753.** Kubernetes replaced one stateless Book Service pod in 10.98 s. The 103 node-local catalog samples included 102 successes and one HTTP 502. Fingerprints for 11 book and 17 loan records matched before and after. PROD remained on protected revision 37, with five services ready, four Bound claims and 17 OK alarms. These measurements cover a single workload and sampled node-local ingress. [Recovery record](backup-recovery.md#december-21-controlled-workload-recovery--660753) · [Measured evidence](https://redmine.bjitgroup.com/attachments/230810)
 
 **Security and access | #660754.** IAM boundaries, workload identity, IMDS isolation, RBAC, NetworkPolicies and private Kubernetes API TLS were verified in scope. Office HTTP is limited to approved IPs and remains plaintext under the instructor certificate restriction. Trivy found no secrets in the four added image scans. PostgreSQL and MongoDB each had one critical package finding. The detailed review preserves the findings and verification limits. [Security report](security-verification.md) · [Scan evidence](https://redmine.bjitgroup.com/attachments/230824)
+
+**Infrastructure reproducibility | #663647.** Vagrant validation, strict Helm lint and rendering with active DEV values, and five Terraform root validations passed on the pinned main source. The five running application images in DEV revision 23 and protected PROD revision 37 matched Jenkins Builds 38 or 40 and ECR source labels. Week 2 records verify the eight rebuilt DEV components, migrations and persisted loan across reboot. The 3m20s catalog and 3m59s readiness observations measure the reboot. Historical source mapping and the instructor-requested timed end-to-end rebuild remain incomplete, and lead approval of this alternative is pending. The runbook documents the still-unverified replacement and protected state recovery sequence. [Runbook](06-runbook.md#rebuild-from-code) · [Validation evidence](../evidence/663647/reproducibility-validation.json) · [Redmine](https://redmine.bjitgroup.com/issues/663647)
 
 ## Redmine-to-Git synchronization | December 18
 
