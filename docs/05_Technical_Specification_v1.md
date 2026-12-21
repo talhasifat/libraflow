@@ -1,5 +1,13 @@
 # Technical Specification v1
 
+## CP3 operational evidence · December 21
+
+PROD publishes one-minute readiness and heartbeat from the node to CloudWatch. CloudWatch uses the independent AWS EC2 status checks and the existing SNS destination for ALARM and OK. Seventeen alarms cover host and EC2 health, heartbeat, Kubernetes API, workload replicas, application readiness, backing stores and ingress. The controlled Notification failure produced HTTP 503 at 09:16:00 Dhaka and ALARM at 09:19:47. HTTP 200 returned at 09:21:37 and CloudWatch returned OK at 09:25:47. The owner confirmed both Gmail messages. Exact receipt timestamps are unavailable. [Alarm inventory](https://redmine.bjitgroup.com/attachments/230764) · [Failure and recovery](https://redmine.bjitgroup.com/attachments/230427)
+
+The PROD SLO window is 07:45–00:00 Asia/Dhaka on enabled working dates. Each service has 975 expected minute slots. Its objectives are at least 99% successful divided by expected, and successful-probe p95 below 500 ms. Also report successful divided by observed and observed divided by expected, with counts of failed and missing slots. The December 21 partial capture recorded 480 expected slots, 400 successes for four services and 393 successes for Notification. Each service had 80 missing opening slots. The December 22 automatic startup and full-day measurements remain pending. [Partial measurement](https://redmine.bjitgroup.com/attachments/230768)
+
+Jenkins uses immutable digests, DEV and Trivy checks, and a signed human decision before PROD. The Helm writer returns before the read-only rollout watch starts. The guard requires a confirmed failure, supported exporter checks and protected-state verification before Helm rollback. Build 39 restored revision 34 as revision 36 after the Frontend in revision 35 failed readiness. All 3,556 sampled requests passed and the same-key borrow and retry overlapped rollback and returned one loan. Build 40 later completed a separate signed cleanup release as protected PROD revision 37. [Verified rehearsal](https://redmine.bjitgroup.com/attachments/230750) · [Build 40 and Build 26 trace](https://redmine.bjitgroup.com/attachments/230765)
+
 **Project:** LibraFlow | **Engineer:** Talha Hossain SIfat | **Trainee ID:** 30260  
 **Revision:** 04 December 2026 | **Timezone:** Asia/Dhaka | **Status:** Revised for review; lead approval pending.  
 **Architecture baseline:** v1.7 (documentation revision of v1.6). Local Docker and direct Databricks results are user-reported; Kubernetes and AWS target design are not deployed or accepted by this document.

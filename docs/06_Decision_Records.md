@@ -1,5 +1,11 @@
 # Architecture Decision Records (ADRs)
 
+## CP3 monitoring and rollback decisions
+
+Publish readiness and heartbeat through the existing PROD node collector, evaluate them with AWS-managed EC2 signals in CloudWatch, and reuse the verified SNS destination. Gate paging by the enabled calendar and keep missing in-hours telemetry visible in the service SLI. [Independent PROD monitoring ADR](https://github.com/talhasifat/libraflow/blob/45b6baf866b3f64e05ee107174fb7c546f60b54c/docs/adr/0027-prod-readiness-cloudwatch.md)
+
+Keep the existing signed approval and scoped Helm rollback. Treat the read-only rollout timeout as a confirmed failure after the Helm writer exits. Require terminal revision and protected-state checks before recovery, and use the supported 600-second collector interval. [Readiness watch and timeout](https://github.com/talhasifat/libraflow/pull/47) · [Exporter check correction](https://github.com/talhasifat/libraflow/pull/53) · [Verified recovery](https://redmine.bjitgroup.com/attachments/230751)
+
 **Project:** LibraFlow | **Engineer:** Talha Hossain SIfat | **Trainee ID:** 30260  
 **Revision:** 04 December 2026 | **Timezone:** Asia/Dhaka | **Status:** Revised for review; lead approval pending.  
 **Baseline:** Architecture v1.7 (revised labels and evidence page; no deployment change).

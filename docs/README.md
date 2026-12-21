@@ -1,5 +1,7 @@
 # LibraFlow | Week 1 planning and evidence package
 
+Use the main `docs/` paths for active documentation and the [CP3 correction index](../evidence/checkpoint-03/corrections/README.md) for current verification. The [Week 1 drafts](planning/README.md) preserve the earlier planning package.
+
 **BJIT Academy — YSD Batch 6 | DevOps & Cloud Engineering**  
 **Engineer:** Talha Hossain SIfat | **Trainee ID:** 30260  
 **Revision:** 04 December 2026 | Architecture v1.7 | Asia/Dhaka  

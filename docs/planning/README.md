@@ -1,5 +1,7 @@
 # LibraFlow | Week 1 planning package
 
+These December 3 drafts preserve the original planning baseline. Use the [active documentation index](../README.md), [technical specification](../05_Technical_Specification_v1.md), [decision records](../06_Decision_Records.md) and [master context](../LIBRAFLOW_MASTER_CONTEXT.md) for updates.
+
 **BJIT Academy — YSD Batch 6 | DevOps & Cloud Engineering**\
 **Revision:** 03 December 2026 · Architecture v1.6 · Checkpoint 1 planning baseline\
 **Status:** Draft for engineering lead review; not evidence of implementation or approval.

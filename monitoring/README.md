@@ -1,5 +1,11 @@
 # LibraFlow monitoring runbook
 
+## Independent PROD startup and working-day SLO
+
+Use 07:45–00:00 Asia/Dhaka on enabled dates. Calculate observed availability, measurement coverage and successful divided by expected for all 975 possible one-minute slots per service. The targets are at least 99% for the conservative measure and p95 below 500 ms for successful probes with recorded latency.
+
+On December 22 at 07:45 Dhaka, verify the actual CloudTrail startup, EC2 health, K3s readiness and a successful collector run. Confirm fresh heartbeat and per-service readiness points and the independent alarms. After midnight Dhaka, use the existing CloudWatch reporting utility from the independent-monitoring branch once all 975 slots can be queried. Keep failures and missing in-hours slots in the evidence. [Existing utility](https://github.com/talhasifat/libraflow/blob/45b6baf866b3f64e05ee107174fb7c546f60b54c/monitoring/prod/readiness-sli.py) · [Partial December 21 measurement](https://redmine.bjitgroup.com/attachments/230768)
+
 ## Workstation setup
 
 Run from `monitoring/` on a workstation with Python 3, Docker Compose and access to the private DEV gateway. On Windows with WSL2 and the existing Docker Desktop context, use `MONITOR_DOCKER=docker.exe bash start.sh`. On Linux use `bash start.sh`. `bash setup.sh` renders and validates configuration without starting services. `bash stop.sh` removes the Compose containers and preserves the Prometheus, Grafana and webhook volumes.
