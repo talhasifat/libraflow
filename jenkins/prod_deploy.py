@@ -66,12 +66,16 @@ def upgrade(port, step, payload, renew):
         require(node.sha(data) == step["valuesSha256"], "Unapproved Helm values")
         node.shutdown_budget(payload["power"], gate.now(), minutes=15)
         try:
+            # Record a terminal Helm revision before waiting for readiness.
             api.run("helm", "upgrade", "libraflow", str(gate.dd.CHART), "--reset-values", "-f", "-", "--no-hooks",
-                    "--wait", "--timeout", node.HELM_TIMEOUT, "--history-max", "20", timeout=node.CLIENT_TIMEOUT, data=data)
-            api.run("kubectl", "rollout", "status", "deployment/libraflow-"+name, "--timeout=35s")
+                    "--history-max", "20", timeout=90, data=data)
         except subprocess.CalledProcessError as exc:
-            # The guard independently checks the terminal Helm status and known history.
-            # An interrupted or timed-out process never sends a confirmed failure.
+            # The guard only rolls back a verified terminal release.
+            raise node.UpgradeFailed(name) from exc
+        try:
+            api.run("kubectl", "rollout", "status", "deployment/libraflow-"+name, "--timeout=5m", timeout=360)
+        except (subprocess.CalledProcessError, subprocess.TimeoutExpired) as exc:
+            # The Helm writer finished. A timeout in this read-only watch is safe to report.
             raise node.UpgradeFailed(name) from exc
 
 

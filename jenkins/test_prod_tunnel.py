@@ -115,7 +115,7 @@ class Upgrade(unittest.TestCase):
         self.enterContext(patch.dict(os.environ, AWS_ACCESS_KEY_ID="fixture", PROD_AWS_FILE="/synthetic"))
         self.identity = True
         self.calls = []
-        self.fail = False
+        self.timeout_stage = None
 
     def check_identity(self):
         self.calls.append("auth")
@@ -127,9 +127,12 @@ class Upgrade(unittest.TestCase):
         if action == "upgrade":
             self.assertEqual(data, self.data)
             self.assertIn("--no-hooks", args)
-            self.assertIn("--wait", args)
-            if self.fail:
-                raise subprocess.TimeoutExpired(args, 330)
+            self.assertNotIn("--wait", args)
+        if action == "rollout":
+            self.assertIn("--timeout=5m", args)
+            self.assertGreater(kwargs["timeout"], 300)
+        if action == self.timeout_stage:
+            raise subprocess.TimeoutExpired(args, kwargs["timeout"])
         return node.canonical({"history":[dict(revision=6, status="deployed")], "get":self.values}.get(action, {}))
 
     def upgrade(self, step=None):
@@ -153,9 +156,17 @@ class Upgrade(unittest.TestCase):
         self.check_cleanup()
 
     def test_failed_upgrade_cleans_up(self):
-        self.fail = True
+        self.timeout_stage = "upgrade"
         with self.assertRaises(subprocess.TimeoutExpired):
             self.upgrade()
+        self.assertNotIn("rollout", self.calls)
+        self.check_cleanup()
+
+    def test_read_only_rollout_timeout_triggers_recovery(self):
+        self.timeout_stage = "rollout"
+        with self.assertRaises(node.UpgradeFailed):
+            self.upgrade()
+        self.assertEqual(self.calls, ["auth", "history", "get", "upgrade", "rollout"])
         self.check_cleanup()
 
     def test_wrong_identity(self):

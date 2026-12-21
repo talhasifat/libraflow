@@ -191,7 +191,7 @@ mv "$state/$PUBLISH.next" "$state/$PUBLISH"
                                 }
                                 stage('Deploy, verify and recover PROD via SSM') {
                                     try {
-                                        timeout(time: 50, unit: 'MINUTES') {
+                                        timeout(time: 75, unit: 'MINUTES') {
                                             withEnv(["PROD_REQUEST=${approved.request}", "PROD_RECEIPT=${approved.receipt}"]) {
                                                 withCredentials([
                                                     file(credentialsId: 'libraflow-prod-aws', variable: 'PROD_AWS_FILE'),

@@ -362,7 +362,7 @@ class UpgradeFailed(Exception):
 def request_upgrade(name, filename, revision):
     stream = sys.stdin.buffer
     emit(dict(component=name, revision=revision, valuesSha256=sha(Path(filename).read_bytes())))
-    until = time.monotonic() + 510
+    until = time.monotonic() + 600
     while True:
         response = receive(stream, max(0, until-time.monotonic()), limit=128)
         if response == {"renew": name}:
@@ -385,7 +385,7 @@ SEED_REVISION = 6
 SEED_RENDER = "92e6ef1faf49f966547b804ece4e4d060dd364f46f3a7af1713d73d44e3aee98"
 SEED_VALUES = "a349bf09f8131709bba24ccb3c80ba6402bd5b54c48a0a63992622d829ef3805"
 HELM_TIMEOUT = "5m"
-CLIENT_TIMEOUT = 330
+CLIENT_TIMEOUT = 390
 
 
 def release_objects(at=None):
@@ -436,8 +436,8 @@ def recover(target, chart, values, guard, candidates, folder, report, power):
     """Recover only after the caller confirmed Helm stopped or the guard verified the step itself."""
     report.update(status="recovery-blocked", step="rollback-preflight")
     save(folder/"progress.json", report)
-    shutdown_budget(power, now(), minutes=7)
-    exporter_idle(420)
+    shutdown_budget(power, now(), minutes=8)
+    exporter_idle(480)
     migrations()
     require(protected() == guard, "Protected PROD state changed")
     old = target["revision"]
@@ -464,8 +464,8 @@ def recover(target, chart, values, guard, candidates, folder, report, power):
             require(protected() == guard and release_objects(old) == chart, "Rollback target changed")
             observed, = json.loads(session.run("helm", "history", "libraflow", "--max", "1", "-o", "json"))
             require(observed == last, "Concurrent Helm operation before recovery")
-            shutdown_budget(power, now(), minutes=7)
-            exporter_idle(420)
+            shutdown_budget(power, now(), minutes=8)
+            exporter_idle(480)
             session.run("helm", "rollback", "libraflow", str(old), "--wait", "--no-hooks",
                         "--timeout", HELM_TIMEOUT, "--history-max", "20", timeout=CLIENT_TIMEOUT)
         report.update(rollbackApplied=True, recoveryRevision=latest+1)
