@@ -1,0 +1,808 @@
+{
+    "observed_utc":  "2026-12-21T03:13:29.4803449Z",
+    "alarms":  [
+                   {
+                       "name":  "trainee-30260-libraflow-alarm-prod-collector-heartbeat",
+                       "state":  "OK",
+                       "updated":  "2026-12-21T09:11:11.777000+06:00",
+                       "enabled":  true,
+                       "alarm_actions":  [
+                                             "arn:aws:sns:us-east-2:072262450408:trainee-30260-libraflow-sns-prod-alerts"
+                                         ],
+                       "ok_actions":  [
+                                          "arn:aws:sns:us-east-2:072262450408:trainee-30260-libraflow-sns-prod-alerts"
+                                      ],
+                       "evaluation_periods":  5,
+                       "minimum_breaches":  3,
+                       "threshold":  1.0,
+                       "missing":  "breaching",
+                       "metric":  null,
+                       "queries":  [
+                                       {
+                                           "Id":  "failure",
+                                           "Expression":  "IF((YEAR(clock) == 2026 AND MONTH(clock) == 12 AND (DATE(clock) == 10 OR DATE(clock) == 11 OR DATE(clock) == 14 OR DATE(clock) == 15 OR DATE(clock) == 17 OR DATE(clock) == 18 OR DATE(clock) == 21 OR DATE(clock) == 22 OR DATE(clock) == 23 OR DATE(clock) == 24 OR DATE(clock) == 28 OR DATE(clock) == 29) AND (HOUR(clock) * 60 + MINUTE(clock)) \u003e= 110 AND HOUR(clock) \u003c 18), 1 - FILL(raw, 0), 0)",
+                                           "ReturnData":  true,
+                                           "Period":  60
+                                       },
+                                       {
+                                           "Id":  "clock",
+                                           "Expression":  "TIME_SERIES(1)",
+                                           "ReturnData":  false,
+                                           "Period":  60
+                                       },
+                                       {
+                                           "Id":  "raw",
+                                           "MetricStat":  {
+                                                              "Metric":  {
+                                                                             "Namespace":  "LibraFlow/Host",
+                                                                             "MetricName":  "ReadinessHeartbeat",
+                                                                             "Dimensions":  [
+                                                                                                {
+                                                                                                    "Name":  "InstanceId",
+                                                                                                    "Value":  "i-0f1a37f32f9de0575"
+                                                                                                }
+                                                                                            ]
+                                                                         },
+                                                              "Period":  60,
+                                                              "Stat":  "Minimum"
+                                                          },
+                                           "ReturnData":  false
+                                       }
+                                   ]
+                   },
+                   {
+                       "name":  "trainee-30260-libraflow-alarm-prod-ec2-instance",
+                       "state":  "OK",
+                       "updated":  "2026-12-21T09:11:45.080000+06:00",
+                       "enabled":  true,
+                       "alarm_actions":  [
+                                             "arn:aws:sns:us-east-2:072262450408:trainee-30260-libraflow-sns-prod-alerts"
+                                         ],
+                       "ok_actions":  [
+                                          "arn:aws:sns:us-east-2:072262450408:trainee-30260-libraflow-sns-prod-alerts"
+                                      ],
+                       "evaluation_periods":  5,
+                       "minimum_breaches":  3,
+                       "threshold":  1.0,
+                       "missing":  "breaching",
+                       "metric":  null,
+                       "queries":  [
+                                       {
+                                           "Id":  "clock",
+                                           "Expression":  "TIME_SERIES(1)",
+                                           "ReturnData":  false,
+                                           "Period":  60
+                                       },
+                                       {
+                                           "Id":  "failure",
+                                           "Expression":  "IF((YEAR(clock) == 2026 AND MONTH(clock) == 12 AND (DATE(clock) == 10 OR DATE(clock) == 11 OR DATE(clock) == 14 OR DATE(clock) == 15 OR DATE(clock) == 17 OR DATE(clock) == 18 OR DATE(clock) == 21 OR DATE(clock) == 22 OR DATE(clock) == 23 OR DATE(clock) == 24 OR DATE(clock) == 28 OR DATE(clock) == 29) AND (HOUR(clock) * 60 + MINUTE(clock)) \u003e= 110 AND HOUR(clock) \u003c 18), FILL(raw, 0), 0)",
+                                           "ReturnData":  true,
+                                           "Period":  60
+                                       },
+                                       {
+                                           "Id":  "raw",
+                                           "MetricStat":  {
+                                                              "Metric":  {
+                                                                             "Namespace":  "AWS/EC2",
+                                                                             "MetricName":  "StatusCheckFailed_Instance",
+                                                                             "Dimensions":  [
+                                                                                                {
+                                                                                                    "Name":  "InstanceId",
+                                                                                                    "Value":  "i-0f1a37f32f9de0575"
+                                                                                                }
+                                                                                            ]
+                                                                         },
+                                                              "Period":  60,
+                                                              "Stat":  "Maximum"
+                                                          },
+                                           "ReturnData":  false
+                                       }
+                                   ]
+                   },
+                   {
+                       "name":  "trainee-30260-libraflow-alarm-prod-ec2-system",
+                       "state":  "OK",
+                       "updated":  "2026-12-21T09:11:06.846000+06:00",
+                       "enabled":  true,
+                       "alarm_actions":  [
+                                             "arn:aws:sns:us-east-2:072262450408:trainee-30260-libraflow-sns-prod-alerts"
+                                         ],
+                       "ok_actions":  [
+                                          "arn:aws:sns:us-east-2:072262450408:trainee-30260-libraflow-sns-prod-alerts"
+                                      ],
+                       "evaluation_periods":  5,
+                       "minimum_breaches":  3,
+                       "threshold":  1.0,
+                       "missing":  "breaching",
+                       "metric":  null,
+                       "queries":  [
+                                       {
+                                           "Id":  "clock",
+                                           "Expression":  "TIME_SERIES(1)",
+                                           "ReturnData":  false,
+                                           "Period":  60
+                                       },
+                                       {
+                                           "Id":  "failure",
+                                           "Expression":  "IF((YEAR(clock) == 2026 AND MONTH(clock) == 12 AND (DATE(clock) == 10 OR DATE(clock) == 11 OR DATE(clock) == 14 OR DATE(clock) == 15 OR DATE(clock) == 17 OR DATE(clock) == 18 OR DATE(clock) == 21 OR DATE(clock) == 22 OR DATE(clock) == 23 OR DATE(clock) == 24 OR DATE(clock) == 28 OR DATE(clock) == 29) AND (HOUR(clock) * 60 + MINUTE(clock)) \u003e= 110 AND HOUR(clock) \u003c 18), FILL(raw, 0), 0)",
+                                           "ReturnData":  true,
+                                           "Period":  60
+                                       },
+                                       {
+                                           "Id":  "raw",
+                                           "MetricStat":  {
+                                                              "Metric":  {
+                                                                             "Namespace":  "AWS/EC2",
+                                                                             "MetricName":  "StatusCheckFailed_System",
+                                                                             "Dimensions":  [
+                                                                                                {
+                                                                                                    "Name":  "InstanceId",
+                                                                                                    "Value":  "i-0f1a37f32f9de0575"
+                                                                                                }
+                                                                                            ]
+                                                                         },
+                                                              "Period":  60,
+                                                              "Stat":  "Maximum"
+                                                          },
+                                           "ReturnData":  false
+                                       }
+                                   ]
+                   },
+                   {
+                       "name":  "trainee-30260-libraflow-alarm-prod-ec2-unavailable",
+                       "state":  "OK",
+                       "updated":  "2026-12-21T09:11:31.486000+06:00",
+                       "enabled":  true,
+                       "alarm_actions":  [
+                                             "arn:aws:sns:us-east-2:072262450408:trainee-30260-libraflow-sns-prod-alerts"
+                                         ],
+                       "ok_actions":  [
+                                          "arn:aws:sns:us-east-2:072262450408:trainee-30260-libraflow-sns-prod-alerts"
+                                      ],
+                       "evaluation_periods":  5,
+                       "minimum_breaches":  3,
+                       "threshold":  1.0,
+                       "missing":  "breaching",
+                       "metric":  null,
+                       "queries":  [
+                                       {
+                                           "Id":  "clock",
+                                           "Expression":  "TIME_SERIES(1)",
+                                           "ReturnData":  false,
+                                           "Period":  60
+                                       },
+                                       {
+                                           "Id":  "raw",
+                                           "MetricStat":  {
+                                                              "Metric":  {
+                                                                             "Namespace":  "AWS/EC2",
+                                                                             "MetricName":  "StatusCheckFailed",
+                                                                             "Dimensions":  [
+                                                                                                {
+                                                                                                    "Name":  "InstanceId",
+                                                                                                    "Value":  "i-0f1a37f32f9de0575"
+                                                                                                }
+                                                                                            ]
+                                                                         },
+                                                              "Period":  60,
+                                                              "Stat":  "Maximum"
+                                                          },
+                                           "ReturnData":  false
+                                       },
+                                       {
+                                           "Id":  "failure",
+                                           "Expression":  "IF((YEAR(clock) == 2026 AND MONTH(clock) == 12 AND (DATE(clock) == 10 OR DATE(clock) == 11 OR DATE(clock) == 14 OR DATE(clock) == 15 OR DATE(clock) == 17 OR DATE(clock) == 18 OR DATE(clock) == 21 OR DATE(clock) == 22 OR DATE(clock) == 23 OR DATE(clock) == 24 OR DATE(clock) == 28 OR DATE(clock) == 29) AND (HOUR(clock) * 60 + MINUTE(clock)) \u003e= 110 AND HOUR(clock) \u003c 18), FILL(raw, 1), 0)",
+                                           "ReturnData":  true,
+                                           "Period":  60
+                                       }
+                                   ]
+                   },
+                   {
+                       "name":  "trainee-30260-libraflow-alarm-prod-high-cpu",
+                       "state":  "OK",
+                       "updated":  "2026-12-21T07:46:03.551000+06:00",
+                       "enabled":  true,
+                       "alarm_actions":  [
+                                             "arn:aws:sns:us-east-2:072262450408:trainee-30260-libraflow-sns-prod-alerts"
+                                         ],
+                       "ok_actions":  [
+                                          "arn:aws:sns:us-east-2:072262450408:trainee-30260-libraflow-sns-prod-alerts"
+                                      ],
+                       "evaluation_periods":  1,
+                       "minimum_breaches":  1,
+                       "threshold":  80.0,
+                       "missing":  "missing",
+                       "metric":  "CPUUtilization",
+                       "queries":  null
+                   },
+                   {
+                       "name":  "trainee-30260-libraflow-alarm-prod-high-memory",
+                       "state":  "OK",
+                       "updated":  "2026-12-21T07:46:56.962000+06:00",
+                       "enabled":  true,
+                       "alarm_actions":  [
+                                             "arn:aws:sns:us-east-2:072262450408:trainee-30260-libraflow-sns-prod-alerts"
+                                         ],
+                       "ok_actions":  [
+                                          "arn:aws:sns:us-east-2:072262450408:trainee-30260-libraflow-sns-prod-alerts"
+                                      ],
+                       "evaluation_periods":  1,
+                       "minimum_breaches":  1,
+                       "threshold":  80.0,
+                       "missing":  "missing",
+                       "metric":  "mem_used_percent",
+                       "queries":  null
+                   },
+                   {
+                       "name":  "trainee-30260-libraflow-alarm-prod-ingress-http",
+                       "state":  "OK",
+                       "updated":  "2026-12-21T09:11:57.906000+06:00",
+                       "enabled":  true,
+                       "alarm_actions":  [
+                                             "arn:aws:sns:us-east-2:072262450408:trainee-30260-libraflow-sns-prod-alerts"
+                                         ],
+                       "ok_actions":  [
+                                          "arn:aws:sns:us-east-2:072262450408:trainee-30260-libraflow-sns-prod-alerts"
+                                      ],
+                       "evaluation_periods":  5,
+                       "minimum_breaches":  3,
+                       "threshold":  1.0,
+                       "missing":  "breaching",
+                       "metric":  null,
+                       "queries":  [
+                                       {
+                                           "Id":  "raw",
+                                           "MetricStat":  {
+                                                              "Metric":  {
+                                                                             "Namespace":  "LibraFlow/Host",
+                                                                             "MetricName":  "IngressHealthy",
+                                                                             "Dimensions":  [
+                                                                                                {
+                                                                                                    "Name":  "InstanceId",
+                                                                                                    "Value":  "i-0f1a37f32f9de0575"
+                                                                                                }
+                                                                                            ]
+                                                                         },
+                                                              "Period":  60,
+                                                              "Stat":  "Minimum"
+                                                          },
+                                           "ReturnData":  false
+                                       },
+                                       {
+                                           "Id":  "clock",
+                                           "Expression":  "TIME_SERIES(1)",
+                                           "ReturnData":  false,
+                                           "Period":  60
+                                       },
+                                       {
+                                           "Id":  "failure",
+                                           "Expression":  "IF((YEAR(clock) == 2026 AND MONTH(clock) == 12 AND (DATE(clock) == 10 OR DATE(clock) == 11 OR DATE(clock) == 14 OR DATE(clock) == 15 OR DATE(clock) == 17 OR DATE(clock) == 18 OR DATE(clock) == 21 OR DATE(clock) == 22 OR DATE(clock) == 23 OR DATE(clock) == 24 OR DATE(clock) == 28 OR DATE(clock) == 29) AND (HOUR(clock) * 60 + MINUTE(clock)) \u003e= 110 AND HOUR(clock) \u003c 18), 1 - FILL(raw, 1), 0)",
+                                           "ReturnData":  true,
+                                           "Period":  60
+                                       }
+                                   ]
+                   },
+                   {
+                       "name":  "trainee-30260-libraflow-alarm-prod-k3s-api",
+                       "state":  "OK",
+                       "updated":  "2026-12-21T09:11:24.663000+06:00",
+                       "enabled":  true,
+                       "alarm_actions":  [
+                                             "arn:aws:sns:us-east-2:072262450408:trainee-30260-libraflow-sns-prod-alerts"
+                                         ],
+                       "ok_actions":  [
+                                          "arn:aws:sns:us-east-2:072262450408:trainee-30260-libraflow-sns-prod-alerts"
+                                      ],
+                       "evaluation_periods":  5,
+                       "minimum_breaches":  3,
+                       "threshold":  1.0,
+                       "missing":  "breaching",
+                       "metric":  null,
+                       "queries":  [
+                                       {
+                                           "Id":  "clock",
+                                           "Expression":  "TIME_SERIES(1)",
+                                           "ReturnData":  false,
+                                           "Period":  60
+                                       },
+                                       {
+                                           "Id":  "raw",
+                                           "MetricStat":  {
+                                                              "Metric":  {
+                                                                             "Namespace":  "LibraFlow/Host",
+                                                                             "MetricName":  "K3sReady",
+                                                                             "Dimensions":  [
+                                                                                                {
+                                                                                                    "Name":  "InstanceId",
+                                                                                                    "Value":  "i-0f1a37f32f9de0575"
+                                                                                                }
+                                                                                            ]
+                                                                         },
+                                                              "Period":  60,
+                                                              "Stat":  "Minimum"
+                                                          },
+                                           "ReturnData":  false
+                                       },
+                                       {
+                                           "Id":  "failure",
+                                           "Expression":  "IF((YEAR(clock) == 2026 AND MONTH(clock) == 12 AND (DATE(clock) == 10 OR DATE(clock) == 11 OR DATE(clock) == 14 OR DATE(clock) == 15 OR DATE(clock) == 17 OR DATE(clock) == 18 OR DATE(clock) == 21 OR DATE(clock) == 22 OR DATE(clock) == 23 OR DATE(clock) == 24 OR DATE(clock) == 28 OR DATE(clock) == 29) AND (HOUR(clock) * 60 + MINUTE(clock)) \u003e= 110 AND HOUR(clock) \u003c 18), 1 - FILL(raw, 1), 0)",
+                                           "ReturnData":  true,
+                                           "Period":  60
+                                       }
+                                   ]
+                   },
+                   {
+                       "name":  "trainee-30260-libraflow-alarm-prod-readiness-book-service",
+                       "state":  "OK",
+                       "updated":  "2026-12-21T09:10:44.983000+06:00",
+                       "enabled":  true,
+                       "alarm_actions":  [
+                                             "arn:aws:sns:us-east-2:072262450408:trainee-30260-libraflow-sns-prod-alerts"
+                                         ],
+                       "ok_actions":  [
+                                          "arn:aws:sns:us-east-2:072262450408:trainee-30260-libraflow-sns-prod-alerts"
+                                      ],
+                       "evaluation_periods":  5,
+                       "minimum_breaches":  3,
+                       "threshold":  1.0,
+                       "missing":  "breaching",
+                       "metric":  null,
+                       "queries":  [
+                                       {
+                                           "Id":  "clock",
+                                           "Expression":  "TIME_SERIES(1)",
+                                           "ReturnData":  false,
+                                           "Period":  60
+                                       },
+                                       {
+                                           "Id":  "raw",
+                                           "MetricStat":  {
+                                                              "Metric":  {
+                                                                             "Namespace":  "LibraFlow/Host",
+                                                                             "MetricName":  "ReadinessSuccess",
+                                                                             "Dimensions":  [
+                                                                                                {
+                                                                                                    "Name":  "Service",
+                                                                                                    "Value":  "book-service"
+                                                                                                },
+                                                                                                {
+                                                                                                    "Name":  "InstanceId",
+                                                                                                    "Value":  "i-0f1a37f32f9de0575"
+                                                                                                }
+                                                                                            ]
+                                                                         },
+                                                              "Period":  60,
+                                                              "Stat":  "Minimum"
+                                                          },
+                                           "ReturnData":  false
+                                       },
+                                       {
+                                           "Id":  "failure",
+                                           "Expression":  "IF((YEAR(clock) == 2026 AND MONTH(clock) == 12 AND (DATE(clock) == 10 OR DATE(clock) == 11 OR DATE(clock) == 14 OR DATE(clock) == 15 OR DATE(clock) == 17 OR DATE(clock) == 18 OR DATE(clock) == 21 OR DATE(clock) == 22 OR DATE(clock) == 23 OR DATE(clock) == 24 OR DATE(clock) == 28 OR DATE(clock) == 29) AND (HOUR(clock) * 60 + MINUTE(clock)) \u003e= 110 AND HOUR(clock) \u003c 18), 1 - FILL(raw, 1), 0)",
+                                           "ReturnData":  true,
+                                           "Period":  60
+                                       }
+                                   ]
+                   },
+                   {
+                       "name":  "trainee-30260-libraflow-alarm-prod-readiness-frontend",
+                       "state":  "OK",
+                       "updated":  "2026-12-21T09:11:13.015000+06:00",
+                       "enabled":  true,
+                       "alarm_actions":  [
+                                             "arn:aws:sns:us-east-2:072262450408:trainee-30260-libraflow-sns-prod-alerts"
+                                         ],
+                       "ok_actions":  [
+                                          "arn:aws:sns:us-east-2:072262450408:trainee-30260-libraflow-sns-prod-alerts"
+                                      ],
+                       "evaluation_periods":  5,
+                       "minimum_breaches":  3,
+                       "threshold":  1.0,
+                       "missing":  "breaching",
+                       "metric":  null,
+                       "queries":  [
+                                       {
+                                           "Id":  "clock",
+                                           "Expression":  "TIME_SERIES(1)",
+                                           "ReturnData":  false,
+                                           "Period":  60
+                                       },
+                                       {
+                                           "Id":  "raw",
+                                           "MetricStat":  {
+                                                              "Metric":  {
+                                                                             "Namespace":  "LibraFlow/Host",
+                                                                             "MetricName":  "ReadinessSuccess",
+                                                                             "Dimensions":  [
+                                                                                                {
+                                                                                                    "Name":  "Service",
+                                                                                                    "Value":  "frontend"
+                                                                                                },
+                                                                                                {
+                                                                                                    "Name":  "InstanceId",
+                                                                                                    "Value":  "i-0f1a37f32f9de0575"
+                                                                                                }
+                                                                                            ]
+                                                                         },
+                                                              "Period":  60,
+                                                              "Stat":  "Minimum"
+                                                          },
+                                           "ReturnData":  false
+                                       },
+                                       {
+                                           "Id":  "failure",
+                                           "Expression":  "IF((YEAR(clock) == 2026 AND MONTH(clock) == 12 AND (DATE(clock) == 10 OR DATE(clock) == 11 OR DATE(clock) == 14 OR DATE(clock) == 15 OR DATE(clock) == 17 OR DATE(clock) == 18 OR DATE(clock) == 21 OR DATE(clock) == 22 OR DATE(clock) == 23 OR DATE(clock) == 24 OR DATE(clock) == 28 OR DATE(clock) == 29) AND (HOUR(clock) * 60 + MINUTE(clock)) \u003e= 110 AND HOUR(clock) \u003c 18), 1 - FILL(raw, 1), 0)",
+                                           "ReturnData":  true,
+                                           "Period":  60
+                                       }
+                                   ]
+                   },
+                   {
+                       "name":  "trainee-30260-libraflow-alarm-prod-readiness-loan-service",
+                       "state":  "OK",
+                       "updated":  "2026-12-21T09:11:14.484000+06:00",
+                       "enabled":  true,
+                       "alarm_actions":  [
+                                             "arn:aws:sns:us-east-2:072262450408:trainee-30260-libraflow-sns-prod-alerts"
+                                         ],
+                       "ok_actions":  [
+                                          "arn:aws:sns:us-east-2:072262450408:trainee-30260-libraflow-sns-prod-alerts"
+                                      ],
+                       "evaluation_periods":  5,
+                       "minimum_breaches":  3,
+                       "threshold":  1.0,
+                       "missing":  "breaching",
+                       "metric":  null,
+                       "queries":  [
+                                       {
+                                           "Id":  "clock",
+                                           "Expression":  "TIME_SERIES(1)",
+                                           "ReturnData":  false,
+                                           "Period":  60
+                                       },
+                                       {
+                                           "Id":  "raw",
+                                           "MetricStat":  {
+                                                              "Metric":  {
+                                                                             "Namespace":  "LibraFlow/Host",
+                                                                             "MetricName":  "ReadinessSuccess",
+                                                                             "Dimensions":  [
+                                                                                                {
+                                                                                                    "Name":  "InstanceId",
+                                                                                                    "Value":  "i-0f1a37f32f9de0575"
+                                                                                                },
+                                                                                                {
+                                                                                                    "Name":  "Service",
+                                                                                                    "Value":  "loan-service"
+                                                                                                }
+                                                                                            ]
+                                                                         },
+                                                              "Period":  60,
+                                                              "Stat":  "Minimum"
+                                                          },
+                                           "ReturnData":  false
+                                       },
+                                       {
+                                           "Id":  "failure",
+                                           "Expression":  "IF((YEAR(clock) == 2026 AND MONTH(clock) == 12 AND (DATE(clock) == 10 OR DATE(clock) == 11 OR DATE(clock) == 14 OR DATE(clock) == 15 OR DATE(clock) == 17 OR DATE(clock) == 18 OR DATE(clock) == 21 OR DATE(clock) == 22 OR DATE(clock) == 23 OR DATE(clock) == 24 OR DATE(clock) == 28 OR DATE(clock) == 29) AND (HOUR(clock) * 60 + MINUTE(clock)) \u003e= 110 AND HOUR(clock) \u003c 18), 1 - FILL(raw, 1), 0)",
+                                           "ReturnData":  true,
+                                           "Period":  60
+                                       }
+                                   ]
+                   },
+                   {
+                       "name":  "trainee-30260-libraflow-alarm-prod-readiness-mongodb",
+                       "state":  "OK",
+                       "updated":  "2026-12-21T09:11:04.242000+06:00",
+                       "enabled":  true,
+                       "alarm_actions":  [
+                                             "arn:aws:sns:us-east-2:072262450408:trainee-30260-libraflow-sns-prod-alerts"
+                                         ],
+                       "ok_actions":  [
+                                          "arn:aws:sns:us-east-2:072262450408:trainee-30260-libraflow-sns-prod-alerts"
+                                      ],
+                       "evaluation_periods":  5,
+                       "minimum_breaches":  3,
+                       "threshold":  1.0,
+                       "missing":  "breaching",
+                       "metric":  null,
+                       "queries":  [
+                                       {
+                                           "Id":  "clock",
+                                           "Expression":  "TIME_SERIES(1)",
+                                           "ReturnData":  false,
+                                           "Period":  60
+                                       },
+                                       {
+                                           "Id":  "raw",
+                                           "MetricStat":  {
+                                                              "Metric":  {
+                                                                             "Namespace":  "LibraFlow/Host",
+                                                                             "MetricName":  "StoreReady",
+                                                                             "Dimensions":  [
+                                                                                                {
+                                                                                                    "Name":  "InstanceId",
+                                                                                                    "Value":  "i-0f1a37f32f9de0575"
+                                                                                                },
+                                                                                                {
+                                                                                                    "Name":  "Component",
+                                                                                                    "Value":  "mongodb"
+                                                                                                }
+                                                                                            ]
+                                                                         },
+                                                              "Period":  60,
+                                                              "Stat":  "Minimum"
+                                                          },
+                                           "ReturnData":  false
+                                       },
+                                       {
+                                           "Id":  "failure",
+                                           "Expression":  "IF((YEAR(clock) == 2026 AND MONTH(clock) == 12 AND (DATE(clock) == 10 OR DATE(clock) == 11 OR DATE(clock) == 14 OR DATE(clock) == 15 OR DATE(clock) == 17 OR DATE(clock) == 18 OR DATE(clock) == 21 OR DATE(clock) == 22 OR DATE(clock) == 23 OR DATE(clock) == 24 OR DATE(clock) == 28 OR DATE(clock) == 29) AND (HOUR(clock) * 60 + MINUTE(clock)) \u003e= 110 AND HOUR(clock) \u003c 18), 1 - FILL(raw, 1), 0)",
+                                           "ReturnData":  true,
+                                           "Period":  60
+                                       }
+                                   ]
+                   },
+                   {
+                       "name":  "trainee-30260-libraflow-alarm-prod-readiness-notification-service",
+                       "state":  "OK",
+                       "updated":  "2026-12-21T09:11:47.016000+06:00",
+                       "enabled":  true,
+                       "alarm_actions":  [
+                                             "arn:aws:sns:us-east-2:072262450408:trainee-30260-libraflow-sns-prod-alerts"
+                                         ],
+                       "ok_actions":  [
+                                          "arn:aws:sns:us-east-2:072262450408:trainee-30260-libraflow-sns-prod-alerts"
+                                      ],
+                       "evaluation_periods":  5,
+                       "minimum_breaches":  3,
+                       "threshold":  1.0,
+                       "missing":  "breaching",
+                       "metric":  null,
+                       "queries":  [
+                                       {
+                                           "Id":  "raw",
+                                           "MetricStat":  {
+                                                              "Metric":  {
+                                                                             "Namespace":  "LibraFlow/Host",
+                                                                             "MetricName":  "ReadinessSuccess",
+                                                                             "Dimensions":  [
+                                                                                                {
+                                                                                                    "Name":  "InstanceId",
+                                                                                                    "Value":  "i-0f1a37f32f9de0575"
+                                                                                                },
+                                                                                                {
+                                                                                                    "Name":  "Service",
+                                                                                                    "Value":  "notification-service"
+                                                                                                }
+                                                                                            ]
+                                                                         },
+                                                              "Period":  60,
+                                                              "Stat":  "Minimum"
+                                                          },
+                                           "ReturnData":  false
+                                       },
+                                       {
+                                           "Id":  "clock",
+                                           "Expression":  "TIME_SERIES(1)",
+                                           "ReturnData":  false,
+                                           "Period":  60
+                                       },
+                                       {
+                                           "Id":  "failure",
+                                           "Expression":  "IF((YEAR(clock) == 2026 AND MONTH(clock) == 12 AND (DATE(clock) == 10 OR DATE(clock) == 11 OR DATE(clock) == 14 OR DATE(clock) == 15 OR DATE(clock) == 17 OR DATE(clock) == 18 OR DATE(clock) == 21 OR DATE(clock) == 22 OR DATE(clock) == 23 OR DATE(clock) == 24 OR DATE(clock) == 28 OR DATE(clock) == 29) AND (HOUR(clock) * 60 + MINUTE(clock)) \u003e= 110 AND HOUR(clock) \u003c 18), 1 - FILL(raw, 1), 0)",
+                                           "ReturnData":  true,
+                                           "Period":  60
+                                       }
+                                   ]
+                   },
+                   {
+                       "name":  "trainee-30260-libraflow-alarm-prod-readiness-postgres",
+                       "state":  "OK",
+                       "updated":  "2026-12-21T09:11:30.344000+06:00",
+                       "enabled":  true,
+                       "alarm_actions":  [
+                                             "arn:aws:sns:us-east-2:072262450408:trainee-30260-libraflow-sns-prod-alerts"
+                                         ],
+                       "ok_actions":  [
+                                          "arn:aws:sns:us-east-2:072262450408:trainee-30260-libraflow-sns-prod-alerts"
+                                      ],
+                       "evaluation_periods":  5,
+                       "minimum_breaches":  3,
+                       "threshold":  1.0,
+                       "missing":  "breaching",
+                       "metric":  null,
+                       "queries":  [
+                                       {
+                                           "Id":  "clock",
+                                           "Expression":  "TIME_SERIES(1)",
+                                           "ReturnData":  false,
+                                           "Period":  60
+                                       },
+                                       {
+                                           "Id":  "failure",
+                                           "Expression":  "IF((YEAR(clock) == 2026 AND MONTH(clock) == 12 AND (DATE(clock) == 10 OR DATE(clock) == 11 OR DATE(clock) == 14 OR DATE(clock) == 15 OR DATE(clock) == 17 OR DATE(clock) == 18 OR DATE(clock) == 21 OR DATE(clock) == 22 OR DATE(clock) == 23 OR DATE(clock) == 24 OR DATE(clock) == 28 OR DATE(clock) == 29) AND (HOUR(clock) * 60 + MINUTE(clock)) \u003e= 110 AND HOUR(clock) \u003c 18), 1 - FILL(raw, 1), 0)",
+                                           "ReturnData":  true,
+                                           "Period":  60
+                                       },
+                                       {
+                                           "Id":  "raw",
+                                           "MetricStat":  {
+                                                              "Metric":  {
+                                                                             "Namespace":  "LibraFlow/Host",
+                                                                             "MetricName":  "StoreReady",
+                                                                             "Dimensions":  [
+                                                                                                {
+                                                                                                    "Name":  "InstanceId",
+                                                                                                    "Value":  "i-0f1a37f32f9de0575"
+                                                                                                },
+                                                                                                {
+                                                                                                    "Name":  "Component",
+                                                                                                    "Value":  "postgres"
+                                                                                                }
+                                                                                            ]
+                                                                         },
+                                                              "Period":  60,
+                                                              "Stat":  "Minimum"
+                                                          },
+                                           "ReturnData":  false
+                                       }
+                                   ]
+                   },
+                   {
+                       "name":  "trainee-30260-libraflow-alarm-prod-readiness-rabbitmq",
+                       "state":  "OK",
+                       "updated":  "2026-12-21T09:11:14.039000+06:00",
+                       "enabled":  true,
+                       "alarm_actions":  [
+                                             "arn:aws:sns:us-east-2:072262450408:trainee-30260-libraflow-sns-prod-alerts"
+                                         ],
+                       "ok_actions":  [
+                                          "arn:aws:sns:us-east-2:072262450408:trainee-30260-libraflow-sns-prod-alerts"
+                                      ],
+                       "evaluation_periods":  5,
+                       "minimum_breaches":  3,
+                       "threshold":  1.0,
+                       "missing":  "breaching",
+                       "metric":  null,
+                       "queries":  [
+                                       {
+                                           "Id":  "clock",
+                                           "Expression":  "TIME_SERIES(1)",
+                                           "ReturnData":  false,
+                                           "Period":  60
+                                       },
+                                       {
+                                           "Id":  "raw",
+                                           "MetricStat":  {
+                                                              "Metric":  {
+                                                                             "Namespace":  "LibraFlow/Host",
+                                                                             "MetricName":  "StoreReady",
+                                                                             "Dimensions":  [
+                                                                                                {
+                                                                                                    "Name":  "Component",
+                                                                                                    "Value":  "rabbitmq"
+                                                                                                },
+                                                                                                {
+                                                                                                    "Name":  "InstanceId",
+                                                                                                    "Value":  "i-0f1a37f32f9de0575"
+                                                                                                }
+                                                                                            ]
+                                                                         },
+                                                              "Period":  60,
+                                                              "Stat":  "Minimum"
+                                                          },
+                                           "ReturnData":  false
+                                       },
+                                       {
+                                           "Id":  "failure",
+                                           "Expression":  "IF((YEAR(clock) == 2026 AND MONTH(clock) == 12 AND (DATE(clock) == 10 OR DATE(clock) == 11 OR DATE(clock) == 14 OR DATE(clock) == 15 OR DATE(clock) == 17 OR DATE(clock) == 18 OR DATE(clock) == 21 OR DATE(clock) == 22 OR DATE(clock) == 23 OR DATE(clock) == 24 OR DATE(clock) == 28 OR DATE(clock) == 29) AND (HOUR(clock) * 60 + MINUTE(clock)) \u003e= 110 AND HOUR(clock) \u003c 18), 1 - FILL(raw, 1), 0)",
+                                           "ReturnData":  true,
+                                           "Period":  60
+                                       }
+                                   ]
+                   },
+                   {
+                       "name":  "trainee-30260-libraflow-alarm-prod-readiness-user-service",
+                       "state":  "OK",
+                       "updated":  "2026-12-21T09:11:30.464000+06:00",
+                       "enabled":  true,
+                       "alarm_actions":  [
+                                             "arn:aws:sns:us-east-2:072262450408:trainee-30260-libraflow-sns-prod-alerts"
+                                         ],
+                       "ok_actions":  [
+                                          "arn:aws:sns:us-east-2:072262450408:trainee-30260-libraflow-sns-prod-alerts"
+                                      ],
+                       "evaluation_periods":  5,
+                       "minimum_breaches":  3,
+                       "threshold":  1.0,
+                       "missing":  "breaching",
+                       "metric":  null,
+                       "queries":  [
+                                       {
+                                           "Id":  "clock",
+                                           "Expression":  "TIME_SERIES(1)",
+                                           "ReturnData":  false,
+                                           "Period":  60
+                                       },
+                                       {
+                                           "Id":  "raw",
+                                           "MetricStat":  {
+                                                              "Metric":  {
+                                                                             "Namespace":  "LibraFlow/Host",
+                                                                             "MetricName":  "ReadinessSuccess",
+                                                                             "Dimensions":  [
+                                                                                                {
+                                                                                                    "Name":  "InstanceId",
+                                                                                                    "Value":  "i-0f1a37f32f9de0575"
+                                                                                                },
+                                                                                                {
+                                                                                                    "Name":  "Service",
+                                                                                                    "Value":  "user-service"
+                                                                                                }
+                                                                                            ]
+                                                                         },
+                                                              "Period":  60,
+                                                              "Stat":  "Minimum"
+                                                          },
+                                           "ReturnData":  false
+                                       },
+                                       {
+                                           "Id":  "failure",
+                                           "Expression":  "IF((YEAR(clock) == 2026 AND MONTH(clock) == 12 AND (DATE(clock) == 10 OR DATE(clock) == 11 OR DATE(clock) == 14 OR DATE(clock) == 15 OR DATE(clock) == 17 OR DATE(clock) == 18 OR DATE(clock) == 21 OR DATE(clock) == 22 OR DATE(clock) == 23 OR DATE(clock) == 24 OR DATE(clock) == 28 OR DATE(clock) == 29) AND (HOUR(clock) * 60 + MINUTE(clock)) \u003e= 110 AND HOUR(clock) \u003c 18), 1 - FILL(raw, 1), 0)",
+                                           "ReturnData":  true,
+                                           "Period":  60
+                                       }
+                                   ]
+                   },
+                   {
+                       "name":  "trainee-30260-libraflow-alarm-prod-workload-replicas",
+                       "state":  "OK",
+                       "updated":  "2026-12-21T09:12:09.306000+06:00",
+                       "enabled":  true,
+                       "alarm_actions":  [
+                                             "arn:aws:sns:us-east-2:072262450408:trainee-30260-libraflow-sns-prod-alerts"
+                                         ],
+                       "ok_actions":  [
+                                          "arn:aws:sns:us-east-2:072262450408:trainee-30260-libraflow-sns-prod-alerts"
+                                      ],
+                       "evaluation_periods":  5,
+                       "minimum_breaches":  3,
+                       "threshold":  1.0,
+                       "missing":  "breaching",
+                       "metric":  null,
+                       "queries":  [
+                                       {
+                                           "Id":  "clock",
+                                           "Expression":  "TIME_SERIES(1)",
+                                           "ReturnData":  false,
+                                           "Period":  60
+                                       },
+                                       {
+                                           "Id":  "raw",
+                                           "MetricStat":  {
+                                                              "Metric":  {
+                                                                             "Namespace":  "LibraFlow/Host",
+                                                                             "MetricName":  "WorkloadsReady",
+                                                                             "Dimensions":  [
+                                                                                                {
+                                                                                                    "Name":  "InstanceId",
+                                                                                                    "Value":  "i-0f1a37f32f9de0575"
+                                                                                                }
+                                                                                            ]
+                                                                         },
+                                                              "Period":  60,
+                                                              "Stat":  "Minimum"
+                                                          },
+                                           "ReturnData":  false
+                                       },
+                                       {
+                                           "Id":  "failure",
+                                           "Expression":  "IF((YEAR(clock) == 2026 AND MONTH(clock) == 12 AND (DATE(clock) == 10 OR DATE(clock) == 11 OR DATE(clock) == 14 OR DATE(clock) == 15 OR DATE(clock) == 17 OR DATE(clock) == 18 OR DATE(clock) == 21 OR DATE(clock) == 22 OR DATE(clock) == 23 OR DATE(clock) == 24 OR DATE(clock) == 28 OR DATE(clock) == 29) AND (HOUR(clock) * 60 + MINUTE(clock)) \u003e= 110 AND HOUR(clock) \u003c 18), 1 - FILL(raw, 1), 0)",
+                                           "ReturnData":  true,
+                                           "Period":  60
+                                       }
+                                   ]
+                   }
+               ]
+}

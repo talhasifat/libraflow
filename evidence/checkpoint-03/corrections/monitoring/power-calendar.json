@@ -1,0 +1,123 @@
+{
+    "observed_utc":  "2026-12-21T03:25:13.9562020+00:00",
+    "power_events":  [
+                         {
+                             "event":  "StartInstances",
+                             "time":  "2026-12-21T01:45:14Z",
+                             "current_state":  "pending",
+                             "source":  null,
+                             "error":  null
+                         },
+                         {
+                             "event":  "StopInstances",
+                             "time":  "2026-12-18T18:00:10Z",
+                             "current_state":  "stopping",
+                             "source":  null,
+                             "error":  null
+                         }
+                     ],
+    "enabled_names":  {
+                          "value":  [
+                                        "trainee-30260-libraflow-schedule-start-20261217",
+                                        "trainee-30260-libraflow-schedule-stop-20261225",
+                                        "trainee-30260-libraflow-schedule-start-20261222",
+                                        "trainee-30260-libraflow-schedule-start-20261223",
+                                        "trainee-30260-libraflow-schedule-start-20261224",
+                                        "trainee-30260-libraflow-schedule-stop-20261229",
+                                        "trainee-30260-libraflow-schedule-start-20261210",
+                                        "trainee-30260-libraflow-schedule-start-20261214",
+                                        "trainee-30260-libraflow-schedule-start-20261218",
+                                        "trainee-30260-libraflow-schedule-stop-20261212",
+                                        "trainee-30260-libraflow-schedule-stop-20261222",
+                                        "trainee-30260-libraflow-schedule-start-20261221",
+                                        "trainee-30260-libraflow-schedule-start-20261228",
+                                        "trainee-30260-libraflow-schedule-start-20261229",
+                                        "trainee-30260-libraflow-schedule-stop-20261210",
+                                        "trainee-30260-libraflow-schedule-stop-20261223",
+                                        "trainee-30260-libraflow-schedule-stop-20261215",
+                                        "trainee-30260-libraflow-schedule-stop-20261218",
+                                        "trainee-30260-libraflow-schedule-start-20261211",
+                                        "trainee-30260-libraflow-schedule-start-20261215",
+                                        "trainee-30260-libraflow-schedule-stop-20261216",
+                                        "trainee-30260-libraflow-schedule-stop-20261219",
+                                        "trainee-30260-libraflow-schedule-stop-20261211",
+                                        "trainee-30260-libraflow-schedule-stop-20261224",
+                                        "trainee-30260-libraflow-schedule-stop-20261230"
+                                    ],
+                          "Count":  25
+                      },
+    "sampled_schedules":  [
+                              {
+                                  "Name":  "trainee-30260-libraflow-schedule-stop-20261219",
+                                  "Schedule":  "at(2026-12-19T00:00:00)",
+                                  "Timezone":  "Asia/Dhaka",
+                                  "State":  "ENABLED",
+                                  "Target":  "arn:aws:scheduler:::aws-sdk:ec2:stopInstances",
+                                  "Input":  "{\"InstanceIds\":[\"i-0f1a37f32f9de0575\"]}"
+                              },
+                              {
+                                  "Name":  "trainee-30260-libraflow-schedule-start-20261221",
+                                  "Schedule":  "at(2026-12-21T07:45:00)",
+                                  "Timezone":  "Asia/Dhaka",
+                                  "State":  "ENABLED",
+                                  "Target":  "arn:aws:scheduler:::aws-sdk:ec2:startInstances",
+                                  "Input":  "{\"InstanceIds\":[\"i-0f1a37f32f9de0575\"]}"
+                              },
+                              {
+                                  "Name":  "trainee-30260-libraflow-schedule-stop-20261222",
+                                  "Schedule":  "at(2026-12-22T00:00:00)",
+                                  "Timezone":  "Asia/Dhaka",
+                                  "State":  "ENABLED",
+                                  "Target":  "arn:aws:scheduler:::aws-sdk:ec2:stopInstances",
+                                  "Input":  "{\"InstanceIds\":[\"i-0f1a37f32f9de0575\"]}"
+                              },
+                              {
+                                  "Name":  "trainee-30260-libraflow-schedule-start-20261222",
+                                  "Schedule":  "at(2026-12-22T07:45:00)",
+                                  "Timezone":  "Asia/Dhaka",
+                                  "State":  "ENABLED",
+                                  "Target":  "arn:aws:scheduler:::aws-sdk:ec2:startInstances",
+                                  "Input":  "{\"InstanceIds\":[\"i-0f1a37f32f9de0575\"]}"
+                              },
+                              {
+                                  "Name":  "trainee-30260-libraflow-schedule-stop-20261223",
+                                  "Schedule":  "at(2026-12-23T00:00:00)",
+                                  "Timezone":  "Asia/Dhaka",
+                                  "State":  "ENABLED",
+                                  "Target":  "arn:aws:scheduler:::aws-sdk:ec2:stopInstances",
+                                  "Input":  "{\"InstanceIds\":[\"i-0f1a37f32f9de0575\"]}"
+                              },
+                              {
+                                  "Name":  "trainee-30260-libraflow-schedule-start-20261224",
+                                  "Schedule":  "at(2026-12-24T07:45:00)",
+                                  "Timezone":  "Asia/Dhaka",
+                                  "State":  "ENABLED",
+                                  "Target":  "arn:aws:scheduler:::aws-sdk:ec2:startInstances",
+                                  "Input":  "{\"InstanceIds\":[\"i-0f1a37f32f9de0575\"]}"
+                              },
+                              {
+                                  "Name":  "trainee-30260-libraflow-schedule-stop-20261225",
+                                  "Schedule":  "at(2026-12-25T00:00:00)",
+                                  "Timezone":  "Asia/Dhaka",
+                                  "State":  "ENABLED",
+                                  "Target":  "arn:aws:scheduler:::aws-sdk:ec2:stopInstances",
+                                  "Input":  "{\"InstanceIds\":[\"i-0f1a37f32f9de0575\"]}"
+                              },
+                              {
+                                  "Name":  "trainee-30260-libraflow-schedule-start-20261228",
+                                  "Schedule":  "at(2026-12-28T07:45:00)",
+                                  "Timezone":  "Asia/Dhaka",
+                                  "State":  "ENABLED",
+                                  "Target":  "arn:aws:scheduler:::aws-sdk:ec2:startInstances",
+                                  "Input":  "{\"InstanceIds\":[\"i-0f1a37f32f9de0575\"]}"
+                              },
+                              {
+                                  "Name":  "trainee-30260-libraflow-schedule-stop-20261230",
+                                  "Schedule":  "at(2026-12-30T00:00:00)",
+                                  "Timezone":  "Asia/Dhaka",
+                                  "State":  "ENABLED",
+                                  "Target":  "arn:aws:scheduler:::aws-sdk:ec2:stopInstances",
+                                  "Input":  "{\"InstanceIds\":[\"i-0f1a37f32f9de0575\"]}"
+                              }
+                          ]
+}

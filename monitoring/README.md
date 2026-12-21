@@ -1,5 +1,26 @@
 # LibraFlow monitoring runbook
 
+## AWS-independent PROD monitoring
+
+`libraflow-readiness.timer` runs the existing node's collector at second 10 each minute. Enabled systemd units start after boot without a tunnel. The collector checks the five private readiness routes, K3s `/readyz`, available replicas for the five app Deployments, and ready replicas for PostgreSQL, MongoDB and RabbitMQ StatefulSets. It also verifies the LibraFlow HTML on the local PROD HTTP ingress. The database and broker checks combine the configured Kubernetes readiness with the dependency checks used by the application readiness endpoints. Its AWS CLI publishes one batch to `LibraFlow/Host` using the existing instance role. The unit needs the local K3s kubeconfig to read workload status. Only the health summary and HTTP timing enter its journal.
+
+Include `-var-file=readiness.tfvars` in plans for the active PROD root alongside the existing approved PROD input files and power schedule. This sets `prod_readiness_instance_id` to the assigned, tagged node. The initial rollout plan must contain only the 15 alarms and the policy update on the existing SNS topic. The alarm evaluation uses 3 of 5 one-minute periods. It pages from 07:50 through 23:59 Dhaka on enabled start dates with a matching scheduled stop. CloudWatch evaluates the calendar independently using UTC. A planned close may move an open alarm to OK because the window ended. Verify the associated real observations when interpreting an OK email. Extend the calendar under the approved handover before relying on alerts beyond December 29.
+
+| Alarm suffix | Signal |
+| --- | --- |
+| `ec2-system`, `ec2-instance` | AWS-published EC2 status-check failures |
+| `ec2-unavailable` | AWS combined status-check failure or missing EC2 status samples |
+| `collector-heartbeat` | Missing successful batch during alerting hours |
+| `k3s-api`, `workload-replicas` | Kubernetes API failure or missing available replicas |
+| `readiness-<app>`, `readiness-<store>` | Failed actual HTTP readiness or unhealthy store readiness |
+| `ingress-http` | Local PROD ingress HTTP or content validation failure |
+
+On alert, check the AWS status and scheduled actions first. On the authorized PROD shell, read `systemctl status libraflow-readiness.timer`, `journalctl -u libraflow-readiness.service --since '-15 min'` and the readiness gateway and K3s status. Check replica counts and the failed service's logs. A collector heartbeat alarm with EC2 checks passing directs investigation to the timer, gateway, AWS metric publishing and network. When the API is unavailable the collector reports the API failure and omits unobservable workload and store statuses.
+
+The initial installation uses `sudo bash install-readiness.sh <assigned-instance-id>` from the verified bundle staged through the approved Session Manager shell. After deployment, verify the timer is enabled, read at least two timer-triggered rounds, check the service and ingress health, and verify CloudWatch/SNS actions. At the next scheduled start repeat those checks using the actual EC2 boot time. The controlled test procedure and evidence are recorded in the checkpoint correction directory. [Correction evidence](../evidence/checkpoint-03/corrections/monitoring/README.md)
+
+Export one verified operating date with `python monitoring/prod/readiness-sli.py cloudwatch 2026-12-21 --evidence day.json`. Set an offset-qualified `--as-of` for an explicit cutoff and allow time for CloudWatch ingestion before taking the final snapshot. For historical Prometheus runs use the `prometheus` source with its configured 15-second interval. Review the source's observation coverage and report missing slots. The SLO uses the full 07:45–00:00 scheduled window, including startup.
+
 ## Workstation setup
 
 Run from `monitoring/` on a workstation with Python 3, Docker Compose and access to the private DEV gateway. On Windows with WSL2 and the existing Docker Desktop context, use `MONITOR_DOCKER=docker.exe bash start.sh`. On Linux use `bash start.sh`. `bash setup.sh` renders and validates configuration without starting services. `bash stop.sh` removes the Compose containers and preserves the Prometheus, Grafana and webhook volumes.

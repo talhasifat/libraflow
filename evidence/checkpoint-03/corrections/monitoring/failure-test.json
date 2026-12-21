@@ -1,0 +1,41 @@
+{
+  "time_zone": "Asia/Dhaka",
+  "target": "libraflow-prod/deployment/libraflow-notification-service",
+  "owner_approved": true,
+  "workstation_monitoring_forward_19107": "disconnected",
+  "jenkins_latest_completed_build": 26,
+  "prod_helm_revision_before_and_after": 20,
+  "preflight": {
+    "existing_deployment_and_backup_locks_held": true,
+    "backup_service_active": false,
+    "active_exporter_jobs": 0,
+    "all_prod_apps_ready": true
+  },
+  "timeline": {
+    "recovery_timer_armed": "2026-12-21T09:15:58+06:00",
+    "notification_scaled_to_zero": "2026-12-21T09:15:59+06:00",
+    "first_http_503": "2026-12-21T09:16:00+06:00",
+    "workload_alarm": "2026-12-21T09:19:09.305+06:00",
+    "notification_alarm": "2026-12-21T09:19:47.013+06:00",
+    "notification_sns_alarm_action": "2026-12-21T09:19:47.044+06:00",
+    "notification_scaled_to_one": "2026-12-21T09:21:21+06:00",
+    "first_http_200": "2026-12-21T09:21:37+06:00",
+    "workload_ok": "2026-12-21T09:25:09.306+06:00",
+    "notification_ok": "2026-12-21T09:25:47.011+06:00",
+    "notification_sns_ok_action": "2026-12-21T09:25:47.042+06:00",
+    "all_17_alarms_ok_observed": "2026-12-21T09:25:53+06:00"
+  },
+  "final_health": {
+    "all_five_http_probes_passed": true,
+    "notification_configured_and_available_replicas": 1,
+    "ready_stores": 3,
+    "recovery_timer_disarmed_after_health_check": true
+  },
+  "gmail_confirmation": {
+    "owner_confirmed_alarm_received": true,
+    "owner_confirmed_ok_received": true,
+    "alarm_receipt_timestamp": null,
+    "ok_receipt_timestamp": null
+  },
+  "operator_deviation": "PowerShell captured the ALARM in a nested result without selecting it. The five-minute fallback started restore at 5 minutes 22 seconds after scale-down. The seven-minute host safeguard remained armed until health returned."
+}

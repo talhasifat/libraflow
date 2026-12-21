@@ -1,0 +1,41 @@
+{
+    "observed_utc":  "2026-12-21T03:31:50.6006948+00:00",
+    "log_groups":  {
+                       "value":  [
+                                     {
+                                         "name":  "/trainee-30260/libraflow/prod/book-service",
+                                         "retentionDays":  7
+                                     },
+                                     {
+                                         "name":  "/trainee-30260/libraflow/prod/frontend",
+                                         "retentionDays":  7
+                                     },
+                                     {
+                                         "name":  "/trainee-30260/libraflow/prod/host",
+                                         "retentionDays":  7
+                                     },
+                                     {
+                                         "name":  "/trainee-30260/libraflow/prod/loan-service",
+                                         "retentionDays":  7
+                                     },
+                                     {
+                                         "name":  "/trainee-30260/libraflow/prod/notification-service",
+                                         "retentionDays":  7
+                                     },
+                                     {
+                                         "name":  "/trainee-30260/libraflow/prod/user-service",
+                                         "retentionDays":  7
+                                     }
+                                 ],
+                       "Count":  6
+                   },
+    "subscriptions":  {
+                          "value":  [
+                                        {
+                                            "protocol":  "email",
+                                            "confirmed":  true
+                                        }
+                                    ],
+                          "Count":  1
+                      }
+}

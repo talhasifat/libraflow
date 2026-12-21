@@ -1,0 +1,179 @@
+[
+  {
+    "source": "prometheus",
+    "start_inclusive": "2026-12-15T07:45:00+06:00",
+    "end_exclusive": "2026-12-16T00:00:00+06:00",
+    "scheduled_end": "2026-12-16T00:00:00+06:00",
+    "cadence_seconds": 15,
+    "services": {
+      "frontend": {
+        "expected": 3900,
+        "observed": 0,
+        "success": 0,
+        "failed": 0,
+        "missing": 3900,
+        "availability_percent": 0.0,
+        "latency_observations": 0,
+        "p95_ms": null
+      },
+      "user-service": {
+        "expected": 3900,
+        "observed": 0,
+        "success": 0,
+        "failed": 0,
+        "missing": 3900,
+        "availability_percent": 0.0,
+        "latency_observations": 0,
+        "p95_ms": null
+      },
+      "book-service": {
+        "expected": 3900,
+        "observed": 0,
+        "success": 0,
+        "failed": 0,
+        "missing": 3900,
+        "availability_percent": 0.0,
+        "latency_observations": 0,
+        "p95_ms": null
+      },
+      "loan-service": {
+        "expected": 3900,
+        "observed": 0,
+        "success": 0,
+        "failed": 0,
+        "missing": 3900,
+        "availability_percent": 0.0,
+        "latency_observations": 0,
+        "p95_ms": null
+      },
+      "notification-service": {
+        "expected": 3900,
+        "observed": 0,
+        "success": 0,
+        "failed": 0,
+        "missing": 3900,
+        "availability_percent": 0.0,
+        "latency_observations": 0,
+        "p95_ms": null
+      }
+    }
+  },
+  {
+    "source": "prometheus",
+    "start_inclusive": "2026-12-17T07:45:00+06:00",
+    "end_exclusive": "2026-12-18T00:00:00+06:00",
+    "scheduled_end": "2026-12-18T00:00:00+06:00",
+    "cadence_seconds": 15,
+    "services": {
+      "frontend": {
+        "expected": 3900,
+        "observed": 856,
+        "success": 840,
+        "failed": 16,
+        "missing": 3044,
+        "availability_percent": 21.5385,
+        "latency_observations": 840,
+        "p95_ms": 298.61
+      },
+      "user-service": {
+        "expected": 3900,
+        "observed": 856,
+        "success": 841,
+        "failed": 15,
+        "missing": 3044,
+        "availability_percent": 21.5641,
+        "latency_observations": 841,
+        "p95_ms": 300.519
+      },
+      "book-service": {
+        "expected": 3900,
+        "observed": 856,
+        "success": 840,
+        "failed": 16,
+        "missing": 3044,
+        "availability_percent": 21.5385,
+        "latency_observations": 840,
+        "p95_ms": 303.371
+      },
+      "loan-service": {
+        "expected": 3900,
+        "observed": 855,
+        "success": 840,
+        "failed": 15,
+        "missing": 3045,
+        "availability_percent": 21.5385,
+        "latency_observations": 840,
+        "p95_ms": 309.226
+      },
+      "notification-service": {
+        "expected": 3900,
+        "observed": 856,
+        "success": 841,
+        "failed": 15,
+        "missing": 3044,
+        "availability_percent": 21.5641,
+        "latency_observations": 841,
+        "p95_ms": 300.17
+      }
+    }
+  },
+  {
+    "source": "prometheus",
+    "start_inclusive": "2026-12-18T07:45:00+06:00",
+    "end_exclusive": "2026-12-19T00:00:00+06:00",
+    "scheduled_end": "2026-12-19T00:00:00+06:00",
+    "cadence_seconds": 15,
+    "services": {
+      "frontend": {
+        "expected": 3900,
+        "observed": 2268,
+        "success": 1460,
+        "failed": 808,
+        "missing": 1632,
+        "availability_percent": 37.4359,
+        "latency_observations": 1460,
+        "p95_ms": 330.712
+      },
+      "user-service": {
+        "expected": 3900,
+        "observed": 2269,
+        "success": 1461,
+        "failed": 808,
+        "missing": 1631,
+        "availability_percent": 37.4615,
+        "latency_observations": 1461,
+        "p95_ms": 336.999
+      },
+      "book-service": {
+        "expected": 3900,
+        "observed": 2269,
+        "success": 1460,
+        "failed": 809,
+        "missing": 1631,
+        "availability_percent": 37.4359,
+        "latency_observations": 1460,
+        "p95_ms": 323.179
+      },
+      "loan-service": {
+        "expected": 3900,
+        "observed": 2269,
+        "success": 1460,
+        "failed": 809,
+        "missing": 1631,
+        "availability_percent": 37.4359,
+        "latency_observations": 1460,
+        "p95_ms": 381.069
+      },
+      "notification-service": {
+        "expected": 3900,
+        "observed": 2268,
+        "success": 1461,
+        "failed": 807,
+        "missing": 1632,
+        "availability_percent": 37.4615,
+        "latency_observations": 1461,
+        "p95_ms": 316.655
+      }
+    }
+  }
+]

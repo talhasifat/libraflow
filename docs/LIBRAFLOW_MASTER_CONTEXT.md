@@ -1,6 +1,10 @@
 # LibraFlow — Master Project Context
 
-Last updated 2026-12-15 | Story #660738 | Task #660739
+Last updated 2026-12-21 | Task #660744
+
+## Checkpoint 3 monitoring correction | December 21 | #660744
+
+The PROD minute collector began publishing AWS metrics at 09:05 Dhaka from the existing EC2 node. Terraform added fifteen calendar-gated readiness, status and heartbeat alarms and extended the confirmed SNS topic policy. The node-local checks cover all five app HTTP readiness routes, office ingress response, K3s and the required Deployment and StatefulSet replicas. AWS evaluates EC2 status and heartbeat loss with the workstation monitoring tunnel disconnected. The authorized Notification failure entered ALARM at 09:19:47, the service returned HTTP 200 at 09:21:37, and the alarm entered OK at 09:25:47. The owner confirmed both Gmail messages. The service schedule is 07:45–00:00 Dhaka on enabled working dates. The SLO is at least 99% per-service readiness and p95 below 500 ms. The 07:45–09:23 AWS measurement preserves 80 missing opening minutes and six Notification failures. December 17 and 18 Prometheus history is incomplete. [Evidence](../evidence/checkpoint-03/corrections/monitoring/README.md) · [ADR 0027](adr/0027-prod-readiness-cloudwatch.md)
 
 ## Redmine-to-Git synchronization | December 18
 
