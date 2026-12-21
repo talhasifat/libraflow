@@ -97,10 +97,15 @@ def summarize(samples, start, end, cadence):
                 "probe_timestamps": [datetime.fromtimestamp(stamp, timezone.utc).isoformat() for stamp, _ in observations],
             })
         ordered = sorted(successful_latencies)
+        observed = len(buckets)
+        conservative = round(100 * passed / expected, 4)
         summary[service] = {
-            "expected": expected, "observed": len(buckets), "success": passed,
-            "failed": len(buckets) - passed, "missing": expected - len(buckets),
-            "availability_percent": round(100 * passed / expected, 4),
+            "expected": expected, "observed": observed, "success": passed,
+            "failed": observed - passed, "missing": expected - observed,
+            "observed_availability_percent": round(100 * passed / observed, 4) if observed else None,
+            "measurement_coverage_percent": round(100 * observed / expected, 4),
+            "conservative_availability_percent": conservative,
+            "availability_percent": conservative,  # Compatibility with the original evidence exporter.
             "latency_observations": len(ordered), "p95_ms": round(ordered[math.ceil(.95 * len(ordered)) - 1], 3) if ordered else None,
         }
     return summary, rows
