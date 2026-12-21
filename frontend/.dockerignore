@@ -4,5 +4,6 @@
 !index.html
 !vite.config.js
 !nginx.conf.template
+!95-cp3-rollback-rehearsal.sh
 !public/
 !src/
