@@ -41,9 +41,8 @@ All Stories use their Epic as parent, with dates spanning their planned Tasks. P
 | W3-S2 | W3 | Automate same-image promotion and rollback | 2026-12-15 | 2026-12-15 | 8 | Pending |
 | W3-S3 | W3 | Make service health and alerts visible | 2026-12-17 | 2026-12-17 | 8 | Pending |
 | W3-S4 | W3 | Prove safe release and health at Checkpoint 3 | 2026-12-18 | 2026-12-18 | 8 | Pending |
-| W4-S1 | W4 | Prove backups and recovery | 2026-12-21 | 2026-12-22 | 8 | Pending |
+| W4-S1 | W4 | Prove data recovery and rehearse a server failure | 2026-12-21 | 2026-12-23 | 8 | #660751 |
 | W4-S2 | W4 | Automate and validate daily business reporting | 2026-12-21 | 2026-12-23 | 12 | Pending |
-| W4-S3 | W4 | Protect production access and secrets | 2026-12-23 | 2026-12-23 | 4 | Pending |
 | W4-S4 | W4 | Prepare handover evidence and prove Checkpoint 4 | 2026-12-24 | 2026-12-24 | 8 | Pending |
 | W4-S5 | W4 | Freeze the final release and handover package | 2026-12-28 | 2026-12-29 | 16 | Pending |
 | W4-S6 | W4 | Hand over the platform and remove AWS resources | 2026-12-30 | 2026-12-30 | 8 | Pending |
@@ -70,9 +69,8 @@ Use the dates and estimates from sections 2–3, with yourself as assignee. For 
 | W3-S2 | Promote the exact DEV-tested image. | Verify DEV, require approval, deploy PROD and roll back failures. | Same digest and automatic rollback proof. |
 | W3-S3 | Make platform health visible. | Collect logs/metrics, agree service indicators and configure alerts. | All services visible and test alert delivered. |
 | W3-S4 | Demonstrate safe change and visible health. | Test under continuous traffic and show checkpoint evidence. | Release/rollback and CP3 proof with lead result. |
-| W4-S1 | Keep recoverable data. | Schedule backup, restore and rehearse failures. | Verified restore plus measured recovery time/data loss. |
+| W4-S1 | Prove data recovery and review handover safeguards. | Verify isolated restore, a controlled workload failure, access restrictions and rebuild procedures. | Restore integrity, measured workload recovery, security findings and reproducibility evidence with limitations. |
 | W4-S2 | Produce trusted daily business reporting. | Schedule export and job, validate data, publish and test replay. | Multiple automatic runs, report, alert, rerun/backfill/rebuild proof. |
-| W4-S3 | Protect production access. | Test identity, secrets, TLS, firewall and internal access rules. | Intended access works; unauthorized access denied; gaps reported. |
 | W4-S4 | Prepare a usable handover. | Complete documents, cost evidence and CP4 demo. | Lead outcome and operational/recovery/cost/final-spec evidence. |
 | W4-S5 | Freeze the reviewed release. | Finish approved fixes, review docs, tag and submit declaration/slides. | Final release and submission recorded before freeze. |
 | W4-S6 | Finish the engagement. | Present, initiate destroy, verify cleanup and reflect. | Handover result, no remaining trainee-owned billable resources and actual time records. |
@@ -363,15 +361,33 @@ Parent: W3-S4 | Estimate: 4 h | Priority: Normal | Status: New (planned).
 - **Approach:** Present release, rollback, health, alert and agreed SLO; record feedback, cost and stop before weekend.
 - **Done when:** Checkpoint evidence and lead decision; issues recorded.
 
-### Day 14 — Monday, 21 December 2026 (8 h)
+### Day 14 — Monday, 21 December 2026
 
-**W4-S1-T01 — Automate database backups and check integrity**
+Daily task estimates can differ from the eight-hour office-day baseline.
 
-Parent: W4-S1 | Estimate: 4 h | Priority: Normal | Status: New (planned).
+**[#660752](https://redmine.bjitgroup.com/issues/660752) — Restore database backups and verify library consistency**
 
-- **Goal:** Keep recoverable copies outside the node.
-- **Approach:** Define consistent PostgreSQL/MongoDB backups, broker recovery scope, private S3 and backup schedule.
-- **Done when:** Backup timestamps, checksums and protected storage; no production data loss.
+Parent #660751 · Dec 21 · Estimate 3 h · MH06.
+
+Verify the latest sealed backup in isolated stores. Compare library records and relationships, measure restore time and assess the recovery point. Existing backup automation is tracked separately in [#660748](https://redmine.bjitgroup.com/issues/660748).
+
+**[#660753](https://redmine.bjitgroup.com/issues/660753) — Rehearse a controlled production failure and measure recovery**
+
+Parent #660751 · Dec 21 · Estimate 1 h · MH06.
+
+Observe automatic recovery after deleting one stateless application pod. Record timing, endpoint samples, persistent data consistency and the workload-only scope.
+
+**[#660754](https://redmine.bjitgroup.com/issues/660754) — Review least access, secrets and network restrictions**
+
+Parent #660751 · Dec 21 · Estimate 2 h · MH07.
+
+Review published image scans, IAM and workload identity, IMDS, RBAC, NetworkPolicies and reachable routes. Verify private API TLS and record the separate office application HTTP constraint. [Security review](security-verification.md)
+
+**[#663647](https://redmine.bjitgroup.com/issues/663647) — Verify infrastructure reproducibility and finalize rebuild runbook**
+
+Parent #660751 · Dec 21–23 · Estimate 2 h · MH02 and MH10.
+
+Validate version-controlled infrastructure and deployed image provenance, reuse Week 2 evidence and finalize rebuild instructions. The instructor-requested timed rebuild remains outstanding. Lead approval of the alternative is pending. [Runbook](06-runbook.md#rebuild-from-code)
 
 **W4-S2-T01 — Automate the daily loan export and Databricks processing**
 
@@ -382,14 +398,6 @@ Parent: W4-S2 | Estimate: 4 h | Priority: High | Status: New (planned).
 - **Done when:** First automatic run, raw/volume keys and source reconciliation; schedule subsequent workdays.
 
 ### Day 15 — Tuesday, 22 December 2026 (8 h)
-
-**W4-S1-T02 — Restore backups and measure failure recovery**
-
-Parent: W4-S1 | Estimate: 4 h | Priority: Normal | Status: New (planned).
-
-- **Goal:** Prove recovery rather than just backup creation.
-- **Approach:** Restore in safe environment, rehearse pod and node recovery, compare records and measure elapsed time and data loss.
-- **Done when:** Restore and failure test report with measured RTO/RPO; recovery path proven.
 
 **W4-S2-T02 — Validate and publish daily loan metrics**
 
@@ -408,14 +416,6 @@ Parent: W4-S2 | Estimate: 4 h | Priority: Normal | Status: New (planned).
 - **Goal:** Make historical reporting reproducible.
 - **Approach:** Run same date twice, backfill from retained raw, rebuild silver/gold safely in test scope and compare; verify failure keeps last valid report.
 - **Done when:** No duplicates, matching totals, failure/email evidence and multiple daily runs.
-
-**W4-S3-T01 — Verify least privilege and production security**
-
-Parent: W4-S3 | Estimate: 4 h | Priority: Normal | Status: New (planned).
-
-- **Goal:** Demonstrate that only intended access is possible.
-- **Approach:** Test SG, TLS, RBAC, NetworkPolicies, IMDS isolation, role boundaries, secrets in code/images/logs and workload identity.
-- **Done when:** Positive and denied access tests; unresolved issues explicitly reported.
 
 ### Day 17 — Thursday, 24 December 2026 — Checkpoint 4 (8 h)
 

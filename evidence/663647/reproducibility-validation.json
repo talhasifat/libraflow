@@ -1,0 +1,397 @@
+{
+  "issue": 663647,
+  "requirements": [
+    "MH02",
+    "MH10"
+  ],
+  "date": "2026-12-21",
+  "source": {
+    "verified_remote_main": "44e1a9719474cab841e257351485480374bd5be5",
+    "chart_git_tree": "52b7c71a6b878978743917aca2bc4e13a562337a",
+    "chart_version": "0.1.0",
+    "local_working_checkout_head": "00f9c0783461739e3a14ee85dd0297e22189ab4b",
+    "method": "Validated a temporary Git archive of verified remote main to avoid mixing in existing working-tree changes."
+  },
+  "validation": {
+    "vagrant": {
+      "command": "vagrant validate",
+      "exit_code": 0,
+      "output": "Vagrantfile validated successfully.",
+      "workstation_vagrantfile_matches_release": true
+    },
+    "helm": {
+      "commands": [
+        "helm lint helm/libraflow --strict --namespace libraflow-dev --kube-version v1.35.10 -f helm/libraflow/values-dev.yaml -f <active-dev-overlay.json>",
+        "helm template libraflow helm/libraflow --namespace libraflow-dev --kube-version v1.35.10 -f helm/libraflow/values-dev.yaml -f <active-dev-overlay.json>"
+      ],
+      "live_overlay_source": "Active DEV revision 23 supplied the inspected effective values",
+      "lint_exit_code": 0,
+      "template_exit_code": 0,
+      "info": "Chart icon recommended",
+      "objects": 31,
+      "deployments": 5,
+      "statefulsets": 3,
+      "persistent_volume_claims": 3,
+      "all_five_approved_digests_rendered": true
+    },
+    "terraform": {
+      "commands": [
+        "terraform init -backend=false -input=false -lockfile=readonly -no-color -plugin-dir=<existing-provider-mirror>",
+        "terraform validate -json"
+      ],
+      "provider": "hashicorp/aws 6.75.0",
+      "roots": {
+        "infra/terraform/aws/bootstrap": {
+          "init_exit_code": 0,
+          "provider_source": "local installed provider",
+          "exit_code": 0,
+          "valid": true,
+          "errors": 0,
+          "warnings": 0,
+          "diagnostics": []
+        },
+        "infra/terraform/aws": {
+          "init_exit_code": 0,
+          "provider_source": "local installed provider",
+          "exit_code": 0,
+          "valid": true,
+          "errors": 0,
+          "warnings": 0,
+          "diagnostics": []
+        },
+        "infra/terraform/aws/prod": {
+          "init_exit_code": 0,
+          "provider_source": "local installed provider",
+          "exit_code": 0,
+          "valid": true,
+          "errors": 0,
+          "warnings": 0,
+          "diagnostics": []
+        },
+        "infra/terraform/aws/dev-ecr-pull": {
+          "init_exit_code": 0,
+          "provider_source": "local installed provider",
+          "exit_code": 0,
+          "valid": true,
+          "errors": 0,
+          "warnings": 0,
+          "diagnostics": []
+        },
+        "infra/terraform/aws/ci-publisher": {
+          "init_exit_code": 0,
+          "provider_source": "local installed provider",
+          "exit_code": 0,
+          "valid": true,
+          "errors": 0,
+          "warnings": 0,
+          "diagnostics": []
+        }
+      },
+      "initial_scratch_issue": "The first archive omitted Jenkins policy files referenced by the two IAM roots; both passed using the complete versioned inputs.",
+      "scope": "Local, backend disabled, no plan or apply"
+    }
+  },
+  "versions": {
+    "workstation": {
+      "vagrant": "2.4.9",
+      "virtualbox": "7.2.16r174877",
+      "cached_box": "bento/ubuntu-24.04 202510.26.0 amd64",
+      "terraform": "1.16.5",
+      "helm": "3.22.2",
+      "kubectl": "1.36.1",
+      "aws_cli": "2.37.6"
+    },
+    "dev": {
+      "k3s": "v1.35.10+k3s1",
+      "container_runtime": "containerd://2.2.10-k3s1",
+      "os": "Ubuntu 24.04.3 LTS",
+      "kernel": "6.8.0-86-generic",
+      "helm": "v3.22.1+gd6c1a0e",
+      "jenkins": "2.580.3",
+      "docker": "29.10.1",
+      "cpus": 4,
+      "memory_mib": 8192,
+      "vagrant_default_cpus": 3,
+      "version_record_present": true
+    },
+    "prod": {
+      "instance_type": "t3a.medium",
+      "kubeletVersion": "v1.35.10+k3s1",
+      "containerRuntimeVersion": "containerd://2.2.10-k3s1",
+      "osImage": "Ubuntu 24.04.5 LTS",
+      "kernelVersion": "7.0.0-1021-aws",
+      "architecture": "amd64",
+      "helm": "v3.22.1+gd6c1a0e"
+    }
+  },
+  "provenance": {
+    "jenkins": [
+      {
+        "build": 38,
+        "result": "SUCCESS",
+        "manifest_sha256": "cfb7cb1fdb944d9ba850bcf314110d64de20c13d2da43e47038bf1b96846986f",
+        "manifest_checksum_verified": true,
+        "security_receipt_checksum_verified": true,
+        "candidate_revision": "ba85ba1bd35efdd481c8525dff596258085c4641",
+        "chart": {
+          "gitTree": "52b7c71a6b878978743917aca2bc4e13a562337a",
+          "name": "libraflow",
+          "path": "helm/libraflow",
+          "version": "0.1.0"
+        },
+        "configuration_keys": [
+          "baseValuesSha256",
+          "devValuesSha256",
+          "exporterValuesSha256",
+          "prodValuesSha256"
+        ]
+      },
+      {
+        "build": 40,
+        "result": "SUCCESS",
+        "manifest_sha256": "f95fe4df70b5723a55690bd4d3e675615712f77c2031b4a9e07991b0fe45ec42",
+        "manifest_checksum_verified": true,
+        "security_receipt_checksum_verified": true,
+        "candidate_revision": "44e1a9719474cab841e257351485480374bd5be5",
+        "chart": {
+          "gitTree": "52b7c71a6b878978743917aca2bc4e13a562337a",
+          "name": "libraflow",
+          "path": "helm/libraflow",
+          "version": "0.1.0"
+        },
+        "configuration_keys": [
+          "baseValuesSha256",
+          "devValuesSha256",
+          "exporterValuesSha256",
+          "prodValuesSha256"
+        ]
+      }
+    ],
+    "live_application_images": {
+      "book-service": {
+        "source_revision": "ba85ba1bd35efdd481c8525dff596258085c4641",
+        "build": 38,
+        "tag": "git-ba85ba1bd35efdd481c8525dff596258085c4641",
+        "manifest_digest": "sha256:e05ab0e997a240be44f77ad901ee699355ce8a95febbe99a972077b9255a01fc",
+        "config_digest": "sha256:789d5e0c32122c0489efa3bb325aa41fba61d90c4ffb80e945e2c4309b5ae29d",
+        "dev_deployment_and_runtime_match": true,
+        "prod_protected_and_runtime_match": true,
+        "registry": {
+          "registry_manifest_digest_verified": true,
+          "platform_manifest_verified": true,
+          "registry_config_matches_jenkins": true,
+          "registry_config_bytes_verified": true,
+          "oci_source_revision_matches": true,
+          "oci_source_revision_recorded": true,
+          "git_object_is_commit": true,
+          "published_tag_exists_for_digest": true
+        }
+      },
+      "frontend": {
+        "source_revision": "44e1a9719474cab841e257351485480374bd5be5",
+        "build": 40,
+        "tag": "git-44e1a9719474cab841e257351485480374bd5be5",
+        "manifest_digest": "sha256:0d0af54b9d64affff81acece8b84476617714dfd0abe798b92bedb15215d56f3",
+        "config_digest": "sha256:5c2d0da79a73204c18a9bbfd224decf5d295cd460c99cc612e106ad8fd202f11",
+        "dev_deployment_and_runtime_match": true,
+        "prod_protected_and_runtime_match": true,
+        "registry": {
+          "registry_manifest_digest_verified": true,
+          "platform_manifest_verified": true,
+          "registry_config_matches_jenkins": true,
+          "registry_config_bytes_verified": true,
+          "oci_source_revision_matches": true,
+          "oci_source_revision_recorded": true,
+          "git_object_is_commit": true,
+          "published_tag_exists_for_digest": true
+        }
+      },
+      "loan-service": {
+        "source_revision": "ba85ba1bd35efdd481c8525dff596258085c4641",
+        "build": 38,
+        "tag": "git-ba85ba1bd35efdd481c8525dff596258085c4641",
+        "manifest_digest": "sha256:2eb76faab346fc342a3cf2fb25681362c30ed67a22e7f010c2235b4fb4a4945a",
+        "config_digest": "sha256:6c495a4fc5d1b142ae4941a0e6d78ded40978a452f3964ce0cf0b8c86edb23d9",
+        "dev_deployment_and_runtime_match": true,
+        "prod_protected_and_runtime_match": true,
+        "registry": {
+          "registry_manifest_digest_verified": true,
+          "platform_manifest_verified": true,
+          "registry_config_matches_jenkins": true,
+          "registry_config_bytes_verified": true,
+          "oci_source_revision_matches": true,
+          "oci_source_revision_recorded": true,
+          "git_object_is_commit": true,
+          "published_tag_exists_for_digest": true
+        }
+      },
+      "notification-service": {
+        "source_revision": "ba85ba1bd35efdd481c8525dff596258085c4641",
+        "build": 38,
+        "tag": "git-ba85ba1bd35efdd481c8525dff596258085c4641",
+        "manifest_digest": "sha256:3237370b5840605de8eb1dd85b1e5a3365d720662486c22bf46751cc79300c28",
+        "config_digest": "sha256:9bf7fb1615319b64dbd712feda19fdc1997cce846dbd9ee690b8150dff113294",
+        "dev_deployment_and_runtime_match": true,
+        "prod_protected_and_runtime_match": true,
+        "registry": {
+          "registry_manifest_digest_verified": true,
+          "platform_manifest_verified": true,
+          "registry_config_matches_jenkins": true,
+          "registry_config_bytes_verified": true,
+          "oci_source_revision_matches": true,
+          "oci_source_revision_recorded": true,
+          "git_object_is_commit": true,
+          "published_tag_exists_for_digest": true
+        }
+      },
+      "user-service": {
+        "source_revision": "ba85ba1bd35efdd481c8525dff596258085c4641",
+        "build": 38,
+        "tag": "git-ba85ba1bd35efdd481c8525dff596258085c4641",
+        "manifest_digest": "sha256:aef7bde843a336b2022ec37fbd846ebe16c1831b6b2ac053dcf7bc39acafb01f",
+        "config_digest": "sha256:d419f56ac729d19405e0d76b72abe4ae207ab5cc5fa3d45a698639940216c4eb",
+        "dev_deployment_and_runtime_match": true,
+        "prod_protected_and_runtime_match": true,
+        "registry": {
+          "registry_manifest_digest_verified": true,
+          "platform_manifest_verified": true,
+          "registry_config_matches_jenkins": true,
+          "registry_config_bytes_verified": true,
+          "oci_source_revision_matches": true,
+          "oci_source_revision_recorded": true,
+          "git_object_is_commit": true,
+          "published_tag_exists_for_digest": true
+        }
+      }
+    },
+    "limitations": "The five app Deployment images are fully traceable. Dec 14 historical application source-to-build mapping remains incomplete. The separate legacy exporter uses its own pinned image outside the five Deployment chains."
+  },
+  "environment_readback": {
+    "dev": {
+      "revision": 23,
+      "status": "deployed",
+      "helm_driver": "secret",
+      "applications": {
+        "libraflow-book-service": "1/1",
+        "libraflow-frontend": "1/1",
+        "libraflow-loan-service": "1/1",
+        "libraflow-notification-service": "1/1",
+        "libraflow-user-service": "1/1"
+      },
+      "stores": {
+        "libraflow-mongodb": 1,
+        "libraflow-postgres": 1,
+        "libraflow-rabbitmq": 1
+      },
+      "pvcs": {
+        "libraflow-mongodb-data": "Bound",
+        "libraflow-postgres-data": "Bound",
+        "libraflow-rabbitmq-data": "Bound"
+      }
+    },
+    "prod": {
+      "observed_utc": "2026-12-21T12:30:44.170286+00:00",
+      "active_revision": 37,
+      "protected_revision": 37,
+      "helm_status": "deployed",
+      "pending_deployment": false,
+      "applications_ready": {
+        "frontend": true,
+        "user-service": true,
+        "book-service": true,
+        "loan-service": true,
+        "notification-service": true
+      },
+      "stores": {
+        "libraflow-mongodb": {
+          "desired": 1,
+          "ready": 1
+        },
+        "libraflow-postgres": {
+          "desired": 1,
+          "ready": 1
+        },
+        "libraflow-rabbitmq": {
+          "desired": 1,
+          "ready": 1
+        }
+      },
+      "pvcs": {
+        "libraflow-loan-export-state": "Bound",
+        "libraflow-mongodb-data": "Bound",
+        "libraflow-postgres-data": "Bound",
+        "libraflow-rabbitmq-data": "Bound"
+      }
+    }
+  },
+  "week_2": {
+    "ticket": "https://redmine.bjitgroup.com/issues/660730",
+    "wiki": "https://redmine.bjitgroup.com/projects/ysd_b6_devops_final_project_trainee_30260/wiki/Week_2",
+    "operator_procedure": "https://redmine.bjitgroup.com/attachments/229762",
+    "image_provenance": "https://redmine.bjitgroup.com/attachments/228509",
+    "post_reboot_readiness": "https://redmine.bjitgroup.com/attachments/228510",
+    "reboot_http_samples": "https://redmine.bjitgroup.com/attachments/228511",
+    "same_loan_verification": "https://redmine.bjitgroup.com/attachments/228519",
+    "rebuilt_dev_checks": {
+      "revision": 2,
+      "ready_components": 8,
+      "bound_claims": 3,
+      "prisma_exit_code": 0,
+      "alembic_exit_code": 0,
+      "homepage_and_catalog_http": [
+        200,
+        200
+      ],
+      "browser_borrow": true,
+      "browser_return_recorded": false,
+      "same_loan_after_reboot": true,
+      "loan_after_reboot": "ACTIVE",
+      "librarian_return_http": 200,
+      "final_status": "RETURNED"
+    },
+    "reboot_only": {
+      "request_utc": "2026-12-14T05:37:36Z",
+      "first_catalog_success_utc": "2026-12-14T05:40:56.0551337+00:00",
+      "all_ready_observed_utc": "2026-12-14T05:41:35Z",
+      "seconds_to_catalog_success": 200.055,
+      "seconds_to_all_ready": 239
+    },
+    "limitation": "Interrupted historical provisioning attempts and missing complete start, finish and first successful application request prevent calculation of clean end-to-end rebuild duration."
+  },
+  "runbook": {
+    "path": "docs/06-runbook.md",
+    "command_block_syntax": {
+      "command_blocks": [
+        {
+          "language": "powershell",
+          "syntax_passed": true
+        },
+        {
+          "language": "bash",
+          "syntax_passed": true
+        },
+        {
+          "language": "powershell",
+          "syntax_passed": true
+        },
+        {
+          "language": "powershell",
+          "syntax_passed": true
+        }
+      ],
+      "checked": 4
+    },
+    "remaining_gap": "Clean-target execution, full PROD state restoration and protected guard enrollment were not exercised. A replacement without matching retained release state needs a reviewed recovery or re-enrollment path."
+  },
+  "acceptance": {
+    "infrastructure_configuration": "PASS",
+    "current_application_source_and_image_versions": "PASS",
+    "existing_rebuild_evidence_reviewed_and_linked": "PASS",
+    "complete_reproducible_rebuild_instructions": "PARTIAL",
+    "operational_dev_and_prod_unaffected": "PASS",
+    "timed_rebuild_limitation_documented": "PASS"
+  },
+  "instructor_requested_timed_rebuild": "OUTSTANDING",
+  "lead_approval_of_alternative": "PENDING",
+  "operations": "Only local validation and read-only Kubernetes, AWS and Jenkins queries. No provisioning, restarts, deployments or functional writes."
+}

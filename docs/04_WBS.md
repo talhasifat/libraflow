@@ -73,15 +73,18 @@ This WBS is the summary of [the full monthly Redmine plan](08_Redmine_Monthly_Pl
 
 | Date | Story / task key | Task | Est. h |
 |---|---|---|---:|
-| Dec 21 | W4-S1-T01 | Automate database backups and check integrity | 4 |
+| Dec 21 | W4-S1 / [#660752](https://redmine.bjitgroup.com/issues/660752) | Restore database backups and verify library consistency | 3 |
+| Dec 21 | W4-S1 / [#660753](https://redmine.bjitgroup.com/issues/660753) | Rehearse a controlled production failure and measure recovery | 1 |
+| Dec 21 | W4-S1 / [#660754](https://redmine.bjitgroup.com/issues/660754) | Review least access, secrets and network restrictions | 2 |
+| Dec 21–23 | W4-S1 / [#663647](https://redmine.bjitgroup.com/issues/663647) | Verify infrastructure reproducibility and finalize rebuild runbook | 2 |
 | Dec 21 | W4-S2-T01 | Automate the daily loan export and Databricks processing | 4 |
-| Dec 22 | W4-S1-T02 | Restore backups and measure failure recovery | 4 |
 | Dec 22 | W4-S2-T02 | Validate and publish daily loan metrics | 4 |
 | Dec 23 | W4-S2-T03 | Prove reruns, backfills and rebuilds | 4 |
-| Dec 23 | W4-S3-T01 | Verify least privilege and production security | 4 |
 | Dec 24 | W4-S4-T01 | Finalize operating, recovery and cost documents | 4 |
 | Dec 24 | W4-S4-T02 | Demonstrate Checkpoint 4 and resolve findings | 4 |
-| | | **Subtotal** | **32** |
+| | | **Listed CP4 task estimates** | **28** |
+
+The 32 h CP4 planning capacity is separate from the listed Redmine task estimates. The instructor-requested timed rebuild remains outstanding and lead acceptance of the evidence-and-runbook alternative is pending.
 
 #### Finalization and handover (Dec 28–30) — W4 continued
 
@@ -94,7 +97,7 @@ This WBS is the summary of [the full monthly Redmine plan](08_Redmine_Monthly_Pl
 | Dec 30 | W4-S6-T01 | Present and defend the finished platform | 4 |
 | Dec 30 | W4-S6-T02 | Destroy resources and complete project closure | 4 |
 | | | **Finalization subtotal** | **24** |
-| | | **W4 total (32 + 24)** | **56** |
+| | | **Listed W4 task estimates (28 + 24)** | **52** |
 
 ## 3. Scheduling rules
 
