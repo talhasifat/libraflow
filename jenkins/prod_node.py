@@ -437,7 +437,7 @@ def recover(target, chart, values, guard, candidates, folder, report, power):
     report.update(status="recovery-blocked", step="rollback-preflight")
     save(folder/"progress.json", report)
     shutdown_budget(power, now(), minutes=8)
-    exporter_idle(480)
+    exporter_idle(600)
     migrations()
     require(protected() == guard, "Protected PROD state changed")
     old = target["revision"]
@@ -465,7 +465,7 @@ def recover(target, chart, values, guard, candidates, folder, report, power):
             observed, = json.loads(session.run("helm", "history", "libraflow", "--max", "1", "-o", "json"))
             require(observed == last, "Concurrent Helm operation before recovery")
             shutdown_budget(power, now(), minutes=8)
-            exporter_idle(480)
+            exporter_idle(600)
             session.run("helm", "rollback", "libraflow", str(old), "--wait", "--no-hooks",
                         "--timeout", HELM_TIMEOUT, "--history-max", "20", timeout=CLIENT_TIMEOUT)
         report.update(rollbackApplied=True, recoveryRevision=latest+1)
