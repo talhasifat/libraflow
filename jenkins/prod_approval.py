@@ -136,7 +136,7 @@ def main():
             prepare()
         else:
             require(sys.argv[1:] == ["decide"], "Unexpected approval command")
-            decide(os.environ["PROD_REQUEST"], os.environ["PROD_DECISION"], os.environ["PROD_ACTOR"])
+            decide(os.environ["PROD_REQUEST"], os.environ["PROD_DECISION"], os.environ.get("PROD_ACTOR", ""))
 
 
 if __name__ == "__main__":
