@@ -1,5 +1,11 @@
 # LibraFlow — Master Project Context
 
+## December 21 CP3 correction submission
+
+Independent monitoring and the changed-image rollback rehearsal are verified and submitted in Redmine #660747 and the Week 3 Wiki. The December 21 Notification failure and recovery invoked SNS, and the owner confirmed both Gmail messages. Exact receipt timestamps remain unavailable. December 22 automatic startup and full working-day SLO measurements are pending.
+
+Build 39 restored protected revision 34 as revision 36. All 3,556 sampled requests passed and a same-key borrow and retry during rollback returned one loan, which was returned. Build 40 received separate native human approval and succeeded on protected PROD revision 37. Redmine statuses were reconciled, and historical time entries were preserved. [Consolidated evidence](https://redmine.bjitgroup.com/attachments/230767) · [Week 3 Wiki](https://redmine.bjitgroup.com/projects/ysd_b6_devops_final_project_trainee_30260/wiki/Week_3)
+
 Last updated 2026-12-15 | Story #660738 | Task #660739
 
 ## Redmine-to-Git synchronization | December 18
