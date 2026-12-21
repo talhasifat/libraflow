@@ -18,6 +18,7 @@ ENV NGINX_ENTRYPOINT_LOCAL_RESOLVERS=1 \
     LOAN_SERVICE_ADDRESS=loan-service:3003 \
     NOTIFICATION_SERVICE_ADDRESS=notification-service:3004
 COPY nginx.conf.template /etc/nginx/templates/default.conf.template
+COPY --chmod=0555 95-cp3-rollback-rehearsal.sh /docker-entrypoint.d/95-cp3-rollback-rehearsal.sh
 COPY --from=build /app/dist/ /usr/share/nginx/html/
 EXPOSE 8080
 HEALTHCHECK --interval=10s --timeout=5s --start-period=10s --retries=5 \
