@@ -22,6 +22,8 @@ Deliver a secure and reproducible production platform for the existing applicati
 
 No work on Saturdays/Sundays (Dec 5–6, 12–13, 19–20, 26–27) or Dec 16 and 25. Stop servers before holidays and weekends. Automate working-day start/stop. Use four Epics only. W4 covers Dec 21–24 (32 h, CP4 readiness) and Dec 28–30 (24 h, finalization and handover), for 56 h in total. W4 ends on Dec 30, but CP4 deliverables are still due Dec 24. Never duplicate closure tasks. The [WBS](04_WBS.md) and [monthly Redmine plan](08_Redmine_Monthly_Plan.md) cover 20 working days and 160 planned hours (8 h/day).
 
+[#660752](https://redmine.bjitgroup.com/issues/660752) covers isolated backup restoration. [#660753](https://redmine.bjitgroup.com/issues/660753) covers recovery of one stateless application pod, with measured recovery duration, sampled application impact and observed data consistency. The two tasks cover MH06.
+
 ## 3. Current status and immediate plan
 
 Day 1–2: 16 h estimated; 16 h 30 min spent as displayed on Epic #658901. Selection #658905 Resolved; repository #658911 Submitted; guideline analysis #659106, BRD #659108 and Project Plan #659110 Submitted. Preserve existing review statuses. Individual historical dates/hours and subsequent actual hours are unverified.

@@ -371,6 +371,12 @@ Parent #660751 · Dec 21 · Estimate 3 h · MH06.
 
 Verify the latest sealed backup in isolated stores. Compare library records and relationships, measure restore time and assess the recovery point. Existing backup automation is tracked separately in [#660748](https://redmine.bjitgroup.com/issues/660748).
 
+**[#660753](https://redmine.bjitgroup.com/issues/660753) — Rehearse a controlled production failure and measure recovery**
+
+Parent #660751 · Dec 21 · Estimate 1 h · MH06.
+
+Observe automatic recovery after deleting one stateless application pod. Record timing, endpoint samples, persistent data consistency and the workload-only scope.
+
 **W4-S2-T01 — Automate the daily loan export and Databricks processing**
 
 Parent: W4-S2 | Estimate: 4 h | Priority: High | Status: New (planned).
@@ -380,14 +386,6 @@ Parent: W4-S2 | Estimate: 4 h | Priority: High | Status: New (planned).
 - **Done when:** First automatic run, raw/volume keys and source reconciliation; schedule subsequent workdays.
 
 ### Day 15 — Tuesday, 22 December 2026 (8 h)
-
-**W4-S1-T02 — Restore backups and measure failure recovery**
-
-Parent: W4-S1 | Estimate: 4 h | Priority: Normal | Status: New (planned).
-
-- **Goal:** Prove recovery rather than just backup creation.
-- **Approach:** Restore in safe environment, rehearse pod and node recovery, compare records and measure elapsed time and data loss.
-- **Done when:** Restore and failure test report with measured RTO/RPO; recovery path proven.
 
 **W4-S2-T02 — Validate and publish daily loan metrics**
 
