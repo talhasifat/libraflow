@@ -122,7 +122,11 @@ class Approval(unittest.TestCase):
     def test_timeout(self):
         self.prepare()
         self.clock.return_value += gate.WINDOW
-        gate.decide(self.handle, "INTERRUPTED", "")
+        self.addCleanup(os.umask, os.umask(0o077))
+        with patch("sys.argv", ["prod_approval.py", "decide"]), patch.dict(
+            os.environ, {"PROD_REQUEST": self.handle, "PROD_DECISION": "INTERRUPTED"}, clear=True,
+        ):
+            gate.main()
         self.assertEqual(self.result()["decision"], "TIMED_OUT")
         self.assertIsNone(self.result()["approver"])
 
