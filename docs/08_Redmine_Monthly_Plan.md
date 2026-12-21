@@ -43,7 +43,6 @@ All Stories use their Epic as parent, with dates spanning their planned Tasks. P
 | W3-S4 | W3 | Prove safe release and health at Checkpoint 3 | 2026-12-18 | 2026-12-18 | 8 | Pending |
 | W4-S1 | W4 | Prove backups and recovery | 2026-12-21 | 2026-12-22 | 8 | Pending |
 | W4-S2 | W4 | Automate and validate daily business reporting | 2026-12-21 | 2026-12-23 | 12 | Pending |
-| W4-S3 | W4 | Protect production access and secrets | 2026-12-23 | 2026-12-23 | 4 | Pending |
 | W4-S4 | W4 | Prepare handover evidence and prove Checkpoint 4 | 2026-12-24 | 2026-12-24 | 8 | Pending |
 | W4-S5 | W4 | Freeze the final release and handover package | 2026-12-28 | 2026-12-29 | 16 | Pending |
 | W4-S6 | W4 | Hand over the platform and remove AWS resources | 2026-12-30 | 2026-12-30 | 8 | Pending |
@@ -72,7 +71,6 @@ Use the dates and estimates from sections 2–3, with yourself as assignee. For 
 | W3-S4 | Demonstrate safe change and visible health. | Test under continuous traffic and show checkpoint evidence. | Release/rollback and CP3 proof with lead result. |
 | W4-S1 | Keep recoverable data. | Schedule backup, restore and rehearse failures. | Verified restore plus measured recovery time/data loss. |
 | W4-S2 | Produce trusted daily business reporting. | Schedule export and job, validate data, publish and test replay. | Multiple automatic runs, report, alert, rerun/backfill/rebuild proof. |
-| W4-S3 | Protect production access. | Test identity, secrets, TLS, firewall and internal access rules. | Intended access works; unauthorized access denied; gaps reported. |
 | W4-S4 | Prepare a usable handover. | Complete documents, cost evidence and CP4 demo. | Lead outcome and operational/recovery/cost/final-spec evidence. |
 | W4-S5 | Freeze the reviewed release. | Finish approved fixes, review docs, tag and submit declaration/slides. | Final release and submission recorded before freeze. |
 | W4-S6 | Finish the engagement. | Present, initiate destroy, verify cleanup and reflect. | Handover result, no remaining trainee-owned billable resources and actual time records. |
@@ -377,6 +375,12 @@ Parent #660751 · Dec 21 · Estimate 1 h · MH06.
 
 Observe automatic recovery after deleting one stateless application pod. Record timing, endpoint samples, persistent data consistency and the workload-only scope.
 
+**[#660754](https://redmine.bjitgroup.com/issues/660754) — Review least access, secrets and network restrictions**
+
+Parent #660751 · Dec 21 · Estimate 2 h · MH07.
+
+Review published image scans, IAM and workload identity, IMDS, RBAC, NetworkPolicies and reachable routes. Verify private API TLS and record the separate office application HTTP constraint. [Security review](security-verification.md)
+
 **W4-S2-T01 — Automate the daily loan export and Databricks processing**
 
 Parent: W4-S2 | Estimate: 4 h | Priority: High | Status: New (planned).
@@ -404,14 +408,6 @@ Parent: W4-S2 | Estimate: 4 h | Priority: Normal | Status: New (planned).
 - **Goal:** Make historical reporting reproducible.
 - **Approach:** Run same date twice, backfill from retained raw, rebuild silver/gold safely in test scope and compare; verify failure keeps last valid report.
 - **Done when:** No duplicates, matching totals, failure/email evidence and multiple daily runs.
-
-**W4-S3-T01 — Verify least privilege and production security**
-
-Parent: W4-S3 | Estimate: 4 h | Priority: Normal | Status: New (planned).
-
-- **Goal:** Demonstrate that only intended access is possible.
-- **Approach:** Test SG, TLS, RBAC, NetworkPolicies, IMDS isolation, role boundaries, secrets in code/images/logs and workload identity.
-- **Done when:** Positive and denied access tests; unresolved issues explicitly reported.
 
 ### Day 17 — Thursday, 24 December 2026 — Checkpoint 4 (8 h)
 
