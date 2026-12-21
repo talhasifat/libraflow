@@ -1,0 +1,26 @@
+{
+    "implementation_commit":  "bd1d1e0",
+    "collector_sha256":  "ea50e963a5bc9ce0d4472f28d7bb552b74e1d7ca12620649bca8a1c9e745c516",
+    "terraform_plan_sha256":  "0c707fe4c4049889d097b2bedc95a3d2a7da1064a95abe0c304ad683d8903c07",
+    "terraform_apply":  {
+                            "changed":  1,
+                            "added":  15,
+                            "destroyed":  0
+                        },
+    "terraform_targeted_repeat_plan":  "No changes",
+    "terraform_aws_prod_tests":  {
+                                     "passed":  11,
+                                     "failed":  0
+                                 },
+    "terraform_validate":  "passed",
+    "bash_syntax":  "passed",
+    "python_compile":  "passed",
+    "systemd_verify":  "passed during installation",
+    "new_alarms_tags":  [
+                            "Owner",
+                            "Project",
+                            "Environment",
+                            "CostCenter",
+                            "Name"
+                        ]
+}

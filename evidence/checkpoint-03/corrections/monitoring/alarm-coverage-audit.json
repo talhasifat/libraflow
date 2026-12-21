@@ -1,0 +1,872 @@
+{
+  "observed_utc": "2026-12-21T03:41:24.980720+00:00",
+  "instance": "i-0f1a37f32f9de0575",
+  "alarm_actions_topic": "arn:aws:sns:us-east-2:072262450408:trainee-30260-libraflow-sns-prod-alerts",
+  "confirmed_email_subscriptions": 1,
+  "enabled_start_dates": [
+    "20261210",
+    "20261211",
+    "20261214",
+    "20261215",
+    "20261217",
+    "20261218",
+    "20261221",
+    "20261222",
+    "20261223",
+    "20261224",
+    "20261228",
+    "20261229"
+  ],
+  "alarms": [
+    {
+      "name": "trainee-30260-libraflow-alarm-prod-collector-heartbeat",
+      "state": "OK",
+      "metric": "LibraFlow/Host/ReadinessHeartbeat",
+      "dimensions": {
+        "InstanceId": "i-0f1a37f32f9de0575"
+      },
+      "period_seconds": 60,
+      "threshold": 1.0,
+      "breaches": 3,
+      "periods": 5,
+      "missing": "breaching",
+      "calculation_in_service_hours": "1 - FILL(raw, 0)",
+      "tags": [
+        {
+          "Key": "Project",
+          "Value": "libraflow"
+        },
+        {
+          "Key": "Environment",
+          "Value": "prod"
+        },
+        {
+          "Key": "Owner",
+          "Value": "trainee-30260"
+        },
+        {
+          "Key": "CostCenter",
+          "Value": "bjit-academy-ysd6-devops-cloud-final-project"
+        },
+        {
+          "Key": "Name",
+          "Value": "trainee-30260-libraflow-alarm-prod-collector-heartbeat"
+        }
+      ]
+    },
+    {
+      "name": "trainee-30260-libraflow-alarm-prod-ec2-instance",
+      "state": "OK",
+      "metric": "AWS/EC2/StatusCheckFailed_Instance",
+      "dimensions": {
+        "InstanceId": "i-0f1a37f32f9de0575"
+      },
+      "period_seconds": 60,
+      "threshold": 1.0,
+      "breaches": 3,
+      "periods": 5,
+      "missing": "breaching",
+      "calculation_in_service_hours": "FILL(raw, 0)",
+      "tags": [
+        {
+          "Key": "Project",
+          "Value": "libraflow"
+        },
+        {
+          "Key": "Environment",
+          "Value": "prod"
+        },
+        {
+          "Key": "Owner",
+          "Value": "trainee-30260"
+        },
+        {
+          "Key": "CostCenter",
+          "Value": "bjit-academy-ysd6-devops-cloud-final-project"
+        },
+        {
+          "Key": "Name",
+          "Value": "trainee-30260-libraflow-alarm-prod-ec2-instance"
+        }
+      ]
+    },
+    {
+      "name": "trainee-30260-libraflow-alarm-prod-ec2-system",
+      "state": "OK",
+      "metric": "AWS/EC2/StatusCheckFailed_System",
+      "dimensions": {
+        "InstanceId": "i-0f1a37f32f9de0575"
+      },
+      "period_seconds": 60,
+      "threshold": 1.0,
+      "breaches": 3,
+      "periods": 5,
+      "missing": "breaching",
+      "calculation_in_service_hours": "FILL(raw, 0)",
+      "tags": [
+        {
+          "Key": "Project",
+          "Value": "libraflow"
+        },
+        {
+          "Key": "Environment",
+          "Value": "prod"
+        },
+        {
+          "Key": "Owner",
+          "Value": "trainee-30260"
+        },
+        {
+          "Key": "CostCenter",
+          "Value": "bjit-academy-ysd6-devops-cloud-final-project"
+        },
+        {
+          "Key": "Name",
+          "Value": "trainee-30260-libraflow-alarm-prod-ec2-system"
+        }
+      ]
+    },
+    {
+      "name": "trainee-30260-libraflow-alarm-prod-ec2-unavailable",
+      "state": "OK",
+      "metric": "AWS/EC2/StatusCheckFailed",
+      "dimensions": {
+        "InstanceId": "i-0f1a37f32f9de0575"
+      },
+      "period_seconds": 60,
+      "threshold": 1.0,
+      "breaches": 3,
+      "periods": 5,
+      "missing": "breaching",
+      "calculation_in_service_hours": "FILL(raw, 1)",
+      "tags": [
+        {
+          "Key": "Project",
+          "Value": "libraflow"
+        },
+        {
+          "Key": "Environment",
+          "Value": "prod"
+        },
+        {
+          "Key": "Owner",
+          "Value": "trainee-30260"
+        },
+        {
+          "Key": "CostCenter",
+          "Value": "bjit-academy-ysd6-devops-cloud-final-project"
+        },
+        {
+          "Key": "Name",
+          "Value": "trainee-30260-libraflow-alarm-prod-ec2-unavailable"
+        }
+      ]
+    },
+    {
+      "name": "trainee-30260-libraflow-alarm-prod-high-cpu",
+      "state": "OK",
+      "metric": "AWS/EC2/CPUUtilization",
+      "dimensions": {
+        "InstanceId": "i-0f1a37f32f9de0575"
+      },
+      "period_seconds": 300,
+      "threshold": 80.0,
+      "breaches": 1,
+      "periods": 1,
+      "missing": "missing",
+      "calculation_in_service_hours": null,
+      "tags": [
+        {
+          "Key": "Project",
+          "Value": "libraflow"
+        },
+        {
+          "Key": "Environment",
+          "Value": "prod"
+        },
+        {
+          "Key": "Owner",
+          "Value": "trainee-30260"
+        },
+        {
+          "Key": "CostCenter",
+          "Value": "bjit-academy-ysd6-devops-cloud-final-project"
+        },
+        {
+          "Key": "Name",
+          "Value": "trainee-30260-libraflow-alarm-prod-high-cpu"
+        }
+      ]
+    },
+    {
+      "name": "trainee-30260-libraflow-alarm-prod-high-memory",
+      "state": "OK",
+      "metric": "LibraFlow/Host/mem_used_percent",
+      "dimensions": {
+        "InstanceId": "i-0f1a37f32f9de0575"
+      },
+      "period_seconds": 300,
+      "threshold": 80.0,
+      "breaches": 1,
+      "periods": 1,
+      "missing": "missing",
+      "calculation_in_service_hours": null,
+      "tags": [
+        {
+          "Key": "Project",
+          "Value": "libraflow"
+        },
+        {
+          "Key": "Environment",
+          "Value": "prod"
+        },
+        {
+          "Key": "Owner",
+          "Value": "trainee-30260"
+        },
+        {
+          "Key": "CostCenter",
+          "Value": "bjit-academy-ysd6-devops-cloud-final-project"
+        },
+        {
+          "Key": "Name",
+          "Value": "trainee-30260-libraflow-alarm-prod-high-memory"
+        }
+      ]
+    },
+    {
+      "name": "trainee-30260-libraflow-alarm-prod-ingress-http",
+      "state": "OK",
+      "metric": "LibraFlow/Host/IngressHealthy",
+      "dimensions": {
+        "InstanceId": "i-0f1a37f32f9de0575"
+      },
+      "period_seconds": 60,
+      "threshold": 1.0,
+      "breaches": 3,
+      "periods": 5,
+      "missing": "breaching",
+      "calculation_in_service_hours": "1 - FILL(raw, 1)",
+      "tags": [
+        {
+          "Key": "Project",
+          "Value": "libraflow"
+        },
+        {
+          "Key": "Environment",
+          "Value": "prod"
+        },
+        {
+          "Key": "Owner",
+          "Value": "trainee-30260"
+        },
+        {
+          "Key": "CostCenter",
+          "Value": "bjit-academy-ysd6-devops-cloud-final-project"
+        },
+        {
+          "Key": "Name",
+          "Value": "trainee-30260-libraflow-alarm-prod-ingress-http"
+        }
+      ]
+    },
+    {
+      "name": "trainee-30260-libraflow-alarm-prod-k3s-api",
+      "state": "OK",
+      "metric": "LibraFlow/Host/K3sReady",
+      "dimensions": {
+        "InstanceId": "i-0f1a37f32f9de0575"
+      },
+      "period_seconds": 60,
+      "threshold": 1.0,
+      "breaches": 3,
+      "periods": 5,
+      "missing": "breaching",
+      "calculation_in_service_hours": "1 - FILL(raw, 1)",
+      "tags": [
+        {
+          "Key": "Project",
+          "Value": "libraflow"
+        },
+        {
+          "Key": "Environment",
+          "Value": "prod"
+        },
+        {
+          "Key": "Owner",
+          "Value": "trainee-30260"
+        },
+        {
+          "Key": "CostCenter",
+          "Value": "bjit-academy-ysd6-devops-cloud-final-project"
+        },
+        {
+          "Key": "Name",
+          "Value": "trainee-30260-libraflow-alarm-prod-k3s-api"
+        }
+      ]
+    },
+    {
+      "name": "trainee-30260-libraflow-alarm-prod-readiness-book-service",
+      "state": "OK",
+      "metric": "LibraFlow/Host/ReadinessSuccess",
+      "dimensions": {
+        "InstanceId": "i-0f1a37f32f9de0575",
+        "Service": "book-service"
+      },
+      "period_seconds": 60,
+      "threshold": 1.0,
+      "breaches": 3,
+      "periods": 5,
+      "missing": "breaching",
+      "calculation_in_service_hours": "1 - FILL(raw, 1)",
+      "tags": [
+        {
+          "Key": "Project",
+          "Value": "libraflow"
+        },
+        {
+          "Key": "Environment",
+          "Value": "prod"
+        },
+        {
+          "Key": "Owner",
+          "Value": "trainee-30260"
+        },
+        {
+          "Key": "CostCenter",
+          "Value": "bjit-academy-ysd6-devops-cloud-final-project"
+        },
+        {
+          "Key": "Name",
+          "Value": "trainee-30260-libraflow-alarm-prod-readiness-book-service"
+        }
+      ]
+    },
+    {
+      "name": "trainee-30260-libraflow-alarm-prod-readiness-frontend",
+      "state": "OK",
+      "metric": "LibraFlow/Host/ReadinessSuccess",
+      "dimensions": {
+        "InstanceId": "i-0f1a37f32f9de0575",
+        "Service": "frontend"
+      },
+      "period_seconds": 60,
+      "threshold": 1.0,
+      "breaches": 3,
+      "periods": 5,
+      "missing": "breaching",
+      "calculation_in_service_hours": "1 - FILL(raw, 1)",
+      "tags": [
+        {
+          "Key": "Project",
+          "Value": "libraflow"
+        },
+        {
+          "Key": "Environment",
+          "Value": "prod"
+        },
+        {
+          "Key": "Owner",
+          "Value": "trainee-30260"
+        },
+        {
+          "Key": "CostCenter",
+          "Value": "bjit-academy-ysd6-devops-cloud-final-project"
+        },
+        {
+          "Key": "Name",
+          "Value": "trainee-30260-libraflow-alarm-prod-readiness-frontend"
+        }
+      ]
+    },
+    {
+      "name": "trainee-30260-libraflow-alarm-prod-readiness-loan-service",
+      "state": "OK",
+      "metric": "LibraFlow/Host/ReadinessSuccess",
+      "dimensions": {
+        "InstanceId": "i-0f1a37f32f9de0575",
+        "Service": "loan-service"
+      },
+      "period_seconds": 60,
+      "threshold": 1.0,
+      "breaches": 3,
+      "periods": 5,
+      "missing": "breaching",
+      "calculation_in_service_hours": "1 - FILL(raw, 1)",
+      "tags": [
+        {
+          "Key": "Project",
+          "Value": "libraflow"
+        },
+        {
+          "Key": "Environment",
+          "Value": "prod"
+        },
+        {
+          "Key": "Owner",
+          "Value": "trainee-30260"
+        },
+        {
+          "Key": "CostCenter",
+          "Value": "bjit-academy-ysd6-devops-cloud-final-project"
+        },
+        {
+          "Key": "Name",
+          "Value": "trainee-30260-libraflow-alarm-prod-readiness-loan-service"
+        }
+      ]
+    },
+    {
+      "name": "trainee-30260-libraflow-alarm-prod-readiness-mongodb",
+      "state": "OK",
+      "metric": "LibraFlow/Host/StoreReady",
+      "dimensions": {
+        "InstanceId": "i-0f1a37f32f9de0575",
+        "Component": "mongodb"
+      },
+      "period_seconds": 60,
+      "threshold": 1.0,
+      "breaches": 3,
+      "periods": 5,
+      "missing": "breaching",
+      "calculation_in_service_hours": "1 - FILL(raw, 1)",
+      "tags": [
+        {
+          "Key": "Project",
+          "Value": "libraflow"
+        },
+        {
+          "Key": "Environment",
+          "Value": "prod"
+        },
+        {
+          "Key": "Owner",
+          "Value": "trainee-30260"
+        },
+        {
+          "Key": "CostCenter",
+          "Value": "bjit-academy-ysd6-devops-cloud-final-project"
+        },
+        {
+          "Key": "Name",
+          "Value": "trainee-30260-libraflow-alarm-prod-readiness-mongodb"
+        }
+      ]
+    },
+    {
+      "name": "trainee-30260-libraflow-alarm-prod-readiness-notification-service",
+      "state": "OK",
+      "metric": "LibraFlow/Host/ReadinessSuccess",
+      "dimensions": {
+        "InstanceId": "i-0f1a37f32f9de0575",
+        "Service": "notification-service"
+      },
+      "period_seconds": 60,
+      "threshold": 1.0,
+      "breaches": 3,
+      "periods": 5,
+      "missing": "breaching",
+      "calculation_in_service_hours": "1 - FILL(raw, 1)",
+      "tags": [
+        {
+          "Key": "Project",
+          "Value": "libraflow"
+        },
+        {
+          "Key": "Environment",
+          "Value": "prod"
+        },
+        {
+          "Key": "Owner",
+          "Value": "trainee-30260"
+        },
+        {
+          "Key": "CostCenter",
+          "Value": "bjit-academy-ysd6-devops-cloud-final-project"
+        },
+        {
+          "Key": "Name",
+          "Value": "trainee-30260-libraflow-alarm-prod-readiness-notification-service"
+        }
+      ]
+    },
+    {
+      "name": "trainee-30260-libraflow-alarm-prod-readiness-postgres",
+      "state": "OK",
+      "metric": "LibraFlow/Host/StoreReady",
+      "dimensions": {
+        "InstanceId": "i-0f1a37f32f9de0575",
+        "Component": "postgres"
+      },
+      "period_seconds": 60,
+      "threshold": 1.0,
+      "breaches": 3,
+      "periods": 5,
+      "missing": "breaching",
+      "calculation_in_service_hours": "1 - FILL(raw, 1)",
+      "tags": [
+        {
+          "Key": "Project",
+          "Value": "libraflow"
+        },
+        {
+          "Key": "Environment",
+          "Value": "prod"
+        },
+        {
+          "Key": "Owner",
+          "Value": "trainee-30260"
+        },
+        {
+          "Key": "CostCenter",
+          "Value": "bjit-academy-ysd6-devops-cloud-final-project"
+        },
+        {
+          "Key": "Name",
+          "Value": "trainee-30260-libraflow-alarm-prod-readiness-postgres"
+        }
+      ]
+    },
+    {
+      "name": "trainee-30260-libraflow-alarm-prod-readiness-rabbitmq",
+      "state": "OK",
+      "metric": "LibraFlow/Host/StoreReady",
+      "dimensions": {
+        "InstanceId": "i-0f1a37f32f9de0575",
+        "Component": "rabbitmq"
+      },
+      "period_seconds": 60,
+      "threshold": 1.0,
+      "breaches": 3,
+      "periods": 5,
+      "missing": "breaching",
+      "calculation_in_service_hours": "1 - FILL(raw, 1)",
+      "tags": [
+        {
+          "Key": "Project",
+          "Value": "libraflow"
+        },
+        {
+          "Key": "Environment",
+          "Value": "prod"
+        },
+        {
+          "Key": "Owner",
+          "Value": "trainee-30260"
+        },
+        {
+          "Key": "CostCenter",
+          "Value": "bjit-academy-ysd6-devops-cloud-final-project"
+        },
+        {
+          "Key": "Name",
+          "Value": "trainee-30260-libraflow-alarm-prod-readiness-rabbitmq"
+        }
+      ]
+    },
+    {
+      "name": "trainee-30260-libraflow-alarm-prod-readiness-user-service",
+      "state": "OK",
+      "metric": "LibraFlow/Host/ReadinessSuccess",
+      "dimensions": {
+        "InstanceId": "i-0f1a37f32f9de0575",
+        "Service": "user-service"
+      },
+      "period_seconds": 60,
+      "threshold": 1.0,
+      "breaches": 3,
+      "periods": 5,
+      "missing": "breaching",
+      "calculation_in_service_hours": "1 - FILL(raw, 1)",
+      "tags": [
+        {
+          "Key": "Project",
+          "Value": "libraflow"
+        },
+        {
+          "Key": "Environment",
+          "Value": "prod"
+        },
+        {
+          "Key": "Owner",
+          "Value": "trainee-30260"
+        },
+        {
+          "Key": "CostCenter",
+          "Value": "bjit-academy-ysd6-devops-cloud-final-project"
+        },
+        {
+          "Key": "Name",
+          "Value": "trainee-30260-libraflow-alarm-prod-readiness-user-service"
+        }
+      ]
+    },
+    {
+      "name": "trainee-30260-libraflow-alarm-prod-workload-replicas",
+      "state": "OK",
+      "metric": "LibraFlow/Host/WorkloadsReady",
+      "dimensions": {
+        "InstanceId": "i-0f1a37f32f9de0575"
+      },
+      "period_seconds": 60,
+      "threshold": 1.0,
+      "breaches": 3,
+      "periods": 5,
+      "missing": "breaching",
+      "calculation_in_service_hours": "1 - FILL(raw, 1)",
+      "tags": [
+        {
+          "Key": "Project",
+          "Value": "libraflow"
+        },
+        {
+          "Key": "Environment",
+          "Value": "prod"
+        },
+        {
+          "Key": "Owner",
+          "Value": "trainee-30260"
+        },
+        {
+          "Key": "CostCenter",
+          "Value": "bjit-academy-ysd6-devops-cloud-final-project"
+        },
+        {
+          "Key": "Name",
+          "Value": "trainee-30260-libraflow-alarm-prod-workload-replicas"
+        }
+      ]
+    }
+  ],
+  "read_only_replays": [
+    {
+      "alarm": "ec2-unavailable",
+      "case": "actual scheduled weekend stop",
+      "start": "2026-12-19T06:00:00Z",
+      "end_exclusive": "2026-12-19T06:10:00Z",
+      "expression": "exact deployed expression",
+      "raw_samples": 0,
+      "alarm_periods": 10,
+      "breaches": 0,
+      "period_timestamps": [
+        "2026-12-19T12:00:00+06:00",
+        "2026-12-19T12:01:00+06:00",
+        "2026-12-19T12:02:00+06:00",
+        "2026-12-19T12:03:00+06:00",
+        "2026-12-19T12:04:00+06:00",
+        "2026-12-19T12:05:00+06:00",
+        "2026-12-19T12:06:00+06:00",
+        "2026-12-19T12:07:00+06:00",
+        "2026-12-19T12:08:00+06:00",
+        "2026-12-19T12:09:00+06:00"
+      ],
+      "calculated_values": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "alarm": "collector-heartbeat",
+      "case": "actual scheduled weekend stop",
+      "start": "2026-12-19T06:00:00Z",
+      "end_exclusive": "2026-12-19T06:10:00Z",
+      "expression": "exact deployed expression",
+      "raw_samples": 0,
+      "alarm_periods": 10,
+      "breaches": 0,
+      "period_timestamps": [
+        "2026-12-19T12:00:00+06:00",
+        "2026-12-19T12:01:00+06:00",
+        "2026-12-19T12:02:00+06:00",
+        "2026-12-19T12:03:00+06:00",
+        "2026-12-19T12:04:00+06:00",
+        "2026-12-19T12:05:00+06:00",
+        "2026-12-19T12:06:00+06:00",
+        "2026-12-19T12:07:00+06:00",
+        "2026-12-19T12:08:00+06:00",
+        "2026-12-19T12:09:00+06:00"
+      ],
+      "calculated_values": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "alarm": "ec2-unavailable",
+      "case": "actual stopped-EC2 datapoints evaluated with the in-hours condition",
+      "start": "2026-12-19T06:00:00Z",
+      "end_exclusive": "2026-12-19T06:10:00Z",
+      "expression": "in-hours calculation read-only replay",
+      "raw_samples": 0,
+      "alarm_periods": 10,
+      "breaches": 10,
+      "period_timestamps": [
+        "2026-12-19T12:00:00+06:00",
+        "2026-12-19T12:01:00+06:00",
+        "2026-12-19T12:02:00+06:00",
+        "2026-12-19T12:03:00+06:00",
+        "2026-12-19T12:04:00+06:00",
+        "2026-12-19T12:05:00+06:00",
+        "2026-12-19T12:06:00+06:00",
+        "2026-12-19T12:07:00+06:00",
+        "2026-12-19T12:08:00+06:00",
+        "2026-12-19T12:09:00+06:00"
+      ],
+      "calculated_values": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "alarm": "collector-heartbeat",
+      "case": "actual pre-installation gap in working hours",
+      "start": "2026-12-21T02:40:00Z",
+      "end_exclusive": "2026-12-21T02:48:00Z",
+      "expression": "exact deployed expression",
+      "raw_samples": 0,
+      "alarm_periods": 8,
+      "breaches": 8,
+      "period_timestamps": [
+        "2026-12-21T08:40:00+06:00",
+        "2026-12-21T08:41:00+06:00",
+        "2026-12-21T08:42:00+06:00",
+        "2026-12-21T08:43:00+06:00",
+        "2026-12-21T08:44:00+06:00",
+        "2026-12-21T08:45:00+06:00",
+        "2026-12-21T08:46:00+06:00",
+        "2026-12-21T08:47:00+06:00"
+      ],
+      "calculated_values": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "alarm": "collector-heartbeat",
+      "case": "ongoing successful publications",
+      "start": "2026-12-21T03:31:00+00:00",
+      "end_exclusive": "2026-12-21T03:39:00+00:00",
+      "expression": "exact deployed expression",
+      "raw_samples": 8,
+      "alarm_periods": 8,
+      "breaches": 0,
+      "period_timestamps": [
+        "2026-12-21T09:31:00+06:00",
+        "2026-12-21T09:32:00+06:00",
+        "2026-12-21T09:33:00+06:00",
+        "2026-12-21T09:34:00+06:00",
+        "2026-12-21T09:35:00+06:00",
+        "2026-12-21T09:36:00+06:00",
+        "2026-12-21T09:37:00+06:00",
+        "2026-12-21T09:38:00+06:00"
+      ],
+      "calculated_values": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "alarm": "ec2-unavailable",
+      "case": "scheduled Monday startup, including startup allowance",
+      "start": "2026-12-21T01:41:00Z",
+      "end_exclusive": "2026-12-21T02:05:00Z",
+      "expression": "exact deployed expression",
+      "raw_samples": 14,
+      "alarm_periods": 24,
+      "breaches": 1,
+      "period_timestamps": [
+        "2026-12-21T07:41:00+06:00",
+        "2026-12-21T07:42:00+06:00",
+        "2026-12-21T07:43:00+06:00",
+        "2026-12-21T07:44:00+06:00",
+        "2026-12-21T07:45:00+06:00",
+        "2026-12-21T07:46:00+06:00",
+        "2026-12-21T07:47:00+06:00",
+        "2026-12-21T07:48:00+06:00",
+        "2026-12-21T07:49:00+06:00",
+        "2026-12-21T07:50:00+06:00",
+        "2026-12-21T07:51:00+06:00",
+        "2026-12-21T07:52:00+06:00",
+        "2026-12-21T07:53:00+06:00",
+        "2026-12-21T07:54:00+06:00",
+        "2026-12-21T07:55:00+06:00",
+        "2026-12-21T07:56:00+06:00",
+        "2026-12-21T07:57:00+06:00",
+        "2026-12-21T07:58:00+06:00",
+        "2026-12-21T07:59:00+06:00",
+        "2026-12-21T08:00:00+06:00",
+        "2026-12-21T08:01:00+06:00",
+        "2026-12-21T08:02:00+06:00",
+        "2026-12-21T08:03:00+06:00",
+        "2026-12-21T08:04:00+06:00"
+      ],
+      "calculated_values": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    }
+  ],
+  "next_scheduled_start": {
+    "when": "2026-12-22T07:45:00+06:00",
+    "post_install_boot_verification": "pending"
+  }
+}

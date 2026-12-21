@@ -1,6 +1,12 @@
 # LibraFlow — Master Project Context
 
-Last updated 2026-12-15 | Story #660738 | Task #660739
+Last updated 2026-12-21 | Task #660744
+
+## Checkpoint 3 monitoring correction | December 21 | #660744
+
+The PROD minute collector began publishing AWS metrics at 09:05 Dhaka from the existing EC2 node. Terraform added fifteen calendar-gated readiness, status and heartbeat alarms and extended the confirmed SNS topic policy. The node-local checks cover all five app HTTP readiness routes, office ingress response, K3s and the required Deployment and StatefulSet replicas. AWS evaluates EC2 status and heartbeat loss with the workstation monitoring tunnel disconnected. The authorized Notification failure entered ALARM at 09:19:47, the service returned HTTP 200 at 09:21:37, and the alarm entered OK at 09:25:47. The owner confirmed both Gmail messages. The service schedule is 07:45–00:00 Dhaka on enabled working dates. The SLO is at least 99% per-service readiness and p95 below 500 ms. The 07:45–09:23 AWS measurement preserves 80 missing opening minutes and six Notification failures. December 17 and 18 Prometheus history is incomplete. [Evidence](../evidence/checkpoint-03/corrections/monitoring/README.md) · [ADR 0027](adr/0027-prod-readiness-cloudwatch.md)
+
+The follow-up audited all 17 live alarms, confirmed their exact metrics, tags and SNS actions, and verified that the real weekend EC2 stop was suppressed. An in-hours replay of the missing EC2 stream and the deployed heartbeat expression over an actual working-hours telemetry gap confirmed the separate outage detection paths. The 07:45–09:39 Dhaka window recorded 34 of 114 expected slots per app. Observed availability was 100% for four apps and 82.35% for Notification after the six controlled failures. Measurement coverage was 29.82% for every app, and conservative availability was 29.82% for four apps and 24.56% for Notification. The live collector remained active. The operator helper now polls one alarm state and immediately invokes the prepared recovery command on ALARM or reaches its absolute deadline. Offline tests also verified recovery on invalid state or an AWS timeout. The December 22 07:45 scheduled boot check remains pending. [Alarm audit and SLI](../evidence/checkpoint-03/corrections/monitoring/coverage.md)
 
 ## Redmine-to-Git synchronization | December 18
 

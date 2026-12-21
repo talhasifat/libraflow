@@ -1,0 +1,64 @@
+{
+    "observed_utc":  "2026-12-21T03:33:51.8981643+00:00",
+    "issues":  [
+                   {
+                       "id":  660737,
+                       "status":  "Resolved",
+                       "journal":  1739808
+                   },
+                   {
+                       "id":  660744,
+                       "status":  "Resolved",
+                       "journal":  1739807
+                   },
+                   {
+                       "id":  660747,
+                       "status":  "In Progress",
+                       "journal":  1739809
+                   }
+               ],
+    "wiki":  {
+                 "updated_on":  "2026-12-21T03:33:51Z",
+                 "title":  "Week_3",
+                 "link":  "https://redmine.bjitgroup.com/projects/ysd_b6_devops_final_project_trainee_30260/wiki/Week_3",
+                 "version":  8
+             },
+    "attachments":  [
+                        {
+                            "id":  230426,
+                            "name":  "cp3-monitoring-correction.md",
+                            "sha256":  "a0cf04e72ee5ed61ec4554622dca980d7739a8c4046335a7235261a7322f081f",
+                            "link":  "https://redmine.bjitgroup.com/attachments/download/230426/cp3-monitoring-correction.md"
+                        },
+                        {
+                            "id":  230427,
+                            "name":  "cp3-notification-failure-and-recovery.json",
+                            "sha256":  "d93aea88c628d833ffd052a6214eeb4117cb22e902e8d5acad6d625487708727",
+                            "link":  "https://redmine.bjitgroup.com/attachments/download/230427/cp3-notification-failure-and-recovery.json"
+                        },
+                        {
+                            "id":  230428,
+                            "name":  "cp3-cloudwatch-notification-history.json",
+                            "sha256":  "de0d7acb8746c4c88d70c0d7d06aa592d9630cbc0c22006849248e49585da9d1",
+                            "link":  "https://redmine.bjitgroup.com/attachments/download/230428/cp3-cloudwatch-notification-history.json"
+                        },
+                        {
+                            "id":  230429,
+                            "name":  "cp3-cloudwatch-partial-sli.json",
+                            "sha256":  "49438893f9fb0c37e679d54275562e01a123c223fe98586c673855d5c4caa249",
+                            "link":  "https://redmine.bjitgroup.com/attachments/download/230429/cp3-cloudwatch-partial-sli.json"
+                        },
+                        {
+                            "id":  230430,
+                            "name":  "cp3-prometheus-history-summary.json",
+                            "sha256":  "58e0551f36288846e21b2c3c91d68411c255eb6008f734441c5e1784bdbcadc4",
+                            "link":  "https://redmine.bjitgroup.com/attachments/download/230430/cp3-prometheus-history-summary.json"
+                        },
+                        {
+                            "id":  230431,
+                            "name":  "cp3-cloudwatch-gap-and-calendar-verification.json",
+                            "sha256":  "a8782bf6cc380e92a067e387df23edfa0ef709ebfc16d799ea5de6ed1bc6eafb",
+                            "link":  "https://redmine.bjitgroup.com/attachments/download/230431/cp3-cloudwatch-gap-and-calendar-verification.json"
+                        }
+                    ]
+}

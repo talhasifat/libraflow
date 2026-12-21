@@ -1,0 +1,90 @@
+{
+    "observed_utc":  "2026-12-21T03:25:53.5960790+00:00",
+    "alarms":  [
+                   {
+                       "Name":  "trainee-30260-libraflow-alarm-prod-collector-heartbeat",
+                       "State":  "OK",
+                       "Updated":  "2026-12-21T09:11:11.777000+06:00"
+                   },
+                   {
+                       "Name":  "trainee-30260-libraflow-alarm-prod-ec2-instance",
+                       "State":  "OK",
+                       "Updated":  "2026-12-21T09:11:45.080000+06:00"
+                   },
+                   {
+                       "Name":  "trainee-30260-libraflow-alarm-prod-ec2-system",
+                       "State":  "OK",
+                       "Updated":  "2026-12-21T09:11:06.846000+06:00"
+                   },
+                   {
+                       "Name":  "trainee-30260-libraflow-alarm-prod-ec2-unavailable",
+                       "State":  "OK",
+                       "Updated":  "2026-12-21T09:11:31.486000+06:00"
+                   },
+                   {
+                       "Name":  "trainee-30260-libraflow-alarm-prod-high-cpu",
+                       "State":  "OK",
+                       "Updated":  "2026-12-21T07:46:03.551000+06:00"
+                   },
+                   {
+                       "Name":  "trainee-30260-libraflow-alarm-prod-high-memory",
+                       "State":  "OK",
+                       "Updated":  "2026-12-21T07:46:56.962000+06:00"
+                   },
+                   {
+                       "Name":  "trainee-30260-libraflow-alarm-prod-ingress-http",
+                       "State":  "OK",
+                       "Updated":  "2026-12-21T09:11:57.906000+06:00"
+                   },
+                   {
+                       "Name":  "trainee-30260-libraflow-alarm-prod-k3s-api",
+                       "State":  "OK",
+                       "Updated":  "2026-12-21T09:11:24.663000+06:00"
+                   },
+                   {
+                       "Name":  "trainee-30260-libraflow-alarm-prod-readiness-book-service",
+                       "State":  "OK",
+                       "Updated":  "2026-12-21T09:10:44.983000+06:00"
+                   },
+                   {
+                       "Name":  "trainee-30260-libraflow-alarm-prod-readiness-frontend",
+                       "State":  "OK",
+                       "Updated":  "2026-12-21T09:11:13.015000+06:00"
+                   },
+                   {
+                       "Name":  "trainee-30260-libraflow-alarm-prod-readiness-loan-service",
+                       "State":  "OK",
+                       "Updated":  "2026-12-21T09:11:14.484000+06:00"
+                   },
+                   {
+                       "Name":  "trainee-30260-libraflow-alarm-prod-readiness-mongodb",
+                       "State":  "OK",
+                       "Updated":  "2026-12-21T09:11:04.242000+06:00"
+                   },
+                   {
+                       "Name":  "trainee-30260-libraflow-alarm-prod-readiness-notification-service",
+                       "State":  "OK",
+                       "Updated":  "2026-12-21T09:25:47.011000+06:00"
+                   },
+                   {
+                       "Name":  "trainee-30260-libraflow-alarm-prod-readiness-postgres",
+                       "State":  "OK",
+                       "Updated":  "2026-12-21T09:11:30.344000+06:00"
+                   },
+                   {
+                       "Name":  "trainee-30260-libraflow-alarm-prod-readiness-rabbitmq",
+                       "State":  "OK",
+                       "Updated":  "2026-12-21T09:11:14.039000+06:00"
+                   },
+                   {
+                       "Name":  "trainee-30260-libraflow-alarm-prod-readiness-user-service",
+                       "State":  "OK",
+                       "Updated":  "2026-12-21T09:11:30.464000+06:00"
+                   },
+                   {
+                       "Name":  "trainee-30260-libraflow-alarm-prod-workload-replicas",
+                       "State":  "OK",
+                       "Updated":  "2026-12-21T09:25:09.306000+06:00"
+                   }
+               ]
+}
