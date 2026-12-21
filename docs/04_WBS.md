@@ -73,7 +73,7 @@ This WBS is the summary of [the full monthly Redmine plan](08_Redmine_Monthly_Pl
 
 | Date | Story / task key | Task | Est. h |
 |---|---|---|---:|
-| Dec 21 | W4-S1-T01 | Automate database backups and check integrity | 4 |
+| Dec 21 | W4-S1 / [#660752](https://redmine.bjitgroup.com/issues/660752) | Restore database backups and verify library consistency | 3 |
 | Dec 21 | W4-S2-T01 | Automate the daily loan export and Databricks processing | 4 |
 | Dec 22 | W4-S1-T02 | Restore backups and measure failure recovery | 4 |
 | Dec 22 | W4-S2-T02 | Validate and publish daily loan metrics | 4 |

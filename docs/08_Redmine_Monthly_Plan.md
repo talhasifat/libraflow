@@ -365,13 +365,11 @@ Parent: W3-S4 | Estimate: 4 h | Priority: Normal | Status: New (planned).
 
 ### Day 14 — Monday, 21 December 2026 (8 h)
 
-**W4-S1-T01 — Automate database backups and check integrity**
+**[#660752](https://redmine.bjitgroup.com/issues/660752) — Restore database backups and verify library consistency**
 
-Parent: W4-S1 | Estimate: 4 h | Priority: Normal | Status: New (planned).
+Parent #660751 · Dec 21 · Estimate 3 h · MH06.
 
-- **Goal:** Keep recoverable copies outside the node.
-- **Approach:** Define consistent PostgreSQL/MongoDB backups, broker recovery scope, private S3 and backup schedule.
-- **Done when:** Backup timestamps, checksums and protected storage; no production data loss.
+Verify the latest sealed backup in isolated stores. Compare library records and relationships, measure restore time and assess the recovery point. Existing backup automation is tracked separately in [#660748](https://redmine.bjitgroup.com/issues/660748).
 
 **W4-S2-T01 — Automate the daily loan export and Databricks processing**
 
