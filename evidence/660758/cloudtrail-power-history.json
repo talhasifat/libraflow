@@ -1,0 +1,179 @@
+{
+  "observed_utc": "2026-12-22T05:44:12.644689+00:00",
+  "region": "us-east-2",
+  "instance": "i-0f1a37f32f9de0575",
+  "lookup_start": "2026-12-09T00:00:00+06:00",
+  "timezone": "Asia/Dhaka",
+  "events": [
+    {
+      "local": "2026-12-09T11:04:34+06:00",
+      "event": "RunInstances",
+      "event_id": "f9b0a848-f565-447d-b45b-3ffb5f4bd64c",
+      "actor_type": "IAMUser",
+      "scheduler_role": false,
+      "previous": null,
+      "current": null,
+      "error": null
+    },
+    {
+      "local": "2026-12-10T00:00:01+06:00",
+      "event": "StopInstances",
+      "event_id": "2db25eed-d3ab-4686-9d95-86436e4b8b59",
+      "actor_type": "AssumedRole",
+      "scheduler_role": true,
+      "previous": "running",
+      "current": "stopping",
+      "error": null
+    },
+    {
+      "local": "2026-12-10T07:45:27+06:00",
+      "event": "StartInstances",
+      "event_id": "87ac3a60-5d43-4d29-b539-b8a537fe1a5c",
+      "actor_type": "AssumedRole",
+      "scheduler_role": true,
+      "previous": "stopped",
+      "current": "pending",
+      "error": null
+    },
+    {
+      "local": "2026-12-11T00:00:21+06:00",
+      "event": "StopInstances",
+      "event_id": "4d6168cb-3b6c-4f1a-a5a0-3d86fe6c99c8",
+      "actor_type": "AssumedRole",
+      "scheduler_role": true,
+      "previous": "running",
+      "current": "stopping",
+      "error": null
+    },
+    {
+      "local": "2026-12-11T07:45:17+06:00",
+      "event": "StartInstances",
+      "event_id": "b905f6a0-d0e5-4604-bc7d-87197d2bacfb",
+      "actor_type": "AssumedRole",
+      "scheduler_role": true,
+      "previous": "stopped",
+      "current": "pending",
+      "error": null
+    },
+    {
+      "local": "2026-12-12T00:00:25+06:00",
+      "event": "StopInstances",
+      "event_id": "96c54bd2-3dc9-42b0-91fd-6933b25a1455",
+      "actor_type": "AssumedRole",
+      "scheduler_role": true,
+      "previous": "running",
+      "current": "stopping",
+      "error": null
+    },
+    {
+      "local": "2026-12-14T07:45:17+06:00",
+      "event": "StartInstances",
+      "event_id": "ac7f2407-1efb-44e0-95c7-5e4c1a719795",
+      "actor_type": "AssumedRole",
+      "scheduler_role": true,
+      "previous": "stopped",
+      "current": "pending",
+      "error": null
+    },
+    {
+      "local": "2026-12-15T00:00:40+06:00",
+      "event": "StopInstances",
+      "event_id": "d575037e-3703-43aa-81d0-84570cc63279",
+      "actor_type": "AssumedRole",
+      "scheduler_role": true,
+      "previous": "running",
+      "current": "stopping",
+      "error": null
+    },
+    {
+      "local": "2026-12-15T07:45:43+06:00",
+      "event": "StartInstances",
+      "event_id": "c7f0065d-870d-44ef-8cfc-cfcaae10f541",
+      "actor_type": "AssumedRole",
+      "scheduler_role": true,
+      "previous": "stopped",
+      "current": "pending",
+      "error": null
+    },
+    {
+      "local": "2026-12-16T00:00:10+06:00",
+      "event": "StopInstances",
+      "event_id": "0c6fdfd6-55e9-4265-94ae-9c3950dd8688",
+      "actor_type": "AssumedRole",
+      "scheduler_role": true,
+      "previous": "running",
+      "current": "stopping",
+      "error": null
+    },
+    {
+      "local": "2026-12-17T07:45:25+06:00",
+      "event": "StartInstances",
+      "event_id": "a53eaf38-d751-439e-8d76-4983df3b0e7f",
+      "actor_type": "AssumedRole",
+      "scheduler_role": true,
+      "previous": "stopped",
+      "current": "pending",
+      "error": null
+    },
+    {
+      "local": "2026-12-18T00:00:44+06:00",
+      "event": "StopInstances",
+      "event_id": "c3039e5f-062e-4b8d-8253-a56b9a941516",
+      "actor_type": "AssumedRole",
+      "scheduler_role": true,
+      "previous": "running",
+      "current": "stopping",
+      "error": null
+    },
+    {
+      "local": "2026-12-18T07:45:30+06:00",
+      "event": "StartInstances",
+      "event_id": "225f78f2-7f55-49f8-b3cd-629290a6074e",
+      "actor_type": "AssumedRole",
+      "scheduler_role": true,
+      "previous": "stopped",
+      "current": "pending",
+      "error": null
+    },
+    {
+      "local": "2026-12-19T00:00:10+06:00",
+      "event": "StopInstances",
+      "event_id": "6df8c67d-76bf-4336-8ac2-4dce13328246",
+      "actor_type": "AssumedRole",
+      "scheduler_role": true,
+      "previous": "running",
+      "current": "stopping",
+      "error": null
+    },
+    {
+      "local": "2026-12-21T07:45:14+06:00",
+      "event": "StartInstances",
+      "event_id": "b29e5be5-cf21-4c70-9dde-ac16dee56193",
+      "actor_type": "AssumedRole",
+      "scheduler_role": true,
+      "previous": "stopped",
+      "current": "pending",
+      "error": null
+    },
+    {
+      "local": "2026-12-22T00:00:32+06:00",
+      "event": "StopInstances",
+      "event_id": "2bd8395b-f074-485f-9138-b5d6c905689c",
+      "actor_type": "AssumedRole",
+      "scheduler_role": true,
+      "previous": "running",
+      "current": "stopping",
+      "error": null
+    },
+    {
+      "local": "2026-12-22T07:45:12+06:00",
+      "event": "StartInstances",
+      "event_id": "fb74a291-a979-4e53-8de6-cbf3e6161094",
+      "actor_type": "AssumedRole",
+      "scheduler_role": true,
+      "previous": "stopped",
+      "current": "pending",
+      "error": null
+    }
+  ]
+}

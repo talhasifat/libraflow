@@ -1,0 +1,579 @@
+{
+  "observed_utc": "2026-12-22T05:44:12.644689+00:00",
+  "region": "us-east-2",
+  "metric": "UnblendedCost",
+  "allocation_usd": 10,
+  "owner": {
+    "filter": {
+      "Tags": {
+        "Key": "Owner",
+        "Values": [
+          "trainee-30260"
+        ]
+      }
+    },
+    "start_utc": "2026-12-01",
+    "end_exclusive_utc": "2026-12-23",
+    "daily": {
+      "2026-12-01": {
+        "estimated": true,
+        "usd": "0"
+      },
+      "2026-12-02": {
+        "estimated": true,
+        "usd": "0"
+      },
+      "2026-12-03": {
+        "estimated": true,
+        "usd": "0"
+      },
+      "2026-12-04": {
+        "estimated": true,
+        "usd": "0"
+      },
+      "2026-12-05": {
+        "estimated": true,
+        "usd": "0"
+      },
+      "2026-12-06": {
+        "estimated": true,
+        "usd": "0"
+      },
+      "2026-12-07": {
+        "estimated": true,
+        "usd": "0.000068"
+      },
+      "2026-12-08": {
+        "estimated": true,
+        "usd": "0.0002612004"
+      },
+      "2026-12-09": {
+        "estimated": true,
+        "usd": "0.6131961108"
+      },
+      "2026-12-10": {
+        "estimated": true,
+        "usd": "0.7709753589"
+      },
+      "2026-12-11": {
+        "estimated": true,
+        "usd": "0.7713257639"
+      },
+      "2026-12-12": {
+        "estimated": true,
+        "usd": "0.0786331995"
+      },
+      "2026-12-13": {
+        "estimated": true,
+        "usd": "0.0786295947"
+      },
+      "2026-12-14": {
+        "estimated": true,
+        "usd": "0.7712021807"
+      },
+      "2026-12-15": {
+        "estimated": true,
+        "usd": "0.7711806128"
+      },
+      "2026-12-16": {
+        "estimated": true,
+        "usd": "0.0793657303"
+      },
+      "2026-12-17": {
+        "estimated": true,
+        "usd": "0.7720088592"
+      },
+      "2026-12-18": {
+        "estimated": true,
+        "usd": "0.7717393721"
+      },
+      "2026-12-19": {
+        "estimated": true,
+        "usd": "0.0797070057"
+      },
+      "2026-12-20": {
+        "estimated": true,
+        "usd": "0.0797070054"
+      },
+      "2026-12-21": {
+        "estimated": true,
+        "usd": "0.7492227810"
+      },
+      "2026-12-22": {
+        "estimated": true,
+        "usd": "0"
+      }
+    },
+    "service_usage": {
+      "Amazon Simple Storage Service / Global-Bucket-Hrs-FreeTier": {
+        "usd": "0",
+        "usage": "0.0497311792",
+        "unit": "Bucket-Mo"
+      },
+      "Amazon Simple Storage Service / USE2-DataTransfer-In-Bytes": {
+        "usd": "0",
+        "usage": "0.0018945631",
+        "unit": "GB"
+      },
+      "Amazon Simple Storage Service / USE2-DataTransfer-Out-Bytes": {
+        "usd": "0",
+        "usage": "0.0096716132",
+        "unit": "GB"
+      },
+      "Amazon Simple Storage Service / USE2-Requests-Tier1": {
+        "usd": "0.001365",
+        "usage": "273",
+        "unit": "Requests"
+      },
+      "Amazon Simple Storage Service / USE2-Requests-Tier2": {
+        "usd": "0.0003320",
+        "usage": "830",
+        "unit": "Requests"
+      },
+      "Amazon Simple Storage Service / USE2-TimedStorage-ByteHrs": {
+        "usd": "0.0000123785",
+        "usage": "0.0005382057",
+        "unit": "GB-Month"
+      },
+      "Amazon EC2 Container Registry (ECR) / USE2-TimedStorage-ByteHrs": {
+        "usd": "0.0211217818",
+        "usage": "0.2112178536",
+        "unit": "GB-Month"
+      },
+      "EC2 - Other / USE2-DataTransfer-Regional-Bytes": {
+        "usd": "0.0000244055",
+        "usage": "0.0034215532",
+        "unit": "GB"
+      },
+      "EC2 - Other / USE2-EBS:VolumeUsage.gp3": {
+        "usd": "0.9677419210",
+        "usage": "12.0967739916",
+        "unit": "GB-Month"
+      },
+      "EC2 - Other / USE2-EU-AWS-In-Bytes": {
+        "usd": "0",
+        "usage": "0.0001081890",
+        "unit": "GB"
+      },
+      "EC2 - Other / USE2-EU-AWS-Out-Bytes": {
+        "usd": "4.026E-7",
+        "usage": "0.0000201135",
+        "unit": "GB"
+      },
+      "EC2 - Other / USE2-EUW3-AWS-In-Bytes": {
+        "usd": "0",
+        "usage": "0.0000501910",
+        "unit": "GB"
+      },
+      "EC2 - Other / USE2-EUW3-AWS-Out-Bytes": {
+        "usd": "4.640E-7",
+        "usage": "0.0000232084",
+        "unit": "GB"
+      },
+      "EC2 - Other / USE2-USE1-AWS-In-Bytes": {
+        "usd": "0",
+        "usage": "0.00050958",
+        "unit": "GB"
+      },
+      "EC2 - Other / USE2-USE1-AWS-Out-Bytes": {
+        "usd": "0.0000046551",
+        "usage": "0.00046551",
+        "unit": "GB"
+      },
+      "Amazon Elastic Compute Cloud - Compute / USE2-BoxUsage:t3a.medium": {
+        "usd": "4.7627502264",
+        "usage": "126.668889",
+        "unit": "Hrs"
+      },
+      "Amazon Elastic Compute Cloud - Compute / USE2-CloudFront-In-Bytes": {
+        "usd": "0",
+        "usage": "0.8554997457",
+        "unit": "GB"
+      },
+      "Amazon Elastic Compute Cloud - Compute / USE2-CloudFront-Out-Bytes": {
+        "usd": "0",
+        "usage": "0.0010004427",
+        "unit": "GB"
+      },
+      "Amazon Elastic Compute Cloud - Compute / USE2-DataTransfer-In-Bytes": {
+        "usd": "0",
+        "usage": "0.3584608662",
+        "unit": "GB"
+      },
+      "Amazon Elastic Compute Cloud - Compute / USE2-DataTransfer-Out-Bytes": {
+        "usd": "0",
+        "usage": "0.0098892102",
+        "unit": "GB"
+      },
+      "Amazon Virtual Private Cloud / USE2-PublicIPv4:InUseAddress": {
+        "usd": "0.633795845",
+        "usage": "126.759169",
+        "unit": "Hrs"
+      },
+      "Amazon Simple Storage Service / USE2-Requests-Annotation-Tier1": {
+        "usd": "0.000005",
+        "usage": "1",
+        "unit": "Requests"
+      },
+      "Amazon EC2 Container Registry (ECR) / USE2-DataTransfer-Out-Bytes": {
+        "usd": "0",
+        "usage": "0.6567054495",
+        "unit": "GB"
+      },
+      "Amazon Elastic Compute Cloud - Compute / USE2-USE1-AWS-In-Bytes": {
+        "usd": "0",
+        "usage": "0.0000134967",
+        "unit": "GB"
+      },
+      "Amazon Elastic Compute Cloud - Compute / USE2-USE1-AWS-Out-Bytes": {
+        "usd": "2.87E-8",
+        "usage": "0.00000287",
+        "unit": "GB"
+      },
+      "Amazon Simple Notification Service / USE2-DataTransfer-In-Bytes": {
+        "usd": "0",
+        "usage": "0.0001245309",
+        "unit": "GB"
+      },
+      "Amazon Simple Notification Service / USE2-DataTransfer-Out-Bytes": {
+        "usd": "0",
+        "usage": "0.0000922850",
+        "unit": "GB"
+      },
+      "Amazon Simple Notification Service / USE2-DeliveryAttempts-SMTP": {
+        "usd": "0",
+        "usage": "28",
+        "unit": "Notifications"
+      },
+      "Amazon Simple Notification Service / USE2-Requests-Tier1": {
+        "usd": "0",
+        "usage": "75",
+        "unit": "Requests"
+      },
+      "AmazonCloudWatch / USE2-DataProcessing-Bytes": {
+        "usd": "0",
+        "usage": "0.0817094481",
+        "unit": "GB"
+      },
+      "AmazonCloudWatch / USE2-TimedStorage-ByteHrs": {
+        "usd": "0.0000686668",
+        "usage": "0.0022888914",
+        "unit": "GB-Month"
+      }
+    },
+    "services_through_dec21": {
+      "Amazon Simple Storage Service": "0.0017143785",
+      "Amazon EC2 Container Registry (ECR)": "0.0211217818",
+      "EC2 - Other": "0.9677718482",
+      "Amazon Elastic Compute Cloud - Compute": "4.7627502551",
+      "Amazon Virtual Private Cloud": "0.633795845",
+      "Amazon Simple Notification Service": "0",
+      "AmazonCloudWatch": "0.0000686668"
+    },
+    "through_dec21": "6.3872227754",
+    "services_including_partial_dec22": {
+      "Amazon Simple Storage Service": "0.0017143785",
+      "Amazon EC2 Container Registry (ECR)": "0.0211217818",
+      "EC2 - Other": "0.9677718482",
+      "Amazon Elastic Compute Cloud - Compute": "4.7627502551",
+      "Amazon Virtual Private Cloud": "0.633795845",
+      "Amazon Simple Notification Service": "0",
+      "AmazonCloudWatch": "0.0000686668"
+    },
+    "including_partial_dec22": "6.3872227754"
+  },
+  "owner_and_project": {
+    "filter": {
+      "And": [
+        {
+          "Tags": {
+            "Key": "Owner",
+            "Values": [
+              "trainee-30260"
+            ]
+          }
+        },
+        {
+          "Tags": {
+            "Key": "Project",
+            "Values": [
+              "libraflow"
+            ]
+          }
+        }
+      ]
+    },
+    "start_utc": "2026-12-01",
+    "end_exclusive_utc": "2026-12-23",
+    "daily": {
+      "2026-12-01": {
+        "estimated": true,
+        "usd": "0"
+      },
+      "2026-12-02": {
+        "estimated": true,
+        "usd": "0"
+      },
+      "2026-12-03": {
+        "estimated": true,
+        "usd": "0"
+      },
+      "2026-12-04": {
+        "estimated": true,
+        "usd": "0"
+      },
+      "2026-12-05": {
+        "estimated": true,
+        "usd": "0"
+      },
+      "2026-12-06": {
+        "estimated": true,
+        "usd": "0"
+      },
+      "2026-12-07": {
+        "estimated": true,
+        "usd": "0.000068"
+      },
+      "2026-12-08": {
+        "estimated": true,
+        "usd": "0.0002612004"
+      },
+      "2026-12-09": {
+        "estimated": true,
+        "usd": "0.6131961108"
+      },
+      "2026-12-10": {
+        "estimated": true,
+        "usd": "0.7709753589"
+      },
+      "2026-12-11": {
+        "estimated": true,
+        "usd": "0.7713257639"
+      },
+      "2026-12-12": {
+        "estimated": true,
+        "usd": "0.0786331995"
+      },
+      "2026-12-13": {
+        "estimated": true,
+        "usd": "0.0786295947"
+      },
+      "2026-12-14": {
+        "estimated": true,
+        "usd": "0.7712021807"
+      },
+      "2026-12-15": {
+        "estimated": true,
+        "usd": "0.7711806128"
+      },
+      "2026-12-16": {
+        "estimated": true,
+        "usd": "0.0793657303"
+      },
+      "2026-12-17": {
+        "estimated": true,
+        "usd": "0.7720088592"
+      },
+      "2026-12-18": {
+        "estimated": true,
+        "usd": "0.7717393721"
+      },
+      "2026-12-19": {
+        "estimated": true,
+        "usd": "0.0797070057"
+      },
+      "2026-12-20": {
+        "estimated": true,
+        "usd": "0.0797070054"
+      },
+      "2026-12-21": {
+        "estimated": true,
+        "usd": "0.7492227810"
+      },
+      "2026-12-22": {
+        "estimated": true,
+        "usd": "0"
+      }
+    },
+    "service_usage": {
+      "Amazon Simple Storage Service / Global-Bucket-Hrs-FreeTier": {
+        "usd": "0",
+        "usage": "0.0497311792",
+        "unit": "Bucket-Mo"
+      },
+      "Amazon Simple Storage Service / USE2-DataTransfer-In-Bytes": {
+        "usd": "0",
+        "usage": "0.0018945631",
+        "unit": "GB"
+      },
+      "Amazon Simple Storage Service / USE2-DataTransfer-Out-Bytes": {
+        "usd": "0",
+        "usage": "0.0096716132",
+        "unit": "GB"
+      },
+      "Amazon Simple Storage Service / USE2-Requests-Tier1": {
+        "usd": "0.001365",
+        "usage": "273",
+        "unit": "Requests"
+      },
+      "Amazon Simple Storage Service / USE2-Requests-Tier2": {
+        "usd": "0.0003320",
+        "usage": "830",
+        "unit": "Requests"
+      },
+      "Amazon Simple Storage Service / USE2-TimedStorage-ByteHrs": {
+        "usd": "0.0000123785",
+        "usage": "0.0005382057",
+        "unit": "GB-Month"
+      },
+      "Amazon EC2 Container Registry (ECR) / USE2-TimedStorage-ByteHrs": {
+        "usd": "0.0211217818",
+        "usage": "0.2112178536",
+        "unit": "GB-Month"
+      },
+      "EC2 - Other / USE2-DataTransfer-Regional-Bytes": {
+        "usd": "0.0000244055",
+        "usage": "0.0034215532",
+        "unit": "GB"
+      },
+      "EC2 - Other / USE2-EBS:VolumeUsage.gp3": {
+        "usd": "0.9677419210",
+        "usage": "12.0967739916",
+        "unit": "GB-Month"
+      },
+      "EC2 - Other / USE2-EU-AWS-In-Bytes": {
+        "usd": "0",
+        "usage": "0.0001081890",
+        "unit": "GB"
+      },
+      "EC2 - Other / USE2-EU-AWS-Out-Bytes": {
+        "usd": "4.026E-7",
+        "usage": "0.0000201135",
+        "unit": "GB"
+      },
+      "EC2 - Other / USE2-EUW3-AWS-In-Bytes": {
+        "usd": "0",
+        "usage": "0.0000501910",
+        "unit": "GB"
+      },
+      "EC2 - Other / USE2-EUW3-AWS-Out-Bytes": {
+        "usd": "4.640E-7",
+        "usage": "0.0000232084",
+        "unit": "GB"
+      },
+      "EC2 - Other / USE2-USE1-AWS-In-Bytes": {
+        "usd": "0",
+        "usage": "0.00050958",
+        "unit": "GB"
+      },
+      "EC2 - Other / USE2-USE1-AWS-Out-Bytes": {
+        "usd": "0.0000046551",
+        "usage": "0.00046551",
+        "unit": "GB"
+      },
+      "Amazon Elastic Compute Cloud - Compute / USE2-BoxUsage:t3a.medium": {
+        "usd": "4.7627502264",
+        "usage": "126.668889",
+        "unit": "Hrs"
+      },
+      "Amazon Elastic Compute Cloud - Compute / USE2-CloudFront-In-Bytes": {
+        "usd": "0",
+        "usage": "0.8554997457",
+        "unit": "GB"
+      },
+      "Amazon Elastic Compute Cloud - Compute / USE2-CloudFront-Out-Bytes": {
+        "usd": "0",
+        "usage": "0.0010004427",
+        "unit": "GB"
+      },
+      "Amazon Elastic Compute Cloud - Compute / USE2-DataTransfer-In-Bytes": {
+        "usd": "0",
+        "usage": "0.3584608662",
+        "unit": "GB"
+      },
+      "Amazon Elastic Compute Cloud - Compute / USE2-DataTransfer-Out-Bytes": {
+        "usd": "0",
+        "usage": "0.0098892102",
+        "unit": "GB"
+      },
+      "Amazon Virtual Private Cloud / USE2-PublicIPv4:InUseAddress": {
+        "usd": "0.633795845",
+        "usage": "126.759169",
+        "unit": "Hrs"
+      },
+      "Amazon Simple Storage Service / USE2-Requests-Annotation-Tier1": {
+        "usd": "0.000005",
+        "usage": "1",
+        "unit": "Requests"
+      },
+      "Amazon EC2 Container Registry (ECR) / USE2-DataTransfer-Out-Bytes": {
+        "usd": "0",
+        "usage": "0.6567054495",
+        "unit": "GB"
+      },
+      "Amazon Elastic Compute Cloud - Compute / USE2-USE1-AWS-In-Bytes": {
+        "usd": "0",
+        "usage": "0.0000134967",
+        "unit": "GB"
+      },
+      "Amazon Elastic Compute Cloud - Compute / USE2-USE1-AWS-Out-Bytes": {
+        "usd": "2.87E-8",
+        "usage": "0.00000287",
+        "unit": "GB"
+      },
+      "Amazon Simple Notification Service / USE2-DataTransfer-In-Bytes": {
+        "usd": "0",
+        "usage": "0.0001245309",
+        "unit": "GB"
+      },
+      "Amazon Simple Notification Service / USE2-DataTransfer-Out-Bytes": {
+        "usd": "0",
+        "usage": "0.0000922850",
+        "unit": "GB"
+      },
+      "Amazon Simple Notification Service / USE2-DeliveryAttempts-SMTP": {
+        "usd": "0",
+        "usage": "28",
+        "unit": "Notifications"
+      },
+      "Amazon Simple Notification Service / USE2-Requests-Tier1": {
+        "usd": "0",
+        "usage": "75",
+        "unit": "Requests"
+      },
+      "AmazonCloudWatch / USE2-DataProcessing-Bytes": {
+        "usd": "0",
+        "usage": "0.0817094481",
+        "unit": "GB"
+      },
+      "AmazonCloudWatch / USE2-TimedStorage-ByteHrs": {
+        "usd": "0.0000686668",
+        "usage": "0.0022888914",
+        "unit": "GB-Month"
+      }
+    },
+    "services_through_dec21": {
+      "Amazon Simple Storage Service": "0.0017143785",
+      "Amazon EC2 Container Registry (ECR)": "0.0211217818",
+      "EC2 - Other": "0.9677718482",
+      "Amazon Elastic Compute Cloud - Compute": "4.7627502551",
+      "Amazon Virtual Private Cloud": "0.633795845",
+      "Amazon Simple Notification Service": "0",
+      "AmazonCloudWatch": "0.0000686668"
+    },
+    "through_dec21": "6.3872227754",
+    "services_including_partial_dec22": {
+      "Amazon Simple Storage Service": "0.0017143785",
+      "Amazon EC2 Container Registry (ECR)": "0.0211217818",
+      "EC2 - Other": "0.9677718482",
+      "Amazon Elastic Compute Cloud - Compute": "4.7627502551",
+      "Amazon Virtual Private Cloud": "0.633795845",
+      "Amazon Simple Notification Service": "0",
+      "AmazonCloudWatch": "0.0000686668"
+    },
+    "including_partial_dec22": "6.3872227754"
+  },
+  "remaining_december_forecast": {
+    "read_error": "DataUnavailableException"
+  }
+}

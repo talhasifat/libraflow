@@ -1,0 +1,39 @@
+{
+  "observed_utc": "2026-12-22T05:44:12.644689+00:00",
+  "region": "us-east-2",
+  "instance": "i-0f1a37f32f9de0575",
+  "state": "running",
+  "type": "t3a.medium",
+  "monitoring": "disabled",
+  "public_ipv4": true,
+  "root_deleted_on_termination": true,
+  "vpc_nodes": [
+    {
+      "type": "t3a.medium",
+      "state": "running",
+      "assigned": true
+    }
+  ],
+  "checks": [
+    "ok",
+    "ok"
+  ],
+  "volumes": [
+    {
+      "VolumeType": "gp3",
+      "Size": 30,
+      "Iops": 3000,
+      "Throughput": 125,
+      "Encrypted": true,
+      "State": "in-use"
+    }
+  ],
+  "tagged_unattached_volumes": 0,
+  "volume_snapshots": 0,
+  "tagged_snapshots": 0,
+  "attached_eips": 0,
+  "tagged_eips": 0,
+  "vpc_nat_gateways": 0,
+  "vpc_elbv2": 0,
+  "vpc_classic_elb": 0
+}

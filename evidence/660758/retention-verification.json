@@ -1,0 +1,364 @@
+{
+  "observed_utc": "2026-12-22T05:45:39.167238+00:00",
+  "region": "us-east-2",
+  "ecr": [
+    {
+      "name": "trainee-30260-libraflow-ecr-book-service",
+      "count": 12,
+      "image_bytes": 811025167,
+      "untagged": 2,
+      "untagged_pushed_over_14_days_ago": 0,
+      "policy": [
+        {
+          "rulePriority": 1,
+          "description": "Expire only untagged images more than 14 days after push",
+          "selection": {
+            "tagStatus": "untagged",
+            "countType": "sinceImagePushed",
+            "countUnit": "days",
+            "countNumber": 14
+          },
+          "action": {
+            "type": "expire"
+          }
+        }
+      ]
+    },
+    {
+      "name": "trainee-30260-libraflow-ecr-notification-service",
+      "count": 11,
+      "image_bytes": 468574346,
+      "untagged": 2,
+      "untagged_pushed_over_14_days_ago": 0,
+      "policy": [
+        {
+          "rulePriority": 1,
+          "description": "Expire only untagged images more than 14 days after push",
+          "selection": {
+            "tagStatus": "untagged",
+            "countType": "sinceImagePushed",
+            "countUnit": "days",
+            "countNumber": 14
+          },
+          "action": {
+            "type": "expire"
+          }
+        }
+      ]
+    },
+    {
+      "name": "trainee-30260-libraflow-ecr-loan-service",
+      "count": 25,
+      "image_bytes": 1300620602,
+      "untagged": 6,
+      "untagged_pushed_over_14_days_ago": 0,
+      "policy": [
+        {
+          "rulePriority": 1,
+          "description": "Expire only untagged images more than 14 days after push",
+          "selection": {
+            "tagStatus": "untagged",
+            "countType": "sinceImagePushed",
+            "countUnit": "days",
+            "countNumber": 14
+          },
+          "action": {
+            "type": "expire"
+          }
+        }
+      ]
+    },
+    {
+      "name": "trainee-30260-libraflow-ecr-frontend",
+      "count": 25,
+      "image_bytes": 207759153,
+      "untagged": 4,
+      "untagged_pushed_over_14_days_ago": 0,
+      "policy": [
+        {
+          "rulePriority": 1,
+          "description": "Expire only untagged images more than 14 days after push",
+          "selection": {
+            "tagStatus": "untagged",
+            "countType": "sinceImagePushed",
+            "countUnit": "days",
+            "countNumber": 14
+          },
+          "action": {
+            "type": "expire"
+          }
+        }
+      ]
+    },
+    {
+      "name": "trainee-30260-libraflow-ecr-user-service",
+      "count": 11,
+      "image_bytes": 1581272506,
+      "untagged": 2,
+      "untagged_pushed_over_14_days_ago": 0,
+      "policy": [
+        {
+          "rulePriority": 1,
+          "description": "Expire only untagged images more than 14 days after push",
+          "selection": {
+            "tagStatus": "untagged",
+            "countType": "sinceImagePushed",
+            "countUnit": "days",
+            "countNumber": 14
+          },
+          "action": {
+            "type": "expire"
+          }
+        }
+      ]
+    }
+  ],
+  "s3": [
+    {
+      "bucket": "trainee-30260-libraflow-s3-data-raw",
+      "versions": 15,
+      "bytes": 6520,
+      "delete_markers": 0,
+      "versioning": "Enabled",
+      "lifecycle": {
+        "read_error": "NoSuchLifecycleConfiguration"
+      },
+      "last_modified": "2026-12-22T04:30:17+00:00"
+    },
+    {
+      "bucket": "trainee-30260-libraflow-s3-backup",
+      "versions": 10,
+      "bytes": 972800,
+      "delete_markers": 0,
+      "versioning": "Enabled",
+      "lifecycle": {
+        "read_error": "NoSuchLifecycleConfiguration"
+      },
+      "last_modified": "2026-12-22T02:00:17+00:00"
+    },
+    {
+      "bucket": "trainee-30260-libraflow-s3-iac-state",
+      "versions": 75,
+      "bytes": 2022755,
+      "delete_markers": 57,
+      "versioning": "Enabled",
+      "lifecycle": {
+        "read_error": "NoSuchLifecycleConfiguration"
+      },
+      "last_modified": "2026-12-21T03:26:28+00:00"
+    }
+  ],
+  "logs": [
+    {
+      "group": "/trainee-30260/libraflow/prod/book-service",
+      "retention_days": 7,
+      "stored_bytes": 10489152
+    },
+    {
+      "group": "/trainee-30260/libraflow/prod/frontend",
+      "retention_days": 7,
+      "stored_bytes": 5412535
+    },
+    {
+      "group": "/trainee-30260/libraflow/prod/host",
+      "retention_days": 7,
+      "stored_bytes": 225363
+    },
+    {
+      "group": "/trainee-30260/libraflow/prod/loan-service",
+      "retention_days": 7,
+      "stored_bytes": 9390710
+    },
+    {
+      "group": "/trainee-30260/libraflow/prod/notification-service",
+      "retention_days": 7,
+      "stored_bytes": 4959700
+    },
+    {
+      "group": "/trainee-30260/libraflow/prod/user-service",
+      "retention_days": 7,
+      "stored_bytes": 10197150
+    }
+  ],
+  "incoming_bytes_dec15_21_utc": {
+    "/trainee-30260/libraflow/prod/book-service": 23432411.0,
+    "/trainee-30260/libraflow/prod/frontend": 8736396.0,
+    "/trainee-30260/libraflow/prod/host": 334776.0,
+    "/trainee-30260/libraflow/prod/loan-service": 21092423.0,
+    "/trainee-30260/libraflow/prod/notification-service": 11756606.0,
+    "/trainee-30260/libraflow/prod/user-service": 22382251.0
+  },
+  "alarms": [
+    {
+      "name": "trainee-30260-libraflow-alarm-prod-collector-heartbeat",
+      "state": "OK",
+      "actions": true,
+      "period": null,
+      "metrics": [
+        "ReadinessHeartbeat"
+      ]
+    },
+    {
+      "name": "trainee-30260-libraflow-alarm-prod-ec2-instance",
+      "state": "OK",
+      "actions": true,
+      "period": null,
+      "metrics": [
+        "StatusCheckFailed_Instance"
+      ]
+    },
+    {
+      "name": "trainee-30260-libraflow-alarm-prod-ec2-system",
+      "state": "OK",
+      "actions": true,
+      "period": null,
+      "metrics": [
+        "StatusCheckFailed_System"
+      ]
+    },
+    {
+      "name": "trainee-30260-libraflow-alarm-prod-ec2-unavailable",
+      "state": "OK",
+      "actions": true,
+      "period": null,
+      "metrics": [
+        "StatusCheckFailed"
+      ]
+    },
+    {
+      "name": "trainee-30260-libraflow-alarm-prod-high-cpu",
+      "state": "OK",
+      "actions": true,
+      "period": 300,
+      "metrics": []
+    },
+    {
+      "name": "trainee-30260-libraflow-alarm-prod-high-memory",
+      "state": "OK",
+      "actions": true,
+      "period": 300,
+      "metrics": []
+    },
+    {
+      "name": "trainee-30260-libraflow-alarm-prod-ingress-http",
+      "state": "OK",
+      "actions": true,
+      "period": null,
+      "metrics": [
+        "IngressHealthy"
+      ]
+    },
+    {
+      "name": "trainee-30260-libraflow-alarm-prod-k3s-api",
+      "state": "OK",
+      "actions": true,
+      "period": null,
+      "metrics": [
+        "K3sReady"
+      ]
+    },
+    {
+      "name": "trainee-30260-libraflow-alarm-prod-readiness-book-service",
+      "state": "OK",
+      "actions": true,
+      "period": null,
+      "metrics": [
+        "ReadinessSuccess"
+      ]
+    },
+    {
+      "name": "trainee-30260-libraflow-alarm-prod-readiness-frontend",
+      "state": "OK",
+      "actions": true,
+      "period": null,
+      "metrics": [
+        "ReadinessSuccess"
+      ]
+    },
+    {
+      "name": "trainee-30260-libraflow-alarm-prod-readiness-loan-service",
+      "state": "OK",
+      "actions": true,
+      "period": null,
+      "metrics": [
+        "ReadinessSuccess"
+      ]
+    },
+    {
+      "name": "trainee-30260-libraflow-alarm-prod-readiness-mongodb",
+      "state": "OK",
+      "actions": true,
+      "period": null,
+      "metrics": [
+        "StoreReady"
+      ]
+    },
+    {
+      "name": "trainee-30260-libraflow-alarm-prod-readiness-notification-service",
+      "state": "OK",
+      "actions": true,
+      "period": null,
+      "metrics": [
+        "ReadinessSuccess"
+      ]
+    },
+    {
+      "name": "trainee-30260-libraflow-alarm-prod-readiness-postgres",
+      "state": "OK",
+      "actions": true,
+      "period": null,
+      "metrics": [
+        "StoreReady"
+      ]
+    },
+    {
+      "name": "trainee-30260-libraflow-alarm-prod-readiness-rabbitmq",
+      "state": "OK",
+      "actions": true,
+      "period": null,
+      "metrics": [
+        "StoreReady"
+      ]
+    },
+    {
+      "name": "trainee-30260-libraflow-alarm-prod-readiness-user-service",
+      "state": "OK",
+      "actions": true,
+      "period": null,
+      "metrics": [
+        "ReadinessSuccess"
+      ]
+    },
+    {
+      "name": "trainee-30260-libraflow-alarm-prod-workload-replicas",
+      "state": "OK",
+      "actions": true,
+      "period": null,
+      "metrics": [
+        "WorkloadsReady"
+      ]
+    }
+  ],
+  "host_metrics": [
+    "disk_used_percent",
+    "mem_used_percent",
+    "ReadinessLatency",
+    "ReadinessSuccess",
+    "ReadinessLatency",
+    "StoreReady",
+    "ReadinessSuccess",
+    "ReadinessSuccess",
+    "StoreReady",
+    "ReadinessLatency",
+    "StoreReady",
+    "ReadinessHeartbeat",
+    "K3sReady",
+    "WorkloadsReady",
+    "ReadinessLatency",
+    "ReadinessSuccess",
+    "ReadinessSuccess",
+    "IngressHealthy",
+    "ReadinessLatency"
+  ],
+  "sns_confirmed_email_count": 1
+}

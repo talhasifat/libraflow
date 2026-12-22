@@ -1,0 +1,222 @@
+{
+  "observed_utc": "2026-12-22T05:46:39.309060+00:00",
+  "region": "us-east-2",
+  "alarm_metrics": [
+    {
+      "name": "trainee-30260-libraflow-alarm-prod-collector-heartbeat",
+      "periods": [
+        60
+      ],
+      "sources": [
+        "LibraFlow/Host"
+      ],
+      "created_or_updated": "2026-12-21T09:10:29.673000+06:00",
+      "math": true
+    },
+    {
+      "name": "trainee-30260-libraflow-alarm-prod-ec2-instance",
+      "periods": [
+        60
+      ],
+      "sources": [
+        "AWS/EC2"
+      ],
+      "created_or_updated": "2026-12-21T09:10:29.621000+06:00",
+      "math": true
+    },
+    {
+      "name": "trainee-30260-libraflow-alarm-prod-ec2-system",
+      "periods": [
+        60
+      ],
+      "sources": [
+        "AWS/EC2"
+      ],
+      "created_or_updated": "2026-12-21T09:10:29.675000+06:00",
+      "math": true
+    },
+    {
+      "name": "trainee-30260-libraflow-alarm-prod-ec2-unavailable",
+      "periods": [
+        60
+      ],
+      "sources": [
+        "AWS/EC2"
+      ],
+      "created_or_updated": "2026-12-21T09:10:30.654000+06:00",
+      "math": true
+    },
+    {
+      "name": "trainee-30260-libraflow-alarm-prod-high-cpu",
+      "periods": [
+        300
+      ],
+      "sources": [
+        "AWS/EC2"
+      ],
+      "created_or_updated": "2026-12-17T19:14:55.753000+06:00",
+      "math": false
+    },
+    {
+      "name": "trainee-30260-libraflow-alarm-prod-high-memory",
+      "periods": [
+        300
+      ],
+      "sources": [
+        "LibraFlow/Host"
+      ],
+      "created_or_updated": "2026-12-17T19:14:55.704000+06:00",
+      "math": false
+    },
+    {
+      "name": "trainee-30260-libraflow-alarm-prod-ingress-http",
+      "periods": [
+        60
+      ],
+      "sources": [
+        "LibraFlow/Host"
+      ],
+      "created_or_updated": "2026-12-21T09:10:30.588000+06:00",
+      "math": true
+    },
+    {
+      "name": "trainee-30260-libraflow-alarm-prod-k3s-api",
+      "periods": [
+        60
+      ],
+      "sources": [
+        "LibraFlow/Host"
+      ],
+      "created_or_updated": "2026-12-21T09:10:29.663000+06:00",
+      "math": true
+    },
+    {
+      "name": "trainee-30260-libraflow-alarm-prod-readiness-book-service",
+      "periods": [
+        60
+      ],
+      "sources": [
+        "LibraFlow/Host"
+      ],
+      "created_or_updated": "2026-12-21T09:10:29.663000+06:00",
+      "math": true
+    },
+    {
+      "name": "trainee-30260-libraflow-alarm-prod-readiness-frontend",
+      "periods": [
+        60
+      ],
+      "sources": [
+        "LibraFlow/Host"
+      ],
+      "created_or_updated": "2026-12-21T09:10:29.640000+06:00",
+      "math": true
+    },
+    {
+      "name": "trainee-30260-libraflow-alarm-prod-readiness-loan-service",
+      "periods": [
+        60
+      ],
+      "sources": [
+        "LibraFlow/Host"
+      ],
+      "created_or_updated": "2026-12-21T09:10:29.676000+06:00",
+      "math": true
+    },
+    {
+      "name": "trainee-30260-libraflow-alarm-prod-readiness-mongodb",
+      "periods": [
+        60
+      ],
+      "sources": [
+        "LibraFlow/Host"
+      ],
+      "created_or_updated": "2026-12-21T09:10:30.593000+06:00",
+      "math": true
+    },
+    {
+      "name": "trainee-30260-libraflow-alarm-prod-readiness-notification-service",
+      "periods": [
+        60
+      ],
+      "sources": [
+        "LibraFlow/Host"
+      ],
+      "created_or_updated": "2026-12-21T09:10:30.632000+06:00",
+      "math": true
+    },
+    {
+      "name": "trainee-30260-libraflow-alarm-prod-readiness-postgres",
+      "periods": [
+        60
+      ],
+      "sources": [
+        "LibraFlow/Host"
+      ],
+      "created_or_updated": "2026-12-21T09:10:29.644000+06:00",
+      "math": true
+    },
+    {
+      "name": "trainee-30260-libraflow-alarm-prod-readiness-rabbitmq",
+      "periods": [
+        60
+      ],
+      "sources": [
+        "LibraFlow/Host"
+      ],
+      "created_or_updated": "2026-12-21T09:10:30.554000+06:00",
+      "math": true
+    },
+    {
+      "name": "trainee-30260-libraflow-alarm-prod-readiness-user-service",
+      "periods": [
+        60
+      ],
+      "sources": [
+        "LibraFlow/Host"
+      ],
+      "created_or_updated": "2026-12-21T09:10:29.661000+06:00",
+      "math": true
+    },
+    {
+      "name": "trainee-30260-libraflow-alarm-prod-workload-replicas",
+      "periods": [
+        60
+      ],
+      "sources": [
+        "LibraFlow/Host"
+      ],
+      "created_or_updated": "2026-12-21T09:10:29.643000+06:00",
+      "math": true
+    }
+  ],
+  "host_series_recently_active": [
+    "IngressHealthy",
+    "K3sReady",
+    "ReadinessHeartbeat",
+    "ReadinessLatency",
+    "ReadinessLatency",
+    "ReadinessLatency",
+    "ReadinessLatency",
+    "ReadinessLatency",
+    "ReadinessSuccess",
+    "ReadinessSuccess",
+    "ReadinessSuccess",
+    "ReadinessSuccess",
+    "ReadinessSuccess",
+    "StoreReady",
+    "StoreReady",
+    "StoreReady",
+    "WorkloadsReady",
+    "disk_used_percent",
+    "mem_used_percent"
+  ],
+  "volume_created": [
+    "2026-12-09T05:04:35.472000+00:00"
+  ],
+  "matching_budget_names_or_filters": 0,
+  "parameter_tiers": {
+    "Standard": 9,
+    "Advanced": 0
+  }
+}
