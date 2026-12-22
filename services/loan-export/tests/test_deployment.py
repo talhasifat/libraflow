@@ -8,6 +8,7 @@ from hashlib import sha256
 from io import BytesIO
 from pathlib import Path
 from types import SimpleNamespace
+from unittest.mock import Mock, call
 
 import pytest
 from loan_export import __main__ as cli
@@ -83,6 +84,7 @@ def test_existing_notebook_validates_daily_bytes(payload):
         "expected_rows": str(payload.count(b"\n")), "borrows": "0", "returns": "0",
     }
     proofs = []
+    set_task_value = Mock()
 
     def open_volume_file(path, mode):
         assert path == parameters["export_path"]
@@ -91,14 +93,23 @@ def test_existing_notebook_validates_daily_bytes(payload):
 
     scope = {
         "open": open_volume_file,
-        "dbutils": SimpleNamespace(widgets=SimpleNamespace(text=lambda *_: None, get=parameters.__getitem__),
-                                   notebook=SimpleNamespace(exit=proofs.append)),
+        "dbutils": SimpleNamespace(
+            widgets=SimpleNamespace(text=lambda *_: None, get=parameters.__getitem__),
+            jobs=SimpleNamespace(taskValues=SimpleNamespace(set=set_task_value)),
+            notebook=SimpleNamespace(exit=proofs.append),
+        ),
     }
     notebook = ROOT / "infra/databricks/validate-daily-loan-export.py"
     runpy.run_path(str(notebook), init_globals=scope)
+    assert set_task_value.call_args_list == [
+        call(key="all_borrows_in_file", value=True),
+        call(key="all_returns_in_file", value=True),
+    ]
     assert json.loads(proofs[0]) == {"date": "2026-12-04", "sha256": parameters["sha256"],
                                      "records": int(parameters["expected_rows"]), "borrows": 0, "returns": 0}
+    set_task_value.reset_mock()
     parameters["sha256"] = "a" * 64
     with pytest.raises(ValueError, match="SHA-256"):
         runpy.run_path(str(notebook), init_globals=scope)
+    set_task_value.assert_not_called()
     assert len(proofs) == 1
