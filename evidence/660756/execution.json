@@ -1,0 +1,50 @@
+{
+  "observed_utc": "2026-12-22T04:17:05.217680+00:00",
+  "id": 926530143512938,
+  "url": "https://dbc-c1a34bef-fdf6.cloud.databricks.com/?o=7474649843224394#job/1027691409186832/run/926530143512938",
+  "start_utc": "2026-12-22T04:16:35.102000+00:00",
+  "end_utc": "2026-12-22T04:16:58.886000+00:00",
+  "result": "FAILED",
+  "parameters": {
+    "export_path": "/Volumes/workspace/default/libraflow_checkpoint1/loans/date=2026-12-07/loans-daily.jsonl",
+    "export_date": "2026-12-07",
+    "sha256": "83afcbb49faba8fdc59f35a295492c38402de018ee8805283e13fb27b8e167b2",
+    "expected_rows": "1",
+    "borrows": "1",
+    "returns": "1"
+  },
+  "tasks": [
+    {
+      "task": "process_gold",
+      "id": 408190889442330,
+      "state": "SKIPPED",
+      "result": "UPSTREAM_FAILED"
+    },
+    {
+      "task": "refresh_daily_report_dashboard",
+      "id": 410770653016122,
+      "state": "SKIPPED",
+      "result": "UPSTREAM_FAILED"
+    },
+    {
+      "task": "validate_loan_export",
+      "id": 859768427025598,
+      "state": "TERMINATED",
+      "result": "FAILED",
+      "error": "FileNotFoundError: [Errno 2] No such file or directory: '/Volumes/workspace/default/libraflow_checkpoint1/loans/date=2026-12-07/loans-daily.jsonl'"
+    },
+    {
+      "task": "validate_loan_export",
+      "id": 123517200028653,
+      "state": "TERMINATED",
+      "result": "FAILED",
+      "error": "FileNotFoundError: [Errno 2] No such file or directory: '/Volumes/workspace/default/libraflow_checkpoint1/loans/date=2026-12-07/loans-daily.jsonl'"
+    },
+    {
+      "task": "process_bronze_silver",
+      "id": 818913217599430,
+      "state": "SKIPPED",
+      "result": "UPSTREAM_FAILED"
+    }
+  ]
+}

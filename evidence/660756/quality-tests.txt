@@ -1,0 +1,26 @@
+2026-12-22T04:27:40.119483+00:00
+test_count_mismatch (__main__.QualityGates.test_count_mismatch) ... ok
+test_duplicate (__main__.QualityGates.test_duplicate) ... ok
+test_empty (__main__.QualityGates.test_empty) ... ok
+test_event_mismatch (__main__.QualityGates.test_event_mismatch) ... ok
+test_future_due_date_allowed (__main__.QualityGates.test_future_due_date_allowed) ... ok
+test_future_event (__main__.QualityGates.test_future_event) ... ok
+test_future_export_even_when_empty (__main__.QualityGates.test_future_export_even_when_empty) ... ok
+test_future_update (__main__.QualityGates.test_future_update) ... ok
+test_invalid_event_date (__main__.QualityGates.test_invalid_event_date) ... ok
+test_invalid_type (__main__.QualityGates.test_invalid_type) ... ok
+test_later_updates (__main__.QualityGates.test_later_updates) ... ok
+test_missing_required (__main__.QualityGates.test_missing_required) ... ok
+test_privacy (__main__.QualityGates.test_privacy) ... ok
+test_unknown_status (__main__.QualityGates.test_unknown_status) ... ok
+
+----------------------------------------------------------------------
+Ran 14 tests in 0.602s
+
+OK
+2026-12-14: no loans updated in the closed extraction window
+Raw file integrity: PASSED
+2026-12-14: no loans updated in the closed extraction window
+Raw file integrity: PASSED
+Raw file integrity: PASSED
+Raw file integrity: PASSED

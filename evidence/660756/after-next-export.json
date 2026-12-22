@@ -1,0 +1,49 @@
+{
+  "observed_utc": "2026-12-22T04:31:30.969868+00:00",
+  "query": "SELECT report_date,books_borrowed,books_returned,cast(refreshed_at as string) AS refreshed_at FROM workspace.default.loans_gold_daily ORDER BY report_date",
+  "statement_id": "01f1fdc0-8f0f-1877-a2b0-f3798ff68bcd",
+  "columns": [
+    "report_date",
+    "books_borrowed",
+    "books_returned",
+    "refreshed_at"
+  ],
+  "rows": [
+    [
+      "2026-12-04",
+      "1",
+      "1",
+      "2026-12-22 04:30:53.211191"
+    ],
+    [
+      "2026-12-10",
+      "10",
+      "4",
+      "2026-12-22 04:30:53.211191"
+    ],
+    [
+      "2026-12-11",
+      "4",
+      "3",
+      "2026-12-22 04:30:53.211191"
+    ],
+    [
+      "2026-12-14",
+      "1",
+      "1",
+      "2026-12-22 04:30:53.211191"
+    ],
+    [
+      "2026-12-18",
+      "1",
+      "1",
+      "2026-12-22 04:30:53.211191"
+    ],
+    [
+      "2026-12-21",
+      "1",
+      "1",
+      "2026-12-22 04:30:53.211191"
+    ]
+  ]
+}

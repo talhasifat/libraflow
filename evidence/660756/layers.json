@@ -1,0 +1,28 @@
+{
+  "observed_utc": "2026-12-22T04:14:52.139643+00:00",
+  "query": "WITH bounds AS (SELECT timestamp('2026-12-13T18:00:00Z') AS lo, timestamp('2026-12-14T18:00:00Z') AS hi)\nSELECT 'bronze file' AS layer,count(*) AS records,count(DISTINCT loan_id) AS distinct_ids,count_if(to_timestamp(borrowed_at)>=lo AND to_timestamp(borrowed_at)<hi) AS borrows,count_if(to_timestamp(returned_at)>=lo AND to_timestamp(returned_at)<hi) AS returns FROM workspace.default.loans_bronze CROSS JOIN bounds WHERE source_file LIKE '%/date=2026-12-14/loans-daily.jsonl'\nUNION ALL SELECT 'silver',count_if(updated_at>=lo AND updated_at<hi),count(DISTINCT CASE WHEN updated_at>=lo AND updated_at<hi THEN loan_id END),count_if(borrowed_at>=lo AND borrowed_at<hi),count_if(returned_at>=lo AND returned_at<hi) FROM workspace.default.loans_silver CROSS JOIN bounds",
+  "statement_id": "01f1fdbe-3ae2-19cd-8ce4-2f7c12d628b9",
+  "columns": [
+    "layer",
+    "records",
+    "distinct_ids",
+    "borrows",
+    "returns"
+  ],
+  "rows": [
+    [
+      "bronze file",
+      "1",
+      "1",
+      "1",
+      "1"
+    ],
+    [
+      "silver",
+      "1",
+      "1",
+      "1",
+      "1"
+    ]
+  ]
+}

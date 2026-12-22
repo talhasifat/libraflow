@@ -1,0 +1,20 @@
+{
+  "observed_utc_minute": "2026-12-22T04:17Z",
+  "database": "loans_db",
+  "method": "PROD K3s PostgreSQL psql in READ ONLY transaction, 5-second statement timeout, via Session Manager",
+  "query": "WITH w AS (SELECT timestamptz '2026-12-13 18:00Z' AS lo,timestamptz '2026-12-14 18:00Z' AS hi) SELECT count(*) FILTER (WHERE updated_at>=lo AND updated_at<hi) AS records,count(*) FILTER (WHERE borrowed_at>=lo AND borrowed_at<hi) AS borrows,count(*) FILTER (WHERE returned_at>=lo AND returned_at<hi) AS returns FROM public.loans CROSS JOIN w",
+  "columns": [
+    "records",
+    "borrows",
+    "returns"
+  ],
+  "row": [
+    1,
+    1,
+    1
+  ],
+  "schedule": "30 10 * * 1-5",
+  "schedule_zone": "Asia/Dhaka",
+  "suspended": false,
+  "last_success_before_tests": "2026-12-21T04:33:58Z"
+}
