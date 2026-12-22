@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="810" height="38" viewBox="0 0 810 38" role="img" aria-labelledby="title">
+  <title id="title">K3s, AWS, Terraform, Jenkins, Grafana and Databricks</title>
+  <g font-family="Verdana,Arial,sans-serif" font-size="15" font-weight="bold" fill="#fff">
+    <g transform="translate(0 1)">
+      <rect width="100" height="36" rx="8" fill="#204b89"/>
+      <path d="M23 7l10 6v11l-10 5-10-5V13zM13 13l10 6 10-6M23 19v10" stroke="#cde5ff" stroke-width="2" fill="none"/>
+      <text x="45" y="23">K3s</text>
+    </g>
+    <g transform="translate(110 1)">
+      <rect width="107" height="36" rx="8" fill="#222f40"/>
+      <path d="M16 25a5 5 0 0 1-1-10 8 8 0 0 1 16 1 5 5 0 0 1-1 9Z" stroke="#ffbc64" stroke-width="2" fill="none"/>
+      <text x="46" y="23">AWS</text>
+    </g>
+    <g transform="translate(227 1)">
+      <rect width="150" height="36" rx="8" fill="#503798"/>
+      <path d="M20 7h8v7h-8zM14 22h7v7h-7zM27 22h7v7h-7zM24 14v4m-7 4v-4h14v4" stroke="#e2d9ff" stroke-width="2" fill="none"/>
+      <text x="45" y="23">Terraform</text>
+    </g>
+    <g transform="translate(387 1)">
+      <rect width="122" height="36" rx="8" fill="#8b3547"/>
+      <g stroke="#ffe1e4" fill="none" stroke-width="2"><circle cx="23" cy="18" r="10"/><path d="m18 18 4 4 7-8"/></g>
+      <text x="44" y="23">Jenkins</text>
+    </g>
+    <g transform="translate(519 1)">
+      <rect width="127" height="36" rx="8" fill="#85410f"/>
+      <path d="M12 19h5l4-9 5 16 4-10 3 3h3" stroke="#ffdc9d" fill="none" stroke-width="2.5" stroke-linejoin="round"/>
+      <text x="45" y="23">Grafana</text>
+    </g>
+    <g transform="translate(656 1)">
+      <rect width="154" height="36" rx="8" fill="#11554b"/>
+      <path d="m13 13 11-6 11 6-11 5zM13 18l11 6 11-6M13 24l11 6 11-6" stroke="#c4f4d4" fill="none" stroke-width="2"/>
+      <text x="46" y="23">Databricks</text>
+    </g>
+  </g>
+</svg>
