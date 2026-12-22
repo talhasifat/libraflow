@@ -1,0 +1,35 @@
+{
+  "at": "2026-12-22T04:51:23.370982+00:00",
+  "silver": {
+    "query": "SELECT count(*),count(DISTINCT loan_id),sha2(concat_ws('',sort_array(collect_list(sha2(to_json(struct(loan_id,book_id,book_title,status,borrowed_at,due_at,returned_at,created_at,updated_at)),256)))),256) AS business_multiset_sha256 FROM workspace.recovery_660757_20261222a.loans_silver",
+    "id": "01f1fdc3-53c4-15fd-81ea-bf9436956eca",
+    "rows": [
+      [
+        "1",
+        "1",
+        "ea6c4cafb45cb1b22c9a3c68a7e74b2d1869b80725dd342545cda810c43d851f"
+      ]
+    ]
+  },
+  "dec14_values": {
+    "query": "SELECT status,borrowed_at,returned_at,updated_at FROM workspace.recovery_660757_20261222a.loans_silver WHERE CAST(from_utc_timestamp(borrowed_at,'Asia/Dhaka') AS DATE)=DATE'2026-12-14' ORDER BY updated_at",
+    "id": "01f1fdc3-5500-12c4-ac97-092e41d792be",
+    "rows": []
+  },
+  "gold": {
+    "query": "SELECT report_date,books_borrowed,books_returned,refreshed_at FROM workspace.recovery_660757_20261222a.loans_gold_daily ORDER BY report_date",
+    "id": "01f1fdc3-55d1-15df-ba3f-0c6e2645fad7",
+    "rows": [
+      [
+        "2026-12-04",
+        "1",
+        "1",
+        "2026-12-22T04:51:04.989Z"
+      ]
+    ]
+  },
+  "totals": [
+    1,
+    1
+  ]
+}

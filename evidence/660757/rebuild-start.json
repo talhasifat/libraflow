@@ -1,0 +1,25 @@
+{
+  "at": "2026-12-22T04:53:03.604546+00:00",
+  "drop_statements": [
+    {
+      "query": "DROP TABLE workspace.recovery_660757_20261222a.loans_gold_daily",
+      "id": "01f1fdc3-92b4-1329-8dae-79011cc3ae24",
+      "rows": []
+    },
+    {
+      "query": "DROP TABLE workspace.recovery_660757_20261222a.loans_silver",
+      "id": "01f1fdc3-938d-158b-a67c-e675608533ee",
+      "rows": []
+    },
+    {
+      "query": "DROP TABLE workspace.recovery_660757_20261222a.loans_bronze",
+      "id": "01f1fdc3-9468-17d3-9ed3-838e73ff4df6",
+      "rows": []
+    }
+  ],
+  "after_drop": {
+    "query": "SHOW TABLES IN workspace.recovery_660757_20261222a",
+    "id": "01f1fdc3-953f-1511-b719-36c040869cab",
+    "rows": []
+  }
+}

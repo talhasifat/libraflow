@@ -1,0 +1,52 @@
+{
+  "columns": {
+    "query": "SELECT column_name FROM workspace.information_schema.columns WHERE table_schema='recovery_660757_20261222a' AND table_name='loans_silver' ORDER BY ordinal_position",
+    "id": "01f1fdc6-897f-17e8-bbcc-8e8902af8bb9",
+    "rows": [
+      [
+        "loan_id"
+      ],
+      [
+        "book_id"
+      ],
+      [
+        "book_title"
+      ],
+      [
+        "status"
+      ],
+      [
+        "borrowed_at"
+      ],
+      [
+        "due_at"
+      ],
+      [
+        "returned_at"
+      ],
+      [
+        "created_at"
+      ],
+      [
+        "updated_at"
+      ],
+      [
+        "source_file"
+      ],
+      [
+        "ingested_at"
+      ]
+    ]
+  },
+  "report_query": {
+    "query": "SELECT SUM(books_borrowed),SUM(books_returned),COUNT(*) FROM workspace.recovery_660757_20261222a.loans_gold_daily",
+    "id": "01f1fdc6-8aee-15e5-baf4-37affbefe21b",
+    "rows": [
+      [
+        "18",
+        "11",
+        "6"
+      ]
+    ]
+  }
+}

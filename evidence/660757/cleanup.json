@@ -1,0 +1,16 @@
+{
+  "at": "2026-12-22T05:17:28.681508+00:00",
+  "schema_absence": {
+    "query": "SHOW SCHEMAS IN workspace LIKE 'recovery_660757_20261222a'",
+    "id": "01f1fdc6-fb0a-1d16-b2ee-58134cd72bee",
+    "rows": []
+  },
+  "deleted_job": 617406529488186,
+  "removed_volume": "/Volumes/workspace/recovery_660757_20261222a/raw",
+  "removed_workspace_folder": "/Shared/libraflow-recovery-660757-20261222a",
+  "removed_notebooks": [
+    "/Shared/libraflow-recovery-660757-20261222a/process_bronze_silver",
+    "/Shared/libraflow-recovery-660757-20261222a/process_gold",
+    "/Shared/libraflow-recovery-660757-20261222a/validate_loan_export"
+  ]
+}

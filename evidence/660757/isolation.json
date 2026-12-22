@@ -1,0 +1,45 @@
+{
+  "at": "2026-12-22T04:49:07.156437+00:00",
+  "schema": "workspace.recovery_660757_20261222a",
+  "volume": "/Volumes/workspace/recovery_660757_20261222a/raw",
+  "workspace_dir": "/Shared/libraflow-recovery-660757-20261222a",
+  "job": 617406529488186,
+  "tasks": [
+    {
+      "task_key": "validate_loan_export",
+      "notebook_task": {
+        "notebook_path": "/Shared/libraflow-recovery-660757-20261222a/validate_loan_export",
+        "source": "WORKSPACE"
+      }
+    },
+    {
+      "task_key": "process_bronze_silver",
+      "notebook_task": {
+        "notebook_path": "/Shared/libraflow-recovery-660757-20261222a/process_bronze_silver",
+        "source": "WORKSPACE"
+      },
+      "depends_on": [
+        {
+          "task_key": "validate_loan_export"
+        }
+      ]
+    },
+    {
+      "task_key": "process_gold",
+      "notebook_task": {
+        "notebook_path": "/Shared/libraflow-recovery-660757-20261222a/process_gold",
+        "source": "WORKSPACE"
+      },
+      "depends_on": [
+        {
+          "task_key": "process_bronze_silver"
+        }
+      ]
+    }
+  ],
+  "source_sha256": {
+    "validate_loan_export": "9f42822623f331a533c26254340d32ca222b379b48f68c245f987cf86965bf5c",
+    "process_bronze_silver": "8d6b6ddc04a5767acedb8eee96ac4ce68deeae0edcb0cf5d646e9b7f6a38afcd",
+    "process_gold": "ffc671543113cc15545e0f2c0fd38518185ac535fc1165a93ef2b6998901ccd8"
+  }
+}

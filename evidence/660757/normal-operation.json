@@ -1,0 +1,31 @@
+{
+  "method": "Read-only psql transaction through Session Manager and existing PROD K3s; Kubernetes GET for schedule",
+  "query": "SELECT now(), n_tup_ins, n_tup_upd, n_tup_del, pg_postmaster_start_time(), (SELECT count(*) FROM public.loans) FROM pg_stat_user_tables WHERE schemaname='public' AND relname='loans'",
+  "first": {
+    "at_utc": "2026-12-22T04:53:19.295428Z",
+    "inserts": 17,
+    "updates": 37,
+    "deletes": 0,
+    "postmaster_start_utc": "2026-12-22T01:45:50.209147Z",
+    "rows": 17
+  },
+  "exporter": {
+    "namespace": "libraflow-prod",
+    "name": "libraflow-loan-export",
+    "schedule": "30 10 * * 1-5",
+    "time_zone": "Asia/Dhaka",
+    "suspended": false,
+    "concurrency": "Forbid",
+    "last_success_utc": "2026-12-22T04:31:32Z"
+  },
+  "last": {
+    "at_utc": "2026-12-22T05:14:44.457523Z",
+    "inserts": 17,
+    "updates": 37,
+    "deletes": 0,
+    "postmaster_start_utc": "2026-12-22T01:45:50.209147Z",
+    "rows": 17
+  },
+  "observations": "Two read-only samples during and after the isolated rebuild. PostgreSQL loan row and write counters matched. The report includes a historical December 4 export in addition to the daily series.",
+  "exporter_checked_again_utc_minute": "2026-12-22T05:08Z"
+}

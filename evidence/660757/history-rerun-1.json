@@ -1,0 +1,119 @@
+{
+  "loans_bronze": [
+    {
+      "version": "15",
+      "timestamp": "2026-12-22T04:48:21.000Z",
+      "operation": "MERGE",
+      "operationMetrics": {
+        "numTargetRowsCopied": "0",
+        "numTargetRowsDeleted": "0",
+        "numTargetFilesAdded": "0",
+        "numTargetBytesAdded": "0",
+        "numTargetBytesRemoved": "0",
+        "numTargetDeletionVectorsAdded": "0",
+        "numTargetRowsMatchedUpdated": "0",
+        "executionTimeMs": "3592",
+        "materializeSourceTimeMs": "21",
+        "numTargetRowsInserted": "0",
+        "numTargetRowsMatchedDeleted": "0",
+        "numTargetDeletionVectorsUpdated": "0",
+        "scanTimeMs": "0",
+        "numTargetRowsUpdated": "0",
+        "numOutputRows": "0",
+        "numTargetDeletionVectorsRemoved": "0",
+        "numTargetRowsNotMatchedBySourceUpdated": "0",
+        "numTargetChangeFilesAdded": "0",
+        "numSourceRows": "1",
+        "numTargetFilesRemoved": "0",
+        "numTargetRowsNotMatchedBySourceDeleted": "0",
+        "rewriteTimeMs": "3452"
+      },
+      "operationParameters": {
+        "predicate": "[\"((loan_id#10580 = loan_id#10439) AND (source_file#10584 = source_file#10452))\"]",
+        "clusterBy": "[]",
+        "matchedPredicates": "[]",
+        "statsOnLoad": "false",
+        "notMatchedBySourcePredicates": "[]",
+        "notMatchedPredicates": "[{\"actionType\":\"insert\"}]"
+      }
+    }
+  ],
+  "loans_silver": [
+    {
+      "version": "15",
+      "timestamp": "2026-12-22T04:48:27.000Z",
+      "operation": "MERGE",
+      "operationMetrics": {
+        "numTargetRowsCopied": "0",
+        "numTargetRowsDeleted": "0",
+        "numTargetFilesAdded": "0",
+        "numTargetBytesAdded": "0",
+        "numTargetBytesRemoved": "0",
+        "numTargetDeletionVectorsAdded": "0",
+        "numTargetRowsMatchedUpdated": "0",
+        "executionTimeMs": "5620",
+        "materializeSourceTimeMs": "348",
+        "numTargetRowsInserted": "0",
+        "numTargetRowsMatchedDeleted": "0",
+        "numTargetDeletionVectorsUpdated": "0",
+        "scanTimeMs": "3201",
+        "numTargetRowsUpdated": "0",
+        "numOutputRows": "0",
+        "numTargetDeletionVectorsRemoved": "0",
+        "numTargetRowsNotMatchedBySourceUpdated": "0",
+        "numTargetChangeFilesAdded": "0",
+        "numSourceRows": "1",
+        "numTargetFilesRemoved": "0",
+        "numTargetRowsNotMatchedBySourceDeleted": "0",
+        "rewriteTimeMs": "1966"
+      },
+      "operationParameters": {
+        "predicate": "[\"(loan_id#11030 = loan_id#10439)\"]",
+        "clusterBy": "[]",
+        "matchedPredicates": "[{\"predicate\":\"(updated_at#10562 > updated_at#11033)\",\"actionType\":\"update\"}]",
+        "statsOnLoad": "false",
+        "notMatchedBySourcePredicates": "[]",
+        "notMatchedPredicates": "[{\"actionType\":\"insert\"}]"
+      }
+    }
+  ],
+  "loans_gold_daily": [
+    {
+      "version": "13",
+      "timestamp": "2026-12-22T04:48:41.000Z",
+      "operation": "MERGE",
+      "operationMetrics": {
+        "numTargetRowsCopied": "0",
+        "numTargetRowsDeleted": "0",
+        "numTargetFilesAdded": "1",
+        "numTargetBytesAdded": "2524",
+        "numTargetBytesRemoved": "2522",
+        "numTargetDeletionVectorsAdded": "0",
+        "numTargetRowsMatchedUpdated": "6",
+        "executionTimeMs": "3731",
+        "materializeSourceTimeMs": "786",
+        "numTargetRowsInserted": "0",
+        "numTargetRowsMatchedDeleted": "0",
+        "numTargetDeletionVectorsUpdated": "0",
+        "scanTimeMs": "1125",
+        "numTargetRowsUpdated": "6",
+        "numOutputRows": "6",
+        "numTargetDeletionVectorsRemoved": "0",
+        "numTargetRowsNotMatchedBySourceUpdated": "0",
+        "numTargetChangeFilesAdded": "0",
+        "numSourceRows": "6",
+        "numTargetFilesRemoved": "1",
+        "numTargetRowsNotMatchedBySourceDeleted": "0",
+        "rewriteTimeMs": "1778"
+      },
+      "operationParameters": {
+        "predicate": "[\"(report_date#11839 = report_date#11828)\"]",
+        "clusterBy": "[]",
+        "matchedPredicates": "[{\"actionType\":\"update\"}]",
+        "statsOnLoad": "false",
+        "notMatchedBySourcePredicates": "[]",
+        "notMatchedPredicates": "[{\"actionType\":\"insert\"}]"
+      }
+    }
+  ]
+}

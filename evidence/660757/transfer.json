@@ -1,0 +1,275 @@
+{
+  "method": "External workstation: versioned S3 GetObject -> Files API PUT overwrite=false -> Files API GET and byte comparison",
+  "files": [
+    {
+      "at": "2026-12-22T04:49:34.640104+00:00",
+      "s3_key": "loans/date=2026-12-04/loans-f1680d7bbd71.jsonl",
+      "version": "V7aKsN2CKf66_JP6lklcZbcx4co_ZIp7",
+      "bytes": 385,
+      "s3_sha256": "f1680d7bbd715ec93401cccb3c8c180ba3387a046d5f773ff21353174eebbc45",
+      "volume_sha256": "f1680d7bbd715ec93401cccb3c8c180ba3387a046d5f773ff21353174eebbc45",
+      "manifest_run": 750631724059009,
+      "params": {
+        "expected_rows": "1",
+        "borrows": "1",
+        "returns": "1",
+        "sha256": "f1680d7bbd715ec93401cccb3c8c180ba3387a046d5f773ff21353174eebbc45",
+        "export_path": "/Volumes/workspace/recovery_660757_20261222a/raw/loans/date=2026-12-04/loans-daily.jsonl",
+        "export_date": "2026-12-04",
+        "verify_complete_date": "true"
+      }
+    },
+    {
+      "at": "2026-12-22T04:49:38.200067+00:00",
+      "s3_key": "loans/date=2026-12-08/loans-daily.jsonl",
+      "version": "YsYxzWgZxUoC1PDvaQrfiTtSkUTTI1BE",
+      "bytes": 0,
+      "s3_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "volume_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "manifest_run": 727292491828779,
+      "params": {
+        "expected_rows": "0",
+        "borrows": "0",
+        "returns": "0",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "export_path": "/Volumes/workspace/recovery_660757_20261222a/raw/loans/date=2026-12-08/loans-daily.jsonl",
+        "export_date": "2026-12-08",
+        "verify_complete_date": "true"
+      }
+    },
+    {
+      "at": "2026-12-22T04:49:41.751597+00:00",
+      "s3_key": "loans/date=2026-12-09/loans-daily.jsonl",
+      "version": "yiDnffanBCdgnCikvHtPO0SI.ar.NKnk",
+      "bytes": 0,
+      "s3_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "volume_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "manifest_run": 151367370670103,
+      "params": {
+        "expected_rows": "0",
+        "borrows": "0",
+        "returns": "0",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "export_path": "/Volumes/workspace/recovery_660757_20261222a/raw/loans/date=2026-12-09/loans-daily.jsonl",
+        "export_date": "2026-12-09",
+        "verify_complete_date": "true"
+      }
+    },
+    {
+      "at": "2026-12-22T04:49:45.358244+00:00",
+      "s3_key": "loans/date=2026-12-10/loans-daily.jsonl",
+      "version": "OBGouJ1uqtAIqZ.TPi1MD3nuae4Mp0yD",
+      "bytes": 3569,
+      "s3_sha256": "115fbc7cd6355c6fbd3660eccfb72282006413207fa88a1d3e91cb3b9e3c68e6",
+      "volume_sha256": "115fbc7cd6355c6fbd3660eccfb72282006413207fa88a1d3e91cb3b9e3c68e6",
+      "manifest_run": 841918797018600,
+      "params": {
+        "expected_rows": "10",
+        "borrows": "10",
+        "returns": "4",
+        "sha256": "115fbc7cd6355c6fbd3660eccfb72282006413207fa88a1d3e91cb3b9e3c68e6",
+        "export_path": "/Volumes/workspace/recovery_660757_20261222a/raw/loans/date=2026-12-10/loans-daily.jsonl",
+        "export_date": "2026-12-10",
+        "verify_complete_date": "true"
+      }
+    },
+    {
+      "at": "2026-12-22T04:49:48.810903+00:00",
+      "s3_key": "loans/date=2026-12-11/loans-daily.jsonl",
+      "version": "YuI008lwo4.dkMxBiTGCzGoxePuzzi38",
+      "bytes": 1454,
+      "s3_sha256": "dd838a2bb61ff2a6be4423e9677224caf42f56784eb9522e95535c9f905766a4",
+      "volume_sha256": "dd838a2bb61ff2a6be4423e9677224caf42f56784eb9522e95535c9f905766a4",
+      "manifest_run": 1104120586986251,
+      "params": {
+        "expected_rows": "4",
+        "borrows": "4",
+        "returns": "3",
+        "sha256": "dd838a2bb61ff2a6be4423e9677224caf42f56784eb9522e95535c9f905766a4",
+        "export_path": "/Volumes/workspace/recovery_660757_20261222a/raw/loans/date=2026-12-11/loans-daily.jsonl",
+        "export_date": "2026-12-11",
+        "verify_complete_date": "true"
+      }
+    },
+    {
+      "at": "2026-12-22T04:49:52.266626+00:00",
+      "s3_key": "loans/date=2026-12-12/loans-daily.jsonl",
+      "version": "SoWbE5kAWWi58OQY4UYdWQ2L0tkBdwZv",
+      "bytes": 0,
+      "s3_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "volume_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "manifest_run": 694089443712623,
+      "params": {
+        "expected_rows": "0",
+        "borrows": "0",
+        "returns": "0",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "export_path": "/Volumes/workspace/recovery_660757_20261222a/raw/loans/date=2026-12-12/loans-daily.jsonl",
+        "export_date": "2026-12-12",
+        "verify_complete_date": "true"
+      }
+    },
+    {
+      "at": "2026-12-22T04:49:55.700395+00:00",
+      "s3_key": "loans/date=2026-12-13/loans-daily.jsonl",
+      "version": "gVU91JzbqFTSgkh3e69MvGcUzD9cJsz4",
+      "bytes": 0,
+      "s3_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "volume_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "manifest_run": 964618267870634,
+      "params": {
+        "expected_rows": "0",
+        "borrows": "0",
+        "returns": "0",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "export_path": "/Volumes/workspace/recovery_660757_20261222a/raw/loans/date=2026-12-13/loans-daily.jsonl",
+        "export_date": "2026-12-13",
+        "verify_complete_date": "true"
+      }
+    },
+    {
+      "at": "2026-12-22T04:49:59.218451+00:00",
+      "s3_key": "loans/date=2026-12-14/loans-daily.jsonl",
+      "version": "aWXHiSCVj4Dn799V2qfgFwnM8E7LwQsP",
+      "bytes": 376,
+      "s3_sha256": "83afcbb49faba8fdc59f35a295492c38402de018ee8805283e13fb27b8e167b2",
+      "volume_sha256": "83afcbb49faba8fdc59f35a295492c38402de018ee8805283e13fb27b8e167b2",
+      "manifest_run": 728752818112635,
+      "params": {
+        "expected_rows": "1",
+        "borrows": "1",
+        "returns": "1",
+        "sha256": "83afcbb49faba8fdc59f35a295492c38402de018ee8805283e13fb27b8e167b2",
+        "export_path": "/Volumes/workspace/recovery_660757_20261222a/raw/loans/date=2026-12-14/loans-daily.jsonl",
+        "export_date": "2026-12-14",
+        "verify_complete_date": "true"
+      }
+    },
+    {
+      "at": "2026-12-22T04:50:02.622630+00:00",
+      "s3_key": "loans/date=2026-12-15/loans-daily.jsonl",
+      "version": "d4ofqr3X_VF70HJu92._.MVJL1fS4Qqo",
+      "bytes": 0,
+      "s3_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "volume_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "manifest_run": 608145580326338,
+      "params": {
+        "expected_rows": "0",
+        "borrows": "0",
+        "returns": "0",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "export_path": "/Volumes/workspace/recovery_660757_20261222a/raw/loans/date=2026-12-15/loans-daily.jsonl",
+        "export_date": "2026-12-15",
+        "verify_complete_date": "true"
+      }
+    },
+    {
+      "at": "2026-12-22T04:50:05.954115+00:00",
+      "s3_key": "loans/date=2026-12-16/loans-daily.jsonl",
+      "version": "hd2i9YqCikq6uONXxKYsg4T0u.b3Jdvd",
+      "bytes": 0,
+      "s3_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "volume_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "manifest_run": 67080870668115,
+      "params": {
+        "expected_rows": "0",
+        "borrows": "0",
+        "returns": "0",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "export_path": "/Volumes/workspace/recovery_660757_20261222a/raw/loans/date=2026-12-16/loans-daily.jsonl",
+        "export_date": "2026-12-16",
+        "verify_complete_date": "true"
+      }
+    },
+    {
+      "at": "2026-12-22T04:50:09.302341+00:00",
+      "s3_key": "loans/date=2026-12-17/loans-daily.jsonl",
+      "version": "nN.7NPBV8ziOYvI3yMzGdbdN4_vzgei5",
+      "bytes": 0,
+      "s3_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "volume_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "manifest_run": 1113334458227331,
+      "params": {
+        "expected_rows": "0",
+        "borrows": "0",
+        "returns": "0",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "export_path": "/Volumes/workspace/recovery_660757_20261222a/raw/loans/date=2026-12-17/loans-daily.jsonl",
+        "export_date": "2026-12-17",
+        "verify_complete_date": "true"
+      }
+    },
+    {
+      "at": "2026-12-22T04:50:12.726849+00:00",
+      "s3_key": "loans/date=2026-12-18/loans-daily.jsonl",
+      "version": "ocqHWpwGG5s9mBeixmlZndMMAIv4SC87",
+      "bytes": 376,
+      "s3_sha256": "221ab402b86e694d7cbcdd8ff8536ea8660d4f66351eadbe136cb20d28c99253",
+      "volume_sha256": "221ab402b86e694d7cbcdd8ff8536ea8660d4f66351eadbe136cb20d28c99253",
+      "manifest_run": 243233240518541,
+      "params": {
+        "expected_rows": "1",
+        "borrows": "1",
+        "returns": "1",
+        "sha256": "221ab402b86e694d7cbcdd8ff8536ea8660d4f66351eadbe136cb20d28c99253",
+        "export_path": "/Volumes/workspace/recovery_660757_20261222a/raw/loans/date=2026-12-18/loans-daily.jsonl",
+        "export_date": "2026-12-18",
+        "verify_complete_date": "true"
+      }
+    },
+    {
+      "at": "2026-12-22T04:50:16.134234+00:00",
+      "s3_key": "loans/date=2026-12-19/loans-daily.jsonl",
+      "version": "xodjtnh1iF3K1KpXfjrnDnLG7g3oTl1e",
+      "bytes": 0,
+      "s3_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "volume_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "manifest_run": 1047611688785663,
+      "params": {
+        "expected_rows": "0",
+        "borrows": "0",
+        "returns": "0",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "export_path": "/Volumes/workspace/recovery_660757_20261222a/raw/loans/date=2026-12-19/loans-daily.jsonl",
+        "export_date": "2026-12-19",
+        "verify_complete_date": "true"
+      }
+    },
+    {
+      "at": "2026-12-22T04:50:19.551663+00:00",
+      "s3_key": "loans/date=2026-12-20/loans-daily.jsonl",
+      "version": "lKGrcoPA7mwXfJPDgvQwISrcH4qOxQ31",
+      "bytes": 0,
+      "s3_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "volume_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "manifest_run": 368878942682908,
+      "params": {
+        "expected_rows": "0",
+        "borrows": "0",
+        "returns": "0",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "export_path": "/Volumes/workspace/recovery_660757_20261222a/raw/loans/date=2026-12-20/loans-daily.jsonl",
+        "export_date": "2026-12-20",
+        "verify_complete_date": "true"
+      }
+    },
+    {
+      "at": "2026-12-22T04:50:23.043791+00:00",
+      "s3_key": "loans/date=2026-12-21/loans-daily.jsonl",
+      "version": "kF7Y4TK1niuljpKh1dNL0lXSOQrqk39u",
+      "bytes": 360,
+      "s3_sha256": "613d5238ec4644a2b45befb703ce6e7371787ccd4aab575691d9b43f34b76ff4",
+      "volume_sha256": "613d5238ec4644a2b45befb703ce6e7371787ccd4aab575691d9b43f34b76ff4",
+      "manifest_run": 1092765857654222,
+      "params": {
+        "expected_rows": "1",
+        "borrows": "1",
+        "returns": "1",
+        "sha256": "613d5238ec4644a2b45befb703ce6e7371787ccd4aab575691d9b43f34b76ff4",
+        "export_path": "/Volumes/workspace/recovery_660757_20261222a/raw/loans/date=2026-12-21/loans-daily.jsonl",
+        "export_date": "2026-12-21",
+        "verify_complete_date": "true"
+      }
+    }
+  ]
+}

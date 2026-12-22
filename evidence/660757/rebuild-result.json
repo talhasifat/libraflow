@@ -1,0 +1,26 @@
+{
+  "start_utc": "2026-12-22T04:53:03.604546+00:00",
+  "report_ready_utc": "2026-12-22T05:13:49.705185+00:00",
+  "elapsed_seconds": 1246.1,
+  "checked_utc": "2026-12-22T05:14:05.420720+00:00",
+  "business_differences": {
+    "live_minus_rebuild": {
+      "query": "SELECT COUNT(*) FROM (SELECT loan_id,book_id,book_title,status,borrowed_at,due_at,returned_at,created_at,updated_at FROM workspace.default.loans_silver EXCEPT ALL SELECT loan_id,book_id,book_title,status,borrowed_at,due_at,returned_at,created_at,updated_at FROM workspace.recovery_660757_20261222a.loans_silver)",
+      "id": "01f1fdc6-8046-1945-abe0-efb33f5d829a",
+      "rows": [
+        [
+          "0"
+        ]
+      ]
+    },
+    "rebuild_minus_live": {
+      "query": "SELECT COUNT(*) FROM (SELECT loan_id,book_id,book_title,status,borrowed_at,due_at,returned_at,created_at,updated_at FROM workspace.recovery_660757_20261222a.loans_silver EXCEPT ALL SELECT loan_id,book_id,book_title,status,borrowed_at,due_at,returned_at,created_at,updated_at FROM workspace.default.loans_silver)",
+      "id": "01f1fdc6-81a7-1cfc-8dd1-3a0d13ade231",
+      "rows": [
+        [
+          "0"
+        ]
+      ]
+    }
+  }
+}

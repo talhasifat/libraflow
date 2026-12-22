@@ -1,0 +1,39 @@
+{
+  "run_id": 735651582211875,
+  "url": "https://dbc-c1a34bef-fdf6.cloud.databricks.com/?o=7474649843224394#job/1027691409186832/run/735651582211875",
+  "job": 1027691409186832,
+  "parameters": {
+    "export_path": "/Volumes/workspace/default/libraflow_checkpoint1/loans/date=2026-12-14/loans-daily.jsonl",
+    "export_date": "2026-12-14",
+    "sha256": "83afcbb49faba8fdc59f35a295492c38402de018ee8805283e13fb27b8e167b2",
+    "expected_rows": "1",
+    "borrows": "1",
+    "returns": "1",
+    "verify_complete_date": "true"
+  },
+  "start_ms": 1797914860847,
+  "end_ms": 1797914946173,
+  "result": "SUCCESS",
+  "tasks": [
+    {
+      "key": "process_gold",
+      "id": 106578110388813,
+      "result": "SUCCESS"
+    },
+    {
+      "key": "refresh_daily_report_dashboard",
+      "id": 728027287009149,
+      "result": "SUCCESS"
+    },
+    {
+      "key": "validate_loan_export",
+      "id": 924505760963370,
+      "result": "SUCCESS"
+    },
+    {
+      "key": "process_bronze_silver",
+      "id": 1058784684360998,
+      "result": "SUCCESS"
+    }
+  ]
+}

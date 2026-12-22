@@ -1,0 +1,15 @@
+{
+  "at": "2026-12-22T04:47:07.232419+00:00",
+  "url": "https://dbc-c1a34bef-fdf6.cloud.databricks.com/dashboardsv3/01f1fa9cd92e15c28a901e091c300903/published",
+  "revision": "2026-12-18T04:40:54.988Z",
+  "measures": {
+    "query": "SELECT SUM(books_borrowed),SUM(books_returned) FROM workspace.default.loans_gold_daily",
+    "id": "01f1fdc2-be35-12e8-872d-801ec9579089",
+    "rows": [
+      [
+        "18",
+        "11"
+      ]
+    ]
+  }
+}

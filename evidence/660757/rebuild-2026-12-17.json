@@ -1,0 +1,34 @@
+{
+  "run_id": 600793263287530,
+  "url": "https://dbc-c1a34bef-fdf6.cloud.databricks.com/?o=7474649843224394#job/617406529488186/run/600793263287530",
+  "job": 617406529488186,
+  "parameters": {
+    "expected_rows": "0",
+    "borrows": "0",
+    "returns": "0",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "export_path": "/Volumes/workspace/recovery_660757_20261222a/raw/loans/date=2026-12-17/loans-daily.jsonl",
+    "export_date": "2026-12-17",
+    "verify_complete_date": "true"
+  },
+  "start_ms": 1797915919083,
+  "end_ms": 1797915954096,
+  "result": "SUCCESS",
+  "tasks": [
+    {
+      "key": "process_bronze_silver",
+      "id": 468088822820190,
+      "result": "SUCCESS"
+    },
+    {
+      "key": "process_gold",
+      "id": 699088601411708,
+      "result": "SUCCESS"
+    },
+    {
+      "key": "validate_loan_export",
+      "id": 477379649953983,
+      "result": "SUCCESS"
+    }
+  ]
+}

@@ -1,0 +1,44 @@
+{
+  "checked_utc": "2026-12-22T04:56:30.101726+00:00",
+  "live_job": 1027691409186832,
+  "isolated_job": 617406529488186,
+  "sources": {
+    "validate_loan_export": {
+      "live_source_sha256": "9f42822623f331a533c26254340d32ca222b379b48f68c245f987cf86965bf5c",
+      "isolated_source_sha256": "2c865c77a0671aaebf28a06192f9976e4910d95cace3185ca3d409e0eb091f10",
+      "matches_after_path_substitutions": true,
+      "depends_on": []
+    },
+    "process_bronze_silver": {
+      "live_source_sha256": "8d6b6ddc04a5767acedb8eee96ac4ce68deeae0edcb0cf5d646e9b7f6a38afcd",
+      "isolated_source_sha256": "80775c872fdd0f043c6432a0c7efa4d95382b14c10b2d00478d5281826d32c4c",
+      "matches_after_path_substitutions": true,
+      "depends_on": [
+        {
+          "task_key": "validate_loan_export"
+        }
+      ]
+    },
+    "process_gold": {
+      "live_source_sha256": "ffc671543113cc15545e0f2c0fd38518185ac535fc1165a93ef2b6998901ccd8",
+      "isolated_source_sha256": "1c294c51678d0b9e342eefa9d7f3cdfbe65daddade3b8fa93cc6bb421c11c45d",
+      "matches_after_path_substitutions": true,
+      "depends_on": [
+        {
+          "task_key": "process_bronze_silver"
+        }
+      ]
+    }
+  },
+  "live_tasks": [
+    "validate_loan_export",
+    "process_bronze_silver",
+    "process_gold",
+    "refresh_daily_report_dashboard"
+  ],
+  "isolated_tasks": [
+    "validate_loan_export",
+    "process_bronze_silver",
+    "process_gold"
+  ]
+}

@@ -1,0 +1,48 @@
+{
+  "at": "2026-12-22T04:53:02.306103+00:00",
+  "incoming_archived": {
+    "query": "SELECT sha2(loan_id,256) AS business_key_digest,sha2(book_title,256) AS title_digest,status,updated_at FROM workspace.recovery_660757_20261222a.loans_silver",
+    "id": "01f1fdc3-6d28-1e2a-84cc-4759b2e3265f",
+    "rows": [
+      [
+        "46042b89be3eb5800832d42aeca2932f594dd540317729c1cbcb9dbc02615e6f",
+        "cbfef73855a8db847746ec1b836e691cd7a6f3276a4477bee8667bab799a5b7c",
+        "RETURNED",
+        "2026-12-04T03:55:34.332Z"
+      ]
+    ]
+  },
+  "isolated_update": {
+    "query": "UPDATE workspace.recovery_660757_20261222a.loans_silver SET book_title=concat(book_title,' [isolated correction]'),updated_at=timestampadd(SECOND,1,updated_at)",
+    "id": "01f1fdc3-6e36-118a-86ee-dacb0bf754e3",
+    "rows": [
+      [
+        "1"
+      ]
+    ]
+  },
+  "newer_before": {
+    "query": "SELECT sha2(loan_id,256) AS business_key_digest,sha2(book_title,256) AS title_digest,status,updated_at FROM workspace.recovery_660757_20261222a.loans_silver",
+    "id": "01f1fdc3-7060-150b-af63-3083a25fec79",
+    "rows": [
+      [
+        "46042b89be3eb5800832d42aeca2932f594dd540317729c1cbcb9dbc02615e6f",
+        "12c8202626fe0e995a015ca03230ca592b34f8182790bb02c6707cf70fb87502",
+        "RETURNED",
+        "2026-12-04T03:55:35.332Z"
+      ]
+    ]
+  },
+  "after_replay": {
+    "query": "SELECT sha2(loan_id,256) AS business_key_digest,sha2(book_title,256) AS title_digest,status,updated_at FROM workspace.recovery_660757_20261222a.loans_silver",
+    "id": "01f1fdc3-8d73-13f0-b019-65d110d778b2",
+    "rows": [
+      [
+        "46042b89be3eb5800832d42aeca2932f594dd540317729c1cbcb9dbc02615e6f",
+        "12c8202626fe0e995a015ca03230ca592b34f8182790bb02c6707cf70fb87502",
+        "RETURNED",
+        "2026-12-04T03:55:35.332Z"
+      ]
+    ]
+  }
+}

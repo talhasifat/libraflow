@@ -1,0 +1,200 @@
+{
+  "checked_utc": "2026-12-22T05:16:37.962646+00:00",
+  "runs": [
+    {
+      "date": "2026-12-04",
+      "job_run": 709300352871081,
+      "url": "https://dbc-c1a34bef-fdf6.cloud.databricks.com/?o=7474649843224394#job/617406529488186/run/709300352871081",
+      "validation_task": 886726785503300,
+      "receipt": {
+        "borrows": 1,
+        "date": "2026-12-04",
+        "records": 1,
+        "returns": 1,
+        "sha256": "f1680d7bbd715ec93401cccb3c8c180ba3387a046d5f773ff21353174eebbc45"
+      }
+    },
+    {
+      "date": "2026-12-08",
+      "job_run": 643087948119635,
+      "url": "https://dbc-c1a34bef-fdf6.cloud.databricks.com/?o=7474649843224394#job/617406529488186/run/643087948119635",
+      "validation_task": 1014143850115541,
+      "receipt": {
+        "borrows": 0,
+        "date": "2026-12-08",
+        "records": 0,
+        "returns": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "date": "2026-12-09",
+      "job_run": 297775587807444,
+      "url": "https://dbc-c1a34bef-fdf6.cloud.databricks.com/?o=7474649843224394#job/617406529488186/run/297775587807444",
+      "validation_task": 438724566342023,
+      "receipt": {
+        "borrows": 0,
+        "date": "2026-12-09",
+        "records": 0,
+        "returns": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "date": "2026-12-10",
+      "job_run": 851280167175079,
+      "url": "https://dbc-c1a34bef-fdf6.cloud.databricks.com/?o=7474649843224394#job/617406529488186/run/851280167175079",
+      "validation_task": 384074767737943,
+      "receipt": {
+        "borrows": 10,
+        "date": "2026-12-10",
+        "records": 10,
+        "returns": 4,
+        "sha256": "115fbc7cd6355c6fbd3660eccfb72282006413207fa88a1d3e91cb3b9e3c68e6"
+      }
+    },
+    {
+      "date": "2026-12-11",
+      "job_run": 873147183357524,
+      "url": "https://dbc-c1a34bef-fdf6.cloud.databricks.com/?o=7474649843224394#job/617406529488186/run/873147183357524",
+      "validation_task": 392455736444285,
+      "receipt": {
+        "borrows": 4,
+        "date": "2026-12-11",
+        "records": 4,
+        "returns": 3,
+        "sha256": "dd838a2bb61ff2a6be4423e9677224caf42f56784eb9522e95535c9f905766a4"
+      }
+    },
+    {
+      "date": "2026-12-12",
+      "job_run": 534666193740437,
+      "url": "https://dbc-c1a34bef-fdf6.cloud.databricks.com/?o=7474649843224394#job/617406529488186/run/534666193740437",
+      "validation_task": 574097712012221,
+      "receipt": {
+        "borrows": 0,
+        "date": "2026-12-12",
+        "records": 0,
+        "returns": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "date": "2026-12-13",
+      "job_run": 131625079727261,
+      "url": "https://dbc-c1a34bef-fdf6.cloud.databricks.com/?o=7474649843224394#job/617406529488186/run/131625079727261",
+      "validation_task": 70136311916609,
+      "receipt": {
+        "borrows": 0,
+        "date": "2026-12-13",
+        "records": 0,
+        "returns": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "date": "2026-12-14",
+      "job_run": 659236058731119,
+      "url": "https://dbc-c1a34bef-fdf6.cloud.databricks.com/?o=7474649843224394#job/617406529488186/run/659236058731119",
+      "validation_task": 907779991978606,
+      "receipt": {
+        "borrows": 1,
+        "date": "2026-12-14",
+        "records": 1,
+        "returns": 1,
+        "sha256": "83afcbb49faba8fdc59f35a295492c38402de018ee8805283e13fb27b8e167b2"
+      }
+    },
+    {
+      "date": "2026-12-15",
+      "job_run": 293999935280543,
+      "url": "https://dbc-c1a34bef-fdf6.cloud.databricks.com/?o=7474649843224394#job/617406529488186/run/293999935280543",
+      "validation_task": 229288214504096,
+      "receipt": {
+        "borrows": 0,
+        "date": "2026-12-15",
+        "records": 0,
+        "returns": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "date": "2026-12-16",
+      "job_run": 1079026222826084,
+      "url": "https://dbc-c1a34bef-fdf6.cloud.databricks.com/?o=7474649843224394#job/617406529488186/run/1079026222826084",
+      "validation_task": 72230958150033,
+      "receipt": {
+        "borrows": 0,
+        "date": "2026-12-16",
+        "records": 0,
+        "returns": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "date": "2026-12-17",
+      "job_run": 600793263287530,
+      "url": "https://dbc-c1a34bef-fdf6.cloud.databricks.com/?o=7474649843224394#job/617406529488186/run/600793263287530",
+      "validation_task": 477379649953983,
+      "receipt": {
+        "borrows": 0,
+        "date": "2026-12-17",
+        "records": 0,
+        "returns": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "date": "2026-12-18",
+      "job_run": 25990897543997,
+      "url": "https://dbc-c1a34bef-fdf6.cloud.databricks.com/?o=7474649843224394#job/617406529488186/run/25990897543997",
+      "validation_task": 102206967103720,
+      "receipt": {
+        "borrows": 1,
+        "date": "2026-12-18",
+        "records": 1,
+        "returns": 1,
+        "sha256": "221ab402b86e694d7cbcdd8ff8536ea8660d4f66351eadbe136cb20d28c99253"
+      }
+    },
+    {
+      "date": "2026-12-19",
+      "job_run": 870211624409735,
+      "url": "https://dbc-c1a34bef-fdf6.cloud.databricks.com/?o=7474649843224394#job/617406529488186/run/870211624409735",
+      "validation_task": 330035857673788,
+      "receipt": {
+        "borrows": 0,
+        "date": "2026-12-19",
+        "records": 0,
+        "returns": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "date": "2026-12-20",
+      "job_run": 244819712510575,
+      "url": "https://dbc-c1a34bef-fdf6.cloud.databricks.com/?o=7474649843224394#job/617406529488186/run/244819712510575",
+      "validation_task": 907094511287953,
+      "receipt": {
+        "borrows": 0,
+        "date": "2026-12-20",
+        "records": 0,
+        "returns": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "date": "2026-12-21",
+      "job_run": 345872119722613,
+      "url": "https://dbc-c1a34bef-fdf6.cloud.databricks.com/?o=7474649843224394#job/617406529488186/run/345872119722613",
+      "validation_task": 1032339195509670,
+      "receipt": {
+        "borrows": 1,
+        "date": "2026-12-21",
+        "records": 1,
+        "returns": 1,
+        "sha256": "613d5238ec4644a2b45befb703ce6e7371787ccd4aab575691d9b43f34b76ff4"
+      }
+    }
+  ]
+}

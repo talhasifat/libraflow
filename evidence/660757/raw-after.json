@@ -1,0 +1,141 @@
+{
+  "at": "2026-12-22T05:14:16.829021+00:00",
+  "objects": [
+    {
+      "key": "loans/date=2026-12-04/loans-f1680d7bbd71.jsonl",
+      "version": "V7aKsN2CKf66_JP6lklcZbcx4co_ZIp7",
+      "latest": true,
+      "bytes": 385,
+      "modified": "2026-12-07T03:08:38+00:00",
+      "etag": "\"c5d0afb9958b4c9c1c02f46361077319\"",
+      "checksum_sha256": "8WgNe71xXsk0AczLPIwYC6M4egRtX3c/8hNTF07rvEU="
+    },
+    {
+      "key": "loans/date=2026-12-08/loans-daily.jsonl",
+      "version": "YsYxzWgZxUoC1PDvaQrfiTtSkUTTI1BE",
+      "latest": true,
+      "bytes": 0,
+      "modified": "2026-12-10T08:34:03+00:00",
+      "etag": "\"d41d8cd98f00b204e9800998ecf8427e\"",
+      "checksum_sha256": "47DEQpj8HBSa+/TImW+5JCeuQeRkm5NMpJWZG3hSuFU="
+    },
+    {
+      "key": "loans/date=2026-12-09/loans-daily.jsonl",
+      "version": "yiDnffanBCdgnCikvHtPO0SI.ar.NKnk",
+      "latest": true,
+      "bytes": 0,
+      "modified": "2026-12-10T08:51:31+00:00",
+      "etag": "\"d41d8cd98f00b204e9800998ecf8427e\"",
+      "checksum_sha256": "47DEQpj8HBSa+/TImW+5JCeuQeRkm5NMpJWZG3hSuFU="
+    },
+    {
+      "key": "loans/date=2026-12-10/loans-daily.jsonl",
+      "version": "OBGouJ1uqtAIqZ.TPi1MD3nuae4Mp0yD",
+      "latest": true,
+      "bytes": 3569,
+      "modified": "2026-12-11T04:30:22+00:00",
+      "etag": "\"2dc7ef3b10abfc3a98048961bb78a903\"",
+      "checksum_sha256": "EV+8fNY1XG+9NmDsz7ciggBkEyB/qIodPpHLO548aOY="
+    },
+    {
+      "key": "loans/date=2026-12-11/loans-daily.jsonl",
+      "version": "YuI008lwo4.dkMxBiTGCzGoxePuzzi38",
+      "latest": true,
+      "bytes": 1454,
+      "modified": "2026-12-14T04:30:18+00:00",
+      "etag": "\"f435cbd75dd138b02ea0cf63e047fcf7\"",
+      "checksum_sha256": "3YOKK7Yf8qa+RCPpZ3IkyvQvVnhOuVIulVNcn5BXZqQ="
+    },
+    {
+      "key": "loans/date=2026-12-12/loans-daily.jsonl",
+      "version": "SoWbE5kAWWi58OQY4UYdWQ2L0tkBdwZv",
+      "latest": true,
+      "bytes": 0,
+      "modified": "2026-12-14T04:30:42+00:00",
+      "etag": "\"d41d8cd98f00b204e9800998ecf8427e\"",
+      "checksum_sha256": "47DEQpj8HBSa+/TImW+5JCeuQeRkm5NMpJWZG3hSuFU="
+    },
+    {
+      "key": "loans/date=2026-12-13/loans-daily.jsonl",
+      "version": "gVU91JzbqFTSgkh3e69MvGcUzD9cJsz4",
+      "latest": true,
+      "bytes": 0,
+      "modified": "2026-12-14T04:31:03+00:00",
+      "etag": "\"d41d8cd98f00b204e9800998ecf8427e\"",
+      "checksum_sha256": "47DEQpj8HBSa+/TImW+5JCeuQeRkm5NMpJWZG3hSuFU="
+    },
+    {
+      "key": "loans/date=2026-12-14/loans-daily.jsonl",
+      "version": "aWXHiSCVj4Dn799V2qfgFwnM8E7LwQsP",
+      "latest": true,
+      "bytes": 376,
+      "modified": "2026-12-15T04:30:16+00:00",
+      "etag": "\"0335cef1ec51d5a4311ec7988c6f3b31\"",
+      "checksum_sha256": "g6/LtJ+rqP3FnzWilUksOEAt4BjuiAUoPhP7J7jhZ7I="
+    },
+    {
+      "key": "loans/date=2026-12-15/loans-daily.jsonl",
+      "version": "d4ofqr3X_VF70HJu92._.MVJL1fS4Qqo",
+      "latest": true,
+      "bytes": 0,
+      "modified": "2026-12-17T04:30:19+00:00",
+      "etag": "\"d41d8cd98f00b204e9800998ecf8427e\"",
+      "checksum_sha256": "47DEQpj8HBSa+/TImW+5JCeuQeRkm5NMpJWZG3hSuFU="
+    },
+    {
+      "key": "loans/date=2026-12-16/loans-daily.jsonl",
+      "version": "hd2i9YqCikq6uONXxKYsg4T0u.b3Jdvd",
+      "latest": true,
+      "bytes": 0,
+      "modified": "2026-12-17T04:30:53+00:00",
+      "etag": "\"d41d8cd98f00b204e9800998ecf8427e\"",
+      "checksum_sha256": "47DEQpj8HBSa+/TImW+5JCeuQeRkm5NMpJWZG3hSuFU="
+    },
+    {
+      "key": "loans/date=2026-12-17/loans-daily.jsonl",
+      "version": "nN.7NPBV8ziOYvI3yMzGdbdN4_vzgei5",
+      "latest": true,
+      "bytes": 0,
+      "modified": "2026-12-18T04:30:17+00:00",
+      "etag": "\"d41d8cd98f00b204e9800998ecf8427e\"",
+      "checksum_sha256": "47DEQpj8HBSa+/TImW+5JCeuQeRkm5NMpJWZG3hSuFU="
+    },
+    {
+      "key": "loans/date=2026-12-18/loans-daily.jsonl",
+      "version": "ocqHWpwGG5s9mBeixmlZndMMAIv4SC87",
+      "latest": true,
+      "bytes": 376,
+      "modified": "2026-12-21T04:30:17+00:00",
+      "etag": "\"9a3017a4352da10dd0644267fb191553\"",
+      "checksum_sha256": "Ihq0ArhuaU18vN2P+FNuqGYNT2Y1Hq2+E2yyDSjJklM="
+    },
+    {
+      "key": "loans/date=2026-12-19/loans-daily.jsonl",
+      "version": "xodjtnh1iF3K1KpXfjrnDnLG7g3oTl1e",
+      "latest": true,
+      "bytes": 0,
+      "modified": "2026-12-21T04:31:51+00:00",
+      "etag": "\"d41d8cd98f00b204e9800998ecf8427e\"",
+      "checksum_sha256": "47DEQpj8HBSa+/TImW+5JCeuQeRkm5NMpJWZG3hSuFU="
+    },
+    {
+      "key": "loans/date=2026-12-20/loans-daily.jsonl",
+      "version": "lKGrcoPA7mwXfJPDgvQwISrcH4qOxQ31",
+      "latest": true,
+      "bytes": 0,
+      "modified": "2026-12-21T04:32:53+00:00",
+      "etag": "\"d41d8cd98f00b204e9800998ecf8427e\"",
+      "checksum_sha256": "47DEQpj8HBSa+/TImW+5JCeuQeRkm5NMpJWZG3hSuFU="
+    },
+    {
+      "key": "loans/date=2026-12-21/loans-daily.jsonl",
+      "version": "kF7Y4TK1niuljpKh1dNL0lXSOQrqk39u",
+      "latest": true,
+      "bytes": 360,
+      "modified": "2026-12-22T04:30:17+00:00",
+      "etag": "\"4be8ab17dd90c0841530e13733f452c4\"",
+      "checksum_sha256": "YT1SOOxGRKK0W++3A85uc3F4fM1Kq1dWkdm0PzS3b/Q="
+    }
+  ],
+  "delete_markers": []
+}
