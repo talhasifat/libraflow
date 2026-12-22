@@ -1,0 +1,7 @@
+﻿## Task #660758 · December 22, 2026 · MH09 and MH10
+
+Cost and lifecycle verification passed. Cost Explorer showed $6.39 in estimated tagged charges against the $10 allocation, with December 22 still partial. The December projection is $12.02 before presentation runtime. A typical 20-workday month is about $21.21. The projected $2.02 December excess requires lead review. [Cost report and assumptions](https://github.com/talhasifat/libraflow/blob/5fab250/docs/cost-report.md)
+
+CloudTrail matched all 16 elapsed scheduler actions, including the Victory Day and weekend shutdowns and restarts. The calendar skips December 25–27. All six log groups retain seven days and all five ECR repositories expire untagged images older than 14 days from push. Raw, backup and state buckets are versioned with no automatic expiry. Confirm final data disposition with the lead. [Verified evidence](https://github.com/talhasifat/libraflow/blob/5fab250/evidence/660758/README.md)
+
+The last scheduled stop is December 30 at 00:00 Dhaka. The presentation requires a manual start and operator-managed shutdown after review. The runbook covers backup checks and approved final cleanup. Production and CP3 continued during the read-only review. [Handover checklist](https://github.com/talhasifat/libraflow/blob/5fab250/evidence/660758/final-cleanup-checklist.md) · [Commit 5fab250](https://github.com/talhasifat/libraflow/commit/5fab250)
