@@ -1,5 +1,39 @@
 # LibraFlow monitoring runbook
 
+## Fresh installation from Git
+
+Use one checkout of the reviewed revision. The dashboard source is `configure.py`. From `monitoring/` run `python3 -B check-dashboard.py` offline. After deliberate generator changes run it with `--export` and review both files. The 15-panel JSON under `grafana/dashboards/` is the portable export. Startup renders a new runtime copy and publishes through the Grafana API. No existing Grafana database or cached JSON is needed.
+
+1. Prepare the K3s nodes, Docker Compose v2 on DEV and Docker Desktop with WSL integration on the workstation. Install the private gateways from `host/install-gateway.sh` with the matching `dev` or `prod` mode. PROD also needs the assigned instance ID. Follow the collector and alert instructions below. Restrict the DEV gateway to the workstation and keep the PROD gateway on loopback behind Session Manager.
+2. On clean `libraflow-dev` stage the complete tracked monitoring tree in a permanent directory. From its parent run `sudo bash monitoring/dev/install.sh --install-dev-logs`. It uses the shared PROD parser and Lua filter, container and pod logs, a persistent cursor and seven-day Loki retention. Do not run alongside existing collectors. A migration needs separate review of existing storage and offsets.
+3. From the workstation directory with the DEV Vagrantfile run `vagrant ssh -- -N -o ExitOnForwardFailure=yes -L 127.0.0.1:19108:127.0.0.1:19108` and keep the private session open. After startup check `curl -fsS http://127.0.0.1:19108/ready`. The Grafana container uses Docker Desktop's `host.docker.internal:19108` via the provisioned `libraflow-dev-loan-loki` datasource. Other Docker hosts require equivalent private forwarding reachable from the container. Never expose Loki on public interfaces.
+4. Start the separate PROD SSM forward described below. Supply approved read credentials and SMTP settings privately. From `monitoring/` in WSL run `MONITOR_DOCKER=docker.exe bash start.sh`. This calls `setup.sh` first. Check all three datasource connections, both environments' targets, the 15 panels including DEV logs and PROD CloudWatch logs, and all three provisioned Grafana rules. A successful offline export alone does not verify live connectivity.
+
+**Calendar warning, December 22.** The independent CP3 definition still counts 975 minutes per service per measured day. The new 18:30 stops and later 09:00 starts can cause missing samples and missing-data alarms during the existing evaluation window. Keep these slots in the denominator and distinguish scheduled downtime when investigating. Any change to measurement or alarm policy requires separate approval.
+
+## Independent PROD readiness in CloudWatch
+
+`libraflow-readiness.timer` runs the existing node's collector at second 10 each minute. Enabled systemd units start after boot without a tunnel. The collector checks the five private readiness routes, K3s `/readyz`, available replicas for the five app Deployments, and ready replicas for PostgreSQL, MongoDB and RabbitMQ StatefulSets. It also verifies the LibraFlow HTML on the local PROD HTTP ingress. The database and broker checks combine the configured Kubernetes readiness with the dependency checks used by the application readiness endpoints. Its AWS CLI publishes one batch to `LibraFlow/Host` using the existing instance role. The unit needs the local K3s kubeconfig to read workload status. Only the health summary and HTTP timing enter its journal.
+
+Set `prod_readiness_instance_id` in the protected PROD inputs or keep passing the approved `-var-file=readiness.tfvars` alongside the other inputs and schedule. Use the assigned, tagged node. The initial rollout plan must contain only the 15 alarms and the policy update on the existing SNS topic. The alarm evaluation uses 3 of 5 one-minute periods. It pages from 07:50 through 23:59 Dhaka on enabled start dates with a matching scheduled stop. CloudWatch evaluates the calendar independently using UTC. A planned close may move an open alarm to OK because the window ended. Verify the associated real observations when interpreting an OK email. Extend the calendar under the approved handover before relying on alerts beyond December 29.
+
+| Alarm suffix | Signal |
+| --- | --- |
+| `ec2-system`, `ec2-instance` | AWS-published EC2 status-check failures |
+| `ec2-unavailable` | AWS combined status-check failure or missing EC2 status samples |
+| `collector-heartbeat` | Missing successful batch during alerting hours |
+| `k3s-api`, `workload-replicas` | Kubernetes API failure or missing available replicas |
+| `readiness-<app>`, `readiness-<store>` | Failed actual HTTP readiness or unhealthy store readiness |
+| `ingress-http` | Local PROD ingress HTTP or content validation failure |
+
+On alert, check the AWS status and scheduled actions first. On the authorized PROD shell, read `systemctl status libraflow-readiness.timer`, `journalctl -u libraflow-readiness.service --since '-15 min'` and the readiness gateway and K3s status. Check replica counts and the failed service's logs. A collector heartbeat alarm with EC2 checks passing directs investigation to the timer, gateway, AWS metric publishing and network. When the API is unavailable the collector reports the API failure and omits unobservable workload and store statuses.
+
+The initial installation uses `sudo bash install-readiness.sh <assigned-instance-id>` from the verified bundle staged through the approved Session Manager shell. After deployment, verify the timer is enabled, read at least two timer-triggered rounds, check the service and ingress health, and verify CloudWatch/SNS actions. At the next scheduled start repeat those checks using the actual EC2 boot time. See the [readiness decision](../docs/adr/0027-prod-readiness-cloudwatch.md).
+
+Export one verified operating date with `python monitoring/prod/readiness-sli.py cloudwatch 2026-12-21 --evidence day.json`. Set an offset-qualified `--as-of` for an explicit cutoff and allow time for CloudWatch ingestion before taking the final snapshot. The export records observed availability (successes over observed slots), measurement coverage (observed over scheduled slots), and conservative successful-slot availability (successes over scheduled slots). Use the last measure for the availability SLO and retain the full 07:45–00:00 window, including startup. For historical Prometheus runs use the `prometheus` source with its configured 15-second interval.
+
+A failure drill requires independent approval, a tested node-side recovery timer and a working administrative path. Keep drills outside the active CP3 measurement.
+
 ## Workstation setup
 
 Run from `monitoring/` on a workstation with Python 3, Docker Compose and access to the private DEV gateway. On Windows with WSL2 and the existing Docker Desktop context, use `MONITOR_DOCKER=docker.exe bash start.sh`. On Linux use `bash start.sh`. `bash setup.sh` renders and validates configuration without starting services. `bash stop.sh` removes the Compose containers and preserves the Prometheus, Grafana and webhook volumes.
@@ -9,6 +43,8 @@ When moving an existing Grafana volume to another checkout, preserve its private
 Grafana is at `http://127.0.0.1:3000/d/libraflow-mh05/libraflow-dev-and-prod`. Prometheus is at `http://127.0.0.1:9090`. Sign in with the local Grafana credential under `.runtime/`. Protect that directory and keep it out of Git and evidence. The private webhook inbox stores alert names, service labels, state and receipt timestamps. `docker compose exec -T notification cat /data/alerts.jsonl` reads the receipts.
 
 Use **Environment** to switch between DEV, PROD and All in both the service overview and **Host resources**. The host charts show CPU, RAM, root disk and Ethernet throughput. Hover to compare values at the same time, click a legend to isolate a series, or drag across a chart to zoom into a time window. Solid lines show received traffic and dashed lines show transmitted traffic. Use **Service** or select a service in the breakdown table to focus the application views. In **DEV** or **All**, expand **DEV diagnostics** for DEV API errors and request latency.
+
+For Grafana CloudWatch queries set `MONITOR_AWS_DIR` to a private directory with only the approved read-only AWS `config` and `credentials` files. Set `MONITOR_AWS_PROFILE` to the matching profile. Compose mounts the directory read-only. The default is `.runtime/aws` and profile `default`. Grant the Grafana process read access and renew temporary credentials through the authorized process. The CLI profile for the SSM tunnel is separate.
 
 Set `DEV_MONITOR_ORIGIN` and `PROD_MONITOR_ORIGIN` when the authorized gateway addresses differ from the defaults.
 

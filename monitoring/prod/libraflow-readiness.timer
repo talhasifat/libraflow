@@ -1,0 +1,9 @@
+[Unit]
+Description=Run LibraFlow PROD readiness every minute
+
+[Timer]
+OnCalendar=*-*-* *:*:10
+AccuracySec=1s
+
+[Install]
+WantedBy=timers.target

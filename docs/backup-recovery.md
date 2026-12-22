@@ -2,6 +2,8 @@
 
 Task #660728 produces a timestamped logical backup for the `libraflow` release on EC2 `i-0f1a37f32f9de0575`, namespace `libraflow-prod`. Run it manually during an approved operating window after the daily loan export finishes. At the December 11 inspection Helm revision 4 was deployed, all four claims were bound, and the main, retry, and dead-letter queues were durable and empty. The first approved backup and independent encrypted S3 readback succeeded on December 11. Keep the detailed verification artifacts in the local evidence folder.
 
+See [scheduled backups and isolated recovery](07-recovery.md) for the current procedure. The manual workflow below is an approved fallback only.
+
 ## Scope
 
 | Artifact | Capture and validation |
@@ -27,7 +29,7 @@ The archive contains application rows and exporter state. Keep it in protected s
 Run the backup suite from Windows with the repository Python environment and cached PostgreSQL 17, MongoDB 8, and RabbitMQ 4.2 images in local Docker Desktop. Fixtures use no published TCP ports. S3 signing is tested locally and AWS responses are stubbed.
 
 ```powershell
-Set-Location D:\LibraFlow
+# Start at the checked-out repository root.
 $env:LIBRAFLOW_BACKUP_DOCKER_TEST = '1'
 & .\.venv\Scripts\python.exe -B -m pytest -q -p no:cacheprovider scripts/test_prod_backup.py
 ```
@@ -56,14 +58,14 @@ aws ssm start-session --profile libraflow --region us-east-2 --target i-0f1a37f3
 Open a normal SSM session in a second tab.
 
 ```powershell
-Set-Location D:\LibraFlow
+# Start at the checked-out repository root.
 aws ssm start-session --profile libraflow --region us-east-2 --target i-0f1a37f32f9de0575
 ```
 
 In a third PowerShell tab, measure the script and show its exact size and SHA-256. Keep those variables for the transfer.
 
 ```powershell
-Set-Location D:\LibraFlow
+# Start at the checked-out repository root.
 $script = Get-Item -LiteralPath .\scripts\prod-backup.py
 $digest = (Get-FileHash -LiteralPath $script.FullName -Algorithm SHA256).Hash.ToLowerInvariant()
 "$($script.Length) $digest"
@@ -157,7 +159,7 @@ If a transfer times out, run `verify` first. A verified object means the origina
 
 ## Recovery and retention
 
-Propose one manual backup per working day after the export, plus a backup before significant schema or deployment changes. Retain 14 days in the private bucket, subject to BJIT approval, cost review, and handover disposition. A recurring schedule and automatic expiry are separate decisions.
+The approved timer is described in [ADR 0028](adr/0028-scheduled-backups.md). Automatic expiration remains disabled. The proposed 14-day retention needs separate approval.
 
 Future recovery testing should use an isolated namespace or host with its own credentials and a compatible K3s, Helm, PostgreSQL, MongoDB, and RabbitMQ version. Verify the selected S3 version against the archive receipt and each extracted member against `manifest.json`. Use the recorded chart, image references, and infrastructure configuration. An authorized operator must regenerate or recover Secrets and tokens separately from their protected sources. Review PostgreSQL role SQL against existing bootstrap roles, then restore each custom-format database and compare application counts and relationships. Run `mongorestore` against the isolated destination and compare records and indexes. Recreate RabbitMQ users with isolated credentials before importing definitions. Restore the checkpoint while the isolated exporter is suspended, and validate dates and recorded destination identity before any exporter starts.
 

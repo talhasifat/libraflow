@@ -1,6 +1,6 @@
 # Redmine #660724. Omitting this input keeps the compute plan free of scheduler resources.
 variable "prod_operating_schedule" {
-  description = "Explicit Asia/Dhaka working dates and an optional initial midnight stop for an already-running node."
+  description = "Asia/Dhaka working dates. The original hours apply through the morning of December 22, followed by 09:00–18:30."
   type = object({
     dates             = set(string)
     start_time        = optional(string, "07:45")
@@ -28,7 +28,7 @@ variable "prod_operating_schedule" {
     condition = var.prod_operating_schedule == null ? true : (
       var.prod_operating_schedule.start_time == "07:45" && var.prod_operating_schedule.stop_time == "00:00"
     )
-    error_message = "Use 07:45 starts and following-day 00:00 stops in Asia/Dhaka."
+    error_message = "Keep the historical 07:45 starts and following-day 00:00 stops for events before the cutover."
   }
 
   validation {
@@ -61,23 +61,33 @@ locals {
   schedule_group_arn     = "arn:aws:scheduler:${local.aws_region}:${var.aws_account_id}:schedule-group/${local.schedule_group_name}"
   operating_dates        = var.prod_operating_schedule == null ? toset([]) : var.prod_operating_schedule.dates
   initial_stop_date      = try(var.prod_operating_schedule.initial_stop_date, null)
-  stop_dates = setunion(
-    toset([for date in local.operating_dates : formatdate("YYYY-MM-DD", timeadd("${date}T00:00:00Z", "24h"))]),
-    local.initial_stop_date == null ? toset([]) : toset([local.initial_stop_date])
+  # The December 22 startup already ran. Keep the original next-midnight
+  # resource keys so each future stop is updated in place, without duplicates.
+  hours_cutover = "2026-12-22T00:00:00Z"
+  stop_times = merge(
+    local.initial_stop_date == null ? {} : { (local.initial_stop_date) = "${local.initial_stop_date}T00:00:00" },
+    {
+      for date in local.operating_dates :
+      formatdate("YYYY-MM-DD", timeadd("${date}T00:00:00Z", "24h")) => (
+        timecmp("${date}T00:00:00Z", local.hours_cutover) >= 0 ?
+        "${date}T18:30:00" :
+        "${formatdate("YYYY-MM-DD", timeadd("${date}T00:00:00Z", "24h"))}T${var.prod_operating_schedule.stop_time}:00"
+      )
+    }
   )
   schedule_invocations = merge(
     {
       for date in local.operating_dates : "start-${replace(date, "-", "")}" => {
         action          = "startInstances"
-        when            = "${date}T${var.prod_operating_schedule.start_time}:00"
+        when            = timecmp("${date}T00:00:00Z", local.hours_cutover) > 0 ? "${date}T09:00:00" : "${date}T${var.prod_operating_schedule.start_time}:00"
         retries         = 0
         max_age_seconds = 60
       }
     },
     {
-      for date in local.stop_dates : "stop-${replace(date, "-", "")}" => {
+      for date, stop_time in local.stop_times : "stop-${replace(date, "-", "")}" => {
         action          = "stopInstances"
-        when            = "${date}T${var.prod_operating_schedule.stop_time}:00"
+        when            = stop_time
         retries         = 3
         max_age_seconds = 300
       }

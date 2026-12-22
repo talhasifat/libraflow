@@ -1,0 +1,25 @@
+name: libraflow-dev-loan-logs
+services:
+  loki:
+    image: grafana/loki:3.7.0
+    restart: unless-stopped
+    command: ["-config.file=/etc/loki/libraflow.yaml"]
+    ports: ["127.0.0.1:19108:3100"]
+    volumes:
+      - ./loki.yaml:/etc/loki/libraflow.yaml:ro
+      - /var/lib/libraflow-dev-loan-loki:/var/lib/loki
+    networks:
+      default:
+        aliases: [libraflow-dev-loan-loki]
+  fluent-bit:
+    image: fluent/fluent-bit:4.2.3
+    restart: unless-stopped
+    depends_on: [loki]
+    command: ["-c", "/etc/libraflow-logs/fluent-bit.conf"]
+    volumes:
+      - ./fluent-bit.conf:/etc/libraflow-logs/fluent-bit.conf:ro
+      - ../prod/parsers.conf:/etc/libraflow-logs/parsers.conf:ro
+      - ../prod/log-fields.lua:/etc/libraflow-logs/log-fields.lua:ro
+      - /var/log/containers:/var/log/containers:ro
+      - /var/log/pods:/var/log/pods:ro
+      - /var/lib/libraflow-dev-loan-fluent-bit:/var/lib/fluent-bit

@@ -1,6 +1,8 @@
 # LibraFlow — Master Project Context
 
-Last updated 2026-12-21 | Story #660751
+Updated 2026-12-22 | Repository handover
+
+Use the [current handover guide](660719-aws-foundation.md) for the revised operating hours, CP3 and backup caveats, deployment prerequisites and recovery procedures. Earlier entries record the configuration at the time of each exercise. Git changes alone do not update installed services.
 
 ## Week 4 recovery and security | #660751
 

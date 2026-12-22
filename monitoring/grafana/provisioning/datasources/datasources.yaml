@@ -8,3 +8,9 @@ datasources:
     jsonData:
       authType: default
       defaultRegion: $MONITOR_AWS_REGION
+  - name: LibraFlow DEV logs
+    type: loki
+    uid: libraflow-dev-loan-loki
+    access: proxy
+    url: http://host.docker.internal:19108
+    editable: false

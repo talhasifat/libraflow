@@ -31,6 +31,8 @@ for file in "$stage"/*.jpi; do
 done
 install -m 0644 "$src/casc/jenkins.yaml" "$config/casc/jenkins.yaml"
 install -m 0644 "$src/jobs/libraflow.groovy" "$config/libraflow.groovy"
+install -m 0644 "$src/poll_main.py" "$src/github-known-hosts" "$config/"
+install -m 0644 "$src/libraflow-main-poll.service" "$src/libraflow-main-poll.timer" /etc/systemd/system/
 drop="$stage/ci.conf"
 cat > "$drop" <<'UNIT'
 [Service]
@@ -69,4 +71,10 @@ systemctl daemon-reload
 systemctl restart jenkins
 systemctl is-active --quiet jenkins
 test -s "$home/jobs/libraflow-main-ci/config.xml"
+if [[ -e $config/poll-main ]]; then
+  systemctl start libraflow-main-poll.service
+  systemctl enable --now libraflow-main-poll.timer
+else
+  systemctl disable --now libraflow-main-poll.timer
+fi
 echo 'Native Jenkins active and pipeline job present.'

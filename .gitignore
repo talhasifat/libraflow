@@ -38,3 +38,18 @@ loans-daily.jsonl
 /jenkins/secrets/
 /jenkins/secrets.env
 /reports/
+
+# Workstation access, generated monitoring settings and private recovery inputs
+/.vagrant/
+**/.runtime/
+backend.hcl
+*.pfx
+*.p12
+*.dump
+*.sqlite3
+*.archive.gz
+*.tar.gz
+*.bundle
+*.log
+!*.tfvars.example
+!*.hcl.example

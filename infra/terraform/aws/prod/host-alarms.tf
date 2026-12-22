@@ -48,7 +48,7 @@ resource "aws_sns_topic" "prod_alerts" {
         Resource = local.prod_alert_topic_arn
       },
       {
-        Sid       = "AllowOnlyLibraFlowHostAlarmsToPublish"
+        Sid       = "AllowOnlyLibraFlowProdAlarmsToPublish"
         Effect    = "Allow"
         Principal = { Service = "cloudwatch.amazonaws.com" }
         Action    = "sns:Publish"
@@ -57,7 +57,7 @@ resource "aws_sns_topic" "prod_alerts" {
           StringEquals = { "aws:SourceAccount" = var.aws_account_id }
           ArnEquals = {
             "aws:SourceArn" = [
-              for name in values(local.prod_host_alarm_names) :
+              for name in concat(values(local.prod_host_alarm_names), values(local.prod_readiness_alarm_names)) :
               "arn:aws:cloudwatch:${local.aws_region}:${var.aws_account_id}:alarm:${name}"
             ]
           }

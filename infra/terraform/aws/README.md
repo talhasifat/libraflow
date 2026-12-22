@@ -1,12 +1,14 @@
 # LibraFlow AWS infrastructure
 
-Run the Terraform root that owns the resources you intend to manage. All three roots use the same [project tags](project-tags.json) and separate state.
+Run the Terraform root that owns the resources you intend to manage. The foundation roots use the same [project tags](project-tags.json) and separate state.
 
 | Root | Scope | State |
 | --- | --- | --- |
 | `infra/terraform/aws` | Existing `trainee-30260-libraflow-s3-data-raw` bucket for Redmine #659880 | Existing local state |
 | [`bootstrap`](bootstrap) | Dedicated state bucket, if needed for Redmine #660719 | Local state |
-| [`prod`](prod) | VPC, application security group, EC2 role/profile and five ECR repositories for Redmine #660719 | S3 backend with native locking |
+| [`prod`](prod) | Network, EC2, ECR, power schedules, monitoring and backup controls | S3 backend with native locking |
+| [ci-publisher](ci-publisher) | Jenkins publishing identity | Dedicated PROD S3 key |
+| [dev-ecr-pull](dev-ecr-pull) | DEV registry reader | Dedicated DEV S3 key |
 
 For production setup, approvals and handover, follow the [AWS foundation runbook](../../../docs/660719-aws-foundation.md). The instructions below cover the existing raw-data root.
 

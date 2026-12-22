@@ -49,6 +49,34 @@ class LiveShutdown(unittest.TestCase):
         self.assertEqual(proof["stopAt"],"2026-12-17T18:00:00+00:00")
         self.assertEqual(proof["schedule"],NAME)
 
+    def early_stop(self, key, when):
+        self.summary["Schedules"][0]["Name"] = self.schedule["Name"] = node.STOP_PREFIX + key
+        self.schedule["ScheduleExpression"] = f"at({when})"
+
+    def test_retained_keys_use_actual_deadlines(self):
+        for day in (22, 23, 24, 28, 29):
+            with self.subTest(day=day):
+                key = f"202612{day+1}"
+                self.early_stop(key, f"2026-12-{day}T18:30:00")
+                self.assertEqual(tunnel.power_readback({})["stopAt"], f"2026-12-{day}T12:30:00+00:00")
+
+    def test_early_stop_fails_closed(self):
+        for key, when in [("20261223", "2026-12-23T00:00:00"),
+                          ("20261223", "2026-12-22T18:31:00"),
+                          ("20261224", "2026-12-22T18:30:00"),
+                          ("20261228", "2026-12-27T18:30:00")]:
+            self.early_stop(key, when)
+            with self.subTest(key=key, when=when), self.assertRaises(ValueError):
+                tunnel.power_readback({})
+        self.early_stop("20261223", "2026-12-22T18:30:00")
+        for clock, message in [("11:45:00", "Insufficient time"), ("12:34:59", "retried")]:
+            at = dt.datetime.fromisoformat("2026-12-22T" + clock + "+00:00")
+            with patch.object(tunnel, "now", return_value=at), self.assertRaisesRegex(ValueError, message):
+                tunnel.power_readback({})
+        self.schedule["Target"]["RoleArn"] = "wrong"
+        with self.assertRaisesRegex(ValueError, "Unsafe PROD"):
+            tunnel.power_readback({})
+
     def test_unhealthy_host_cannot_promote(self):
         self.health["InstanceStatuses"][0]["SystemStatus"]["Status"]="impaired"
         with self.assertRaisesRegex(ValueError,"healthy"):

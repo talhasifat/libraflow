@@ -43,6 +43,17 @@ def preflight():
     return env
 
 
+# These five Scheduler resources kept their original midnight keys when
+# their stop times moved earlier. Only these exact Dhaka timestamps qualify.
+EARLY_STOPS = {
+    "20261223": "2026-12-22T18:30:00",
+    "20261224": "2026-12-23T18:30:00",
+    "20261225": "2026-12-24T18:30:00",
+    "20261229": "2026-12-28T18:30:00",
+    "20261230": "2026-12-29T18:30:00",
+}
+
+
 def power_readback(env):
     """Read the assigned instance and its enabled one-time shutdowns."""
     def aws(service, command, *args):
@@ -80,7 +91,11 @@ def power_readback(env):
                 target["RoleArn"] == "arn:aws:iam::072262450408:role/trainee-30260-libraflow-role-scheduler" and
                 json.loads(target["Input"]) == {"InstanceIds": [INSTANCE]} and expression, "Unsafe PROD shutdown target")
         at = dt.datetime.fromisoformat(expression[1]).replace(tzinfo=zone).astimezone(dt.timezone.utc)
-        require(at.astimezone(zone).strftime("%Y%m%d") == name[len(STOP_PREFIX):], "Shutdown name differs from date")
+        key = name[len(STOP_PREFIX):]
+        if key in EARLY_STOPS:
+            require(expression[1] == EARLY_STOPS[key], "Unexpected rescheduled shutdown time")
+        else:
+            require(at.astimezone(zone).strftime("%Y%m%d") == key, "Shutdown name differs from date")
         retry = target.get("RetryPolicy", {}).get("MaximumEventAgeInSeconds", 86400)
         require(type(retry) is int and 0 <= retry <= 86400, "Invalid shutdown retry age")
         require(not at <= observed <= at + dt.timedelta(seconds=retry), "A scheduled PROD shutdown may still be retried")

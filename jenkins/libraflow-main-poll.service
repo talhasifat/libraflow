@@ -1,0 +1,25 @@
+[Unit]
+Description=Check GitHub main for merged LibraFlow application changes
+After=network-online.target jenkins.service
+ConditionPathExists=/etc/libraflow/ci/poll-main
+
+[Service]
+Type=oneshot
+DynamicUser=yes
+StateDirectory=libraflow-main-poll
+StateDirectoryMode=0700
+WorkingDirectory=/var/lib/libraflow-main-poll
+LoadCredential=GITHUB_DEPLOY_KEY:/etc/libraflow/jenkins-secrets/GITHUB_DEPLOY_KEY
+LoadCredential=CI_ADMIN_PASSWORD:/etc/libraflow/jenkins-secrets/CI_ADMIN_PASSWORD
+Environment=GIT_TERMINAL_PROMPT=0
+UMask=0077
+NoNewPrivileges=yes
+PrivateTmp=yes
+PrivateDevices=yes
+ProtectSystem=strict
+ProtectHome=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectControlGroups=yes
+TimeoutStartSec=150
+ExecStart=/usr/bin/python3 -I /etc/libraflow/ci/poll_main.py
