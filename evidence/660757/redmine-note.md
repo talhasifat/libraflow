@@ -1,0 +1,9 @@
+﻿## Task #660757 · PASS · MH06 and MH08
+
+On December 22, both December 14 reruns completed all four tasks. Silver retained 18 loans with 18 distinct IDs. Both runs changed zero Bronze or Silver rows. The dashboard stayed at 18 borrows and 11 returns across six dates. [Run 735651582211875](https://dbc-c1a34bef-fdf6.cloud.databricks.com/jobs/1027691409186832/runs/735651582211875) · [Run 857241774089561](https://dbc-c1a34bef-fdf6.cloud.databricks.com/jobs/1027691409186832/runs/857241774089561)
+
+An external S3-to-volume backfill recovered December 4 with one borrow and one return. Replaying that file against a newer isolated loan preserved the correction. [Backfill 979964132345324](https://github.com/talhasifat/libraflow/blob/e951710/evidence/660757/historical-backfill.json) · [Stale replay 857618042988380](https://github.com/talhasifat/libraflow/blob/e951710/evidence/660757/stale-backfill.json)
+
+After dropping the three isolated tables, all 15 retained inputs replayed successfully in 20 minutes 46.1 seconds from staged files. The last run was 345872119722613. Two-way comparisons found zero differences across all nine Silver business fields and every daily Gold total matched. All S3 versions and checksums matched before and after. The exporter remained enabled and the temporary resources were removed. [Run index and reconciliation](https://github.com/talhasifat/libraflow/blob/e951710/evidence/660757/README.md) · [Rebuilt dashboard](https://github.com/talhasifat/libraflow/blob/e951710/evidence/660757/dashboard-rebuilt.png)
+
+Coverage includes December 4 and December 8–21. December 5–7 have no retained inputs. Saved receipts preserve the temporary job results after cleanup. [Runbook de7ca0e](https://github.com/talhasifat/libraflow/commit/de7ca0ee6c9a691c412979f280a01fa789b30724) · [Evidence e951710](https://github.com/talhasifat/libraflow/commit/e951710f8f9e89d32666ae0e8f61aee09389e3d6)
