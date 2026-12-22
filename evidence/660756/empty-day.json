@@ -1,0 +1,32 @@
+{
+  "observed_utc": "2026-12-22T04:21:39.003577+00:00",
+  "run_id": 368878942682908,
+  "url": "https://dbc-c1a34bef-fdf6.cloud.databricks.com/?o=7474649843224394#job/1027691409186832/run/368878942682908",
+  "parameters": {
+    "export_path": "/Volumes/workspace/default/libraflow_checkpoint1/loans/date=2026-12-20/loans-daily.jsonl",
+    "export_date": "2026-12-20",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "expected_rows": "0",
+    "borrows": "0",
+    "returns": "0"
+  },
+  "tasks": [
+    {
+      "key": "process_gold",
+      "result": "SUCCESS"
+    },
+    {
+      "key": "refresh_daily_report_dashboard",
+      "result": "SUCCESS"
+    },
+    {
+      "key": "validate_loan_export",
+      "result": "SUCCESS"
+    },
+    {
+      "key": "process_bronze_silver",
+      "result": "SUCCESS"
+    }
+  ],
+  "reason": "No source rows updated during the closed Asia/Dhaka extraction window."
+}

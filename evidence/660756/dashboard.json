@@ -1,0 +1,40 @@
+{
+  "observed_utc": "2026-12-22T04:14:41.056269+00:00",
+  "id": "01f1fa9cd92e15c28a901e091c300903",
+  "url": "https://dbc-c1a34bef-fdf6.cloud.databricks.com/dashboardsv3/01f1fa9cd92e15c28a901e091c300903/published",
+  "published": {
+    "revision_create_time": "2026-12-18T04:40:54.988Z",
+    "warehouse_id": "bc289d0593056d3f",
+    "embed_credentials": false
+  },
+  "dataset": {
+    "name": "loans_gold_daily",
+    "displayName": "Gold Daily Business Report",
+    "config": {
+      "version": "1.1",
+      "source": "workspace.default.loans_gold_daily",
+      "dimensions": [
+        {
+          "name": "Report Date",
+          "expr": "report_date"
+        }
+      ],
+      "measures": [
+        {
+          "name": "Books Borrowed",
+          "expr": "SUM(books_borrowed)"
+        },
+        {
+          "name": "Books Returned",
+          "expr": "SUM(books_returned)"
+        },
+        {
+          "name": "Last Refresh",
+          "expr": "MAX(refreshed_at)"
+        }
+      ]
+    }
+  },
+  "job_id": 1027691409186832,
+  "on_failure_recipient_count": 1
+}

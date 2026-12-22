@@ -1,0 +1,27 @@
+{
+  "observed_utc": "2026-12-22T04:24:38.2025046Z",
+  "source": "Signed-in Gmail inbox, matching message rows in search results",
+  "receipt_date": "2026-12-22",
+  "timezone": "Asia/Dhaka",
+  "owner_confirmed": true,
+  "messages": [
+    {
+      "run": "1112990089810553",
+      "subject": "[7474649843224394] Error in run 1112990089810553 of 'Untitled'",
+      "local_receipt_time": "10:15\u202fAM",
+      "inbox_label": true,
+      "preview": "Job Run, 1112990089810553. Status, Failed. Started at, 2026-12-22 04:15:17 UTC. Duration, 28s. Launched, Manually. Open in Databricks",
+      "run_url": "https://dbc-c1a34bef-fdf6.cloud.databricks.com/jobs/1027691409186832/runs/1112990089810553",
+      "verified_email_link_destination": "Databricks run 1112990089810553"
+    },
+    {
+      "run": "926530143512938",
+      "subject": "[7474649843224394] Error in run 926530143512938 of 'Untitled'",
+      "local_receipt_time": "10:16\u202fAM",
+      "inbox_label": true,
+      "preview": "Job Run, 926530143512938. Status, Failed. Started at, 2026-12-22 04:16:35 UTC. Duration, 23s. Launched, Manually. Open in Databricks",
+      "run_url": "https://dbc-c1a34bef-fdf6.cloud.databricks.com/jobs/1027691409186832/runs/926530143512938",
+      "verified_email_link_destination": "Databricks run 926530143512938"
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "observed_utc": "2026-12-22T04:21:05.342465+00:00",
+  "query": "SELECT sum(books_borrowed) AS books_borrowed,sum(books_returned) AS books_returned FROM workspace.default.loans_gold_daily",
+  "statement_id": "01f1fdbf-1a40-1d00-847c-be5c9acc31b0",
+  "columns": [
+    "books_borrowed",
+    "books_returned"
+  ],
+  "rows": [
+    [
+      "17",
+      "10"
+    ]
+  ]
+}

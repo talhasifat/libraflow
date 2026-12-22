@@ -1,0 +1,61 @@
+{
+  "observed_utc": "2026-12-22T04:21:01.519174+00:00",
+  "query": "WITH events AS (\n  SELECT CAST(timestampadd(MINUTE,360,borrowed_at) AS DATE) AS report_date, loan_id, 'borrow' AS kind\n  FROM workspace.default.loans_silver WHERE borrowed_at IS NOT NULL\n  UNION ALL\n  SELECT CAST(timestampadd(MINUTE,360,returned_at) AS DATE) AS report_date, loan_id, 'return' AS kind\n  FROM workspace.default.loans_silver WHERE returned_at IS NOT NULL\n), expected AS (\n  SELECT report_date,count(DISTINCT CASE WHEN kind='borrow' THEN loan_id END) AS borrows,\n         count(DISTINCT CASE WHEN kind='return' THEN loan_id END) AS returns\n  FROM events GROUP BY report_date\n), gold AS (\n  SELECT report_date,count(*) AS rows,min(books_borrowed) AS borrows,min(books_returned) AS returns\n  FROM workspace.default.loans_gold_daily GROUP BY report_date\n)\nSELECT coalesce(e.report_date,g.report_date) AS report_date,e.borrows AS silver_borrows,e.returns AS silver_returns,\n       g.borrows AS gold_borrows,g.returns AS gold_returns,g.rows AS gold_rows,current_timezone() AS sql_timezone\nFROM expected e FULL OUTER JOIN gold g USING (report_date)\nORDER BY report_date",
+  "statement_id": "01f1fdbf-176e-122a-a6af-574954a6ccf0",
+  "columns": [
+    "report_date",
+    "silver_borrows",
+    "silver_returns",
+    "gold_borrows",
+    "gold_returns",
+    "gold_rows",
+    "sql_timezone"
+  ],
+  "rows": [
+    [
+      "2026-12-04",
+      "1",
+      "1",
+      "1",
+      "1",
+      "1",
+      "Etc/UTC"
+    ],
+    [
+      "2026-12-10",
+      "10",
+      "4",
+      "10",
+      "4",
+      "1",
+      "Etc/UTC"
+    ],
+    [
+      "2026-12-11",
+      "4",
+      "3",
+      "4",
+      "3",
+      "1",
+      "Etc/UTC"
+    ],
+    [
+      "2026-12-14",
+      "1",
+      "1",
+      "1",
+      "1",
+      "1",
+      "Etc/UTC"
+    ],
+    [
+      "2026-12-18",
+      "1",
+      "1",
+      "1",
+      "1",
+      "1",
+      "Etc/UTC"
+    ]
+  ]
+}

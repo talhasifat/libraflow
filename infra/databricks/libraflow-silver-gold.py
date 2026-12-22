@@ -50,6 +50,23 @@ daily_updates = (
     )
 )
 
+# Check the candidate report before the Delta write and dashboard refresh.
+# Completed-date replays can require both totals even for partial extracts.
+dbutils.widgets.dropdown("verify_complete_date", "false", ["false", "true"])
+verify_complete_date = dbutils.widgets.get("verify_complete_date") == "true"
+report_date = dbutils.widgets.get("export_date")
+candidate = daily_updates.where(F.col("report_date") == F.lit(report_date).cast("date")).first()
+for measure in ("borrows", "returns"):
+    expected = int(dbutils.widgets.get(measure))
+    column = {"borrows": "books_borrowed", "returns": "books_returned"}[measure]
+    observed = candidate[column] if candidate else 0
+    covered = dbutils.jobs.taskValues.get(
+        taskKey="validate_loan_export", key=f"all_{measure}_in_file", default=False
+    )
+    if observed > expected or ((verify_complete_date or covered) and observed != expected):
+        raise ValueError(f"{report_date} {measure}: source={expected}, candidate report={observed}")
+    print(f"{report_date} {measure}: source={expected}, candidate report={observed}")
+
 daily_updates.createOrReplaceTempView("gold_daily_updates")
 
 spark.sql(f"""

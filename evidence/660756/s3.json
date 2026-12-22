@@ -1,0 +1,21 @@
+{
+  "observed_utc": "2026-12-22T04:14:39.584046+00:00",
+  "key": "loans/date=2026-12-14/loans-daily.jsonl",
+  "version": "aWXHiSCVj4Dn799V2qfgFwnM8E7LwQsP",
+  "sha256": "83afcbb49faba8fdc59f35a295492c38402de018ee8805283e13fb27b8e167b2",
+  "bytes": 376,
+  "records": 1,
+  "columns": [
+    "book_id",
+    "book_title",
+    "borrowed_at",
+    "created_at",
+    "due_at",
+    "loan_id",
+    "returned_at",
+    "status",
+    "updated_at"
+  ],
+  "borrows": 1,
+  "returns": 1
+}
