@@ -76,11 +76,15 @@ run "disabled_schedule" {
   assert {
     condition = alltrue([
       for date in var.prod_operating_schedule.dates :
-      aws_scheduler_schedule.prod["start-${replace(date, "-", "")}"].schedule_expression == "at(${date}T07:45:00)" &&
+      aws_scheduler_schedule.prod["start-${replace(date, "-", "")}"].schedule_expression == (
+        contains(["2026-12-23", "2026-12-24", "2026-12-28", "2026-12-29"], date) ? "at(${date}T09:00:00)" : "at(${date}T07:45:00)"
+      ) &&
       aws_scheduler_schedule.prod["stop-${formatdate("YYYYMMDD", timeadd("${date}T00:00:00Z", "24h"))}"].schedule_expression ==
-      "at(${formatdate("YYYY-MM-DD", timeadd("${date}T00:00:00Z", "24h"))}T00:00:00)"
+      (contains(["2026-12-22", "2026-12-23", "2026-12-24", "2026-12-28", "2026-12-29"], date) ?
+        "at(${date}T18:30:00)" : "at(${formatdate("YYYY-MM-DD", timeadd("${date}T00:00:00Z", "24h"))}T00:00:00)"
+      )
     ]) && aws_scheduler_schedule.prod["stop-20261210"].schedule_expression == "at(2026-12-10T00:00:00)"
-    error_message = "Each start must have a following-midnight stop, plus the initial stop for the running node."
+    error_message = "Keep elapsed events unchanged, stop at 18:30 from December 22 and start at 09:00 from December 23."
   }
 
   assert {
@@ -196,4 +200,40 @@ run "late_initial_stop_rejected" {
     prod_operating_schedule = { dates = ["2026-12-10"], initial_stop_date = "2026-12-11" }
   }
   expect_failures = [var.prod_operating_schedule]
+}
+
+run "handover_observability_and_backup" {
+  command = plan
+
+  variables {
+    prod_operating_schedule = {
+      dates   = ["2026-12-22", "2026-12-23", "2026-12-24", "2026-12-28", "2026-12-29"]
+      enabled = true
+    }
+    monitoring_enabled           = true
+    prod_alert_email             = "operator@example.invalid"
+    prod_readiness_instance_id   = "i-0123456789abcdef0"
+    enable_backup_bucket         = true
+    enable_backup_host_s3_access = true
+  }
+
+  assert {
+    condition = (
+      length(aws_cloudwatch_metric_alarm.prod_readiness) == 15 &&
+      length(aws_cloudwatch_metric_alarm.prod_host_high) == 2 &&
+      length(aws_cloudwatch_log_group.monitoring) == 6 &&
+      alltrue([for g in aws_cloudwatch_log_group.monitoring : g.retention_in_days == 7]) &&
+      length(aws_iam_role_policy.app_backup) == 1 &&
+      alltrue([for s in aws_scheduler_schedule.prod : s.state == "ENABLED"])
+    )
+    error_message = "Preserve both alarm sets, seven-day logs, scheduled backup policy and enabled calendar."
+  }
+}
+
+run "backup_permission_requires_bucket" {
+  command = plan
+  variables {
+    enable_backup_host_s3_access = true
+  }
+  expect_failures = [var.enable_backup_host_s3_access]
 }

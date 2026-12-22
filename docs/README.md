@@ -1,4 +1,8 @@
-# LibraFlow | Week 1 planning and evidence package
+# LibraFlow documentation
+
+Start with the [December handover guide](660719-aws-foundation.md). Earlier planning material below records the original design.
+
+## Week 1 planning and evidence package
 
 **BJIT Academy — YSD Batch 6 | DevOps & Cloud Engineering**  
 **Engineer:** Talha Hossain SIfat | **Trainee ID:** 30260  

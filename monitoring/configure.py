@@ -44,6 +44,7 @@ MAROON = "#842C43"
 AMBER = "#70491B"
 ENVIRONMENT = '${environment:regex}'
 SERVICE = '${service:regex}'
+DEV_LOG_SOURCE_UID = "libraflow-dev-loan-loki"
 HEALTH = f'{{job="libraflow-health",environment=~"dev|prod",environment=~"{ENVIRONMENT}",service=~"{SERVICE}"}}'
 SUCCESS = f"probe_success{HEALTH}"
 READINESS = f"({SUCCESS} and (up{HEALTH} == 1)) or (0 * (up{HEALTH} == 0))"
@@ -218,6 +219,12 @@ def dashboard_row(panels, **settings):
     return resource("RowsLayoutRow", layout=resource("GridLayout", items=items), **settings)
 
 
+def environment_visibility(environment):
+    return resource("ConditionalRenderingGroup", visibility="show", condition="and", items=[
+        resource("ConditionalRenderingVariable", variable="environment", operator="equals", value=environment),
+    ])
+
+
 def dashboard():
     panels = [
         stat(1, "Ready services", f"sum({READINESS})", "short", thresholds(TEAL),
@@ -243,18 +250,29 @@ def dashboard():
         service_table(),
     ]
     host, dev = diagnostic_rows()
+    dev_log_query = (f'{{environment="dev",environment=~"{ENVIRONMENT}",'
+                     f'namespace="libraflow-dev",service_name=~"{SERVICE}"}}')
+    dev_logs = panel(19, "DEV application logs", (0, 0, 24, 13), "logs",
+                     [dict(refId="A", expr=dev_log_query, queryType="range", editorMode="code", maxLines=250)],
+                     datasource="loki", options=dict(showTime=True, showLabels=True,
+                                                      showLogDetails=True, wrapLogMessage=True))
+    dev_logs["datasource"]["uid"] = DEV_LOG_SOURCE_UID
+    prod_logs = panel(20, "PROD application logs", (0, 0, 24, 4), "text",
+                      options=dict(mode="markdown", content="Grafana needs an approved CloudWatch reader profile to display PROD logs."))
     variables = [
         selector("environment", "Environment", [("DEV", "dev"), ("PROD", "prod")]),
         selector("service", "Service", [("Frontend", "frontend"), ("User", "user-service"),
                                        ("Book", "book-service"), ("Loan", "loan-service"),
                                        ("Notification", "notification-service")]),
     ]
-    visibility = resource("ConditionalRenderingGroup", visibility="show", condition="and", items=[
-        resource("ConditionalRenderingVariable", variable="environment", operator="equals", value="dev"),
-    ])
-    rows = [dashboard_row(panels, hideHeader=True), dashboard_row(host, title="Host resources"),
-            dashboard_row(dev, title="DEV diagnostics", collapse=True, conditionalRendering=visibility)]
-    spec = resource("Dashboard", elements={f"panel-{item['id']}": dashboard_panel(item) for item in panels + host + dev},
+    dev_visibility = environment_visibility("dev")
+    rows = [dashboard_row(panels, hideHeader=True),
+            dashboard_row([dev_logs], hideHeader=True, conditionalRendering=dev_visibility),
+            dashboard_row([prod_logs], hideHeader=True, conditionalRendering=environment_visibility("prod")),
+            dashboard_row(host, title="Host resources"),
+            dashboard_row(dev, title="DEV diagnostics", collapse=True, conditionalRendering=dev_visibility)]
+    elements = panels + host + dev + [dev_logs, prod_logs]
+    spec = resource("Dashboard", elements={f"panel-{item['id']}": dashboard_panel(item) for item in elements},
                     layout=resource("RowsLayout", rows=rows),
                     title="LibraFlow DEV and PROD", cursorSync="Crosshair",
                     description="Service readiness, availability, latency and host metrics for DEV and PROD.",

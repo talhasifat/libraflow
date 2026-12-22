@@ -8,6 +8,7 @@ from pathlib import Path
 import socket
 import sqlite3
 import subprocess
+import sys
 import tarfile
 import time
 from unittest.mock import Mock
@@ -96,6 +97,100 @@ def test_s3_signature_and_readback():
     public["RestrictPublicBuckets"] = False
     with pytest.raises(backup.BackupError, match="public access blocked"):
         backup.verify_s3(client, receipt)
+
+
+@pytest.mark.parametrize("fail_step", [None, "put", "readback", "exporter"])
+def test_scheduled_backup_verifies_exact_version_and_vetoes_failures(monkeypatch, tmp_path, fail_step):
+    archive = tmp_path / ARCHIVE
+    archive.write_bytes(b"synthetic archive")
+    measurement = {"archive": archive.name, **backup.digest(archive)}
+    checksum = backup.upload_headers(measurement)["x-amz-checksum-sha256"]
+    calls = []
+
+    def s3(_label, args):
+        calls.append(args[2])
+        assert args[args.index("--key") + 1] == backup.object_key(archive.name)
+        if args[2] == "put-object":
+            assert args[args.index("--if-none-match") + 1] == "*"
+            assert args[args.index("--checksum-sha256") + 1] == checksum
+            return json.dumps({"VersionId": "null" if fail_step == "put" else "sealed-version", "ChecksumSHA256": checksum})
+        assert "--version-id" not in args
+        assert args[args.index("--checksum-mode") + 1] == "ENABLED"
+        Path(args[-1]).write_bytes(b"corrupted payload" if fail_step == "readback" else archive.read_bytes())
+        return json.dumps({"VersionId": "sealed-version", "ChecksumSHA256": checksum,
+                           "ServerSideEncryption": "AES256", "ContentLength": measurement["bytes"]})
+
+    def guard(seconds):
+        assert seconds == 60
+        if fail_step == "exporter":
+            raise backup.BackupError("Exporter is active.")
+
+    monkeypatch.setattr(backup, "run", s3)
+    monkeypatch.setattr(backup, "exporter_guard", guard)
+    if fail_step is None:
+        verified = backup.publish_scheduled(archive, measurement)
+        assert verified["version_id"] == "sealed-version"
+        assert verified["sha256"] == measurement["sha256"]
+    else:
+        with pytest.raises(backup.BackupError):
+            backup.publish_scheduled(archive, measurement)
+    assert calls == (["put-object"] if fail_step == "put" else ["put-object", "get-object"])
+
+
+@pytest.mark.parametrize("failure, diagnostic, calls", [
+    (None, "", ["put-object", "get-object"]),
+    ("generation", "PostgreSQL dump failed.", []),
+    ("upload", "Upload scheduled backup failed.", ["put-object"]),
+    ("missing checksum", "S3 did not return the uploaded backup version and checksum.", ["put-object"]),
+    ("wrong checksum", "Stored backup version, encryption, size or SHA-256 failed verification.", ["put-object", "get-object"]),
+    ("wrong version", "Stored backup version, encryption, size or SHA-256 failed verification.", ["put-object", "get-object"]),
+])
+def test_scheduled_command_reports_outcome(monkeypatch, tmp_path, capsys, failure, diagnostic, calls):
+    archive = tmp_path / ARCHIVE
+    archive.write_bytes(b"synthetic archive")
+    measurement = {"archive": archive.name, **backup.digest(archive)}
+    checksum = backup.upload_headers(measurement)["x-amz-checksum-sha256"]
+    observed = []
+
+    def collect(publish):
+        if failure == "generation":
+            raise backup.BackupError(diagnostic)
+        print(json.dumps(publish(archive, measurement)))
+
+    def aws(label, args):
+        action = args[2]
+        observed.append(action)
+        if action == "put-object":
+            if failure == "upload":
+                raise backup.BackupError(f"{label} failed.")
+            response = {"VersionId": "written-version"}
+            if failure != "missing checksum":
+                response["ChecksumSHA256"] = checksum
+            return json.dumps(response)
+        Path(args[-1]).write_bytes(archive.read_bytes())
+        return json.dumps({
+            "VersionId": "different-version" if failure == "wrong version" else "written-version",
+            "ChecksumSHA256": "incorrect" if failure == "wrong checksum" else checksum,
+            "ServerSideEncryption": "AES256",
+            "ContentLength": measurement["bytes"],
+        })
+
+    monkeypatch.setattr(sys, "argv", ["prod-backup.py", "scheduled"])
+    monkeypatch.setattr(backup, "collect", collect)
+    monkeypatch.setattr(backup, "run", aws)
+    monkeypatch.setattr(backup, "exporter_guard", Mock())
+
+    assert backup.main() == (1 if failure else 0)
+    output = capsys.readouterr()
+    assert observed == calls
+    if failure:
+        assert output.err.strip() == f"Backup failed: {diagnostic}"
+        assert not output.out
+    else:
+        receipt = json.loads(output.out)
+        assert receipt["version_id"] == "written-version"
+        assert receipt["sha256"] == measurement["sha256"]
+        assert not output.err
 
 
 def test_one_shot_grant_receiver_stays_on_loopback(monkeypatch, capsys):

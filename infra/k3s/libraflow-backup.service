@@ -1,0 +1,9 @@
+[Unit]
+Description=Collect and verify a LibraFlow PROD backup
+
+[Service]
+Type=oneshot
+UMask=0077
+Nice=10
+TimeoutStartSec=12min
+ExecStart=/usr/bin/env -i PATH=/usr/local/bin:/usr/bin:/bin HOME=/root AWS_CONFIG_FILE=/dev/null AWS_SHARED_CREDENTIALS_FILE=/dev/null AWS_PAGER= AWS_RETRY_MODE=standard AWS_MAX_ATTEMPTS=2 /usr/bin/python3 -IB /usr/local/lib/libraflow/prod-backup.py scheduled

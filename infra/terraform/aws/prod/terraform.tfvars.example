@@ -10,3 +10,16 @@ additional_reserved_cidrs = []
 
 # Optional override after verifying a new Canonical Ubuntu Noble AMI in us-east-2.
 # prod_ami_id = "ami-05ae021d2a6f8d5a2"
+
+# Protected PROD overlay. Fill locally after reconciling the current state.
+# All four switches below must be true to retain the deployed feature set.
+# Do not plan the existing stack with the disabled template values.
+monitoring_enabled           = false
+enable_backup_bucket         = false
+enable_backup_host_s3_access = false
+enable_loan_export_iam        = false
+prod_alert_email              = null # Approved SNS recipient, subscription confirmation required.
+prod_readiness_instance_id    = null # Assigned tagged node ID. Required for the 15 readiness alarms.
+# Also supply schedule.tfvars with enabled = true for the approved one-shot calendar.
+# Leave an individual override empty when enabling the full calendar.
+prod_enabled_schedule_keys = []

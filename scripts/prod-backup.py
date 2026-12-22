@@ -15,6 +15,7 @@ import re
 import shutil
 import socket
 import sqlite3
+import stat
 import subprocess
 import sys
 import tarfile
@@ -33,6 +34,7 @@ KUBECONFIG = "/etc/rancher/k3s/k3s.yaml"
 CHECKPOINT = "libraflow-loan-export-state"
 EXPORTER = "libraflow-loan-export"
 BACKUPS = Path("/var/lib/libraflow/backups")
+PENDING_RELEASE = Path("/var/lib/libraflow/deployments/pending.json")
 MAX_BYTES = 512 * 1024 * 1024
 UPLOAD_TYPE = "application/x-tar"
 GRANT_PORT = 16628
@@ -294,7 +296,7 @@ def archive_backup(directory, target):
     return {"archive": target.name, **measurement, "manifest": manifest}
 
 
-def collect():
+def collect(publish=None):
     import fcntl
     import resource
 
@@ -308,11 +310,17 @@ def collect():
         raise BackupError("Insufficient free disk for a bounded backup and its archive.")
     resource.setrlimit(resource.RLIMIT_FSIZE, (MAX_BYTES, MAX_BYTES))
     archive_name = f"libraflow-prod-{datetime.now(timezone.utc):%Y%m%dT%H%M%SZ}-{uuid4().hex[:8]}.tar"
-    with (BACKUPS / ".collect.lock").open("a") as lock:
+    fd = os.open(BACKUPS / ".collect.lock", os.O_RDWR | os.O_CREAT | os.O_NOFOLLOW, 0o600)
+    with os.fdopen(fd, "r+b") as lock:
+        info = os.fstat(lock.fileno())
+        if not stat.S_ISREG(info.st_mode) or info.st_uid != 0 or info.st_nlink != 1 or stat.S_IMODE(info.st_mode) != 0o600:
+            raise BackupError("The shared backup lock must be a private root-owned file.")
         try:
             fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
         except BlockingIOError:
             raise BackupError("Another backup collection is active.") from None
+        if publish is not None and os.path.lexists(PENDING_RELEASE):
+            raise BackupError("A pending PROD release must be reconciled before the scheduled backup.")
         with tempfile.TemporaryDirectory(dir=BACKUPS, prefix="collect-") as work:
             stage = Path(work)
             data = stage / "data"
@@ -324,8 +332,11 @@ def collect():
             state = checkpoint(data, cron)
             write_json(data / "recovery.json", recovery_metadata(cron, state))
             receipt = archive_backup(data, stage / archive_name)
-            # Publish only the complete archive. Hard-link creation fails if a name already exists.
-            os.link(stage / archive_name, BACKUPS / archive_name)
+            if publish is None:
+                # Publish only the complete archive. Hard-link creation fails if the name exists.
+                os.link(stage / archive_name, BACKUPS / archive_name)
+            else:
+                receipt = publish(stage / archive_name, receipt)
     print(json.dumps(receipt))
 
 
@@ -339,6 +350,33 @@ def object_key(name):
     if not ARCHIVE_NAME.fullmatch(name):
         raise BackupError("Expected a timestamped LibraFlow PROD archive name.")
     return f"prod/libraflow/{name}"
+
+
+def publish_scheduled(path, measurement):
+    """Use the node role and verify the uploaded version before reporting success."""
+    scope = ["--region", REGION, "--output", "json", "--no-cli-pager", "--bucket", BUCKET,
+             "--key", object_key(path.name), "--expected-bucket-owner", ACCOUNT]
+    checksum = upload_headers(measurement)["x-amz-checksum-sha256"]
+    put = json.loads(run("Upload scheduled backup", ["aws", "s3api", "put-object", *scope,
+                         "--body", str(path), "--if-none-match", "*", "--checksum-sha256", checksum,
+                         "--content-type", UPLOAD_TYPE, "--server-side-encryption", "AES256"]))
+    version = put.get("VersionId")
+    if not version or version == "null" or put.get("ChecksumSHA256") != checksum:
+        raise BackupError("S3 did not return the uploaded backup version and checksum.")
+
+    # The node can read the current object. Require S3 to identify it as the version just written.
+    readback = path.with_name("s3-readback.tar")
+    stored = json.loads(run("Read the scheduled backup object", ["aws", "s3api", "get-object", *scope,
+                            "--checksum-mode", "ENABLED", str(readback)]))
+    if (stored.get("VersionId") != version or stored.get("ChecksumSHA256") != checksum
+            or stored.get("ServerSideEncryption") != "AES256" or stored.get("ContentLength") != measurement["bytes"]
+            or digest(readback) != {"bytes": measurement["bytes"], "sha256": measurement["sha256"]}):
+        raise BackupError("Stored backup version, encryption, size or SHA-256 failed verification.")
+
+    # Check for exporter activity again before reporting the scheduled backup as successful.
+    exporter_guard(60)
+    return {**measurement, "bucket": BUCKET, "key": object_key(path.name), "version_id": version,
+            "encryption": "AES256", "verified_utc": datetime.now(timezone.utc).isoformat()}
 
 
 def require_prod_host():
@@ -481,6 +519,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     commands = parser.add_subparsers(dest="command", required=True)
     commands.add_parser("collect")
+    commands.add_parser("scheduled")
     idle = commands.add_parser("exporter-idle")
     idle.add_argument("seconds", type=int, choices=(420, 600, 900), help="Required dispatch-free interval")
     sender = commands.add_parser("upload")
@@ -491,6 +530,8 @@ def main():
     try:
         if args.command == "collect":
             collect()
+        elif args.command == "scheduled":
+            collect(publish_scheduled)
         elif args.command == "exporter-idle":
             require_prod_host()
             exporter_guard(args.seconds)

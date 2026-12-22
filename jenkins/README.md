@@ -4,7 +4,7 @@ Operational DEV is the Vagrant VM **libraflow-dev**, 192.168.56.57, under `D:\Vi
 
 ## Bootstrap and access
 
-From an approved clean checkout on the DEV VM, run `sudo bash jenkins/bootstrap.sh`, then `sudo python3 jenkins/verify-native.py Jenkinsfile`. Bootstrap verifies each plugin archive against the pinned SHA-256 from the official core-specific update center, installs config, and restarts the existing service. The job is defined via Job DSL and polls main every five minutes when enabled. Existing Jenkins home, build history and local admin remain in place. Back up Jenkins home, protected source credentials and the CI success markers before disaster recovery. Keep security backups out of Git. On recovery rerun bootstrap and verification on the correct DEV hostname. Restore success markers only with matching job history; missing markers produce a full gate.
+From an approved clean checkout on the DEV VM, run `sudo bash jenkins/bootstrap.sh`, then `sudo python3 jenkins/verify-native.py Jenkinsfile`. Bootstrap verifies each plugin archive against the pinned SHA-256 from the official core-specific update center, installs config, and restarts the existing service. Job DSL defines the job and a DEV systemd timer filters application merges before submitting builds. Existing Jenkins home, build history and local admin remain in place. Back up Jenkins home, protected source credentials and the CI success markers before disaster recovery. Keep security backups out of Git. On recovery rerun bootstrap and verification on the correct DEV hostname. Restore success markers only with matching job history; missing markers produce a full gate.
 
 | Purpose | Credential and access | Supply, lifetime and consumer |
 |---|---|---|
@@ -17,6 +17,14 @@ From an approved clean checkout on the DEV VM, run `sudo bash jenkins/bootstrap.
 On operational DEV, bootstrap pins the official GitHub Ed25519 host key and creates the protected deploy key. For a fresh installation register only the public file at /etc/libraflow/jenkins-secrets/GITHUB_DEPLOY_KEY.pub in the existing repository deploy-key settings. Leave write access unchecked. The December 14 key registration ID is 173166142.
 
 After reviewed source is on protected main and the GitHub credential is ready, the owner can enable polling with `sudo touch /etc/libraflow/ci/poll-main` and repeat bootstrap. ECR writes additionally require explicit authorization, a verified restricted AWS issuer and root-owned `/etc/libraflow/ci/publish-ecr`. Grant GetAuthorizationToken on * and repository-scoped DescribeRepositories, BatchGetImage, BatchCheckLayerAvailability, InitiateLayerUpload, UploadLayerPart, CompleteLayerUpload and PutImage on the five verified repositories. Validate any extra pull action required by the provider, the mandatory role boundary and trust before provisioning. Avoid deletion grants. Do not enable either switch during bootstrap.
+
+## Automatic builds
+
+On operational DEV, `libraflow-main-poll.timer` checks GitHub main every five minutes while `/etc/libraflow/ci/poll-main` is present. The Jenkins job has no additional SCM trigger. The first poll records the current tip without building it. The poller uses a bare repository, the existing read-only GitHub key and pinned host key. It submits a build to the local Jenkins job using the existing CI administrator credential from systemd. Treat the installed poller and units as trusted controller configuration. No repository code runs during polling.
+
+Use GitHub **Create a merge commit** for application PRs. The poller checks two-parent merges on the first-parent history. Direct pushes, squash and rebase commits do not trigger builds. The frontend, book, loan, notification and user services count, including runtime dependencies, images and migrations. Tests alone, the loan exporter, notebooks, Jenkins configuration, Helm, Terraform, monitoring, docs and evidence do not trigger builds. A mixed merge with application changes qualifies. Several merges between checks produce at most one build of current main. The existing Jenkinsfile still validates changes since its last successful baseline and requires PROD approval.
+
+Inspect `systemctl status libraflow-main-poll.timer` and `journalctl -u libraflow-main-poll.service -n 20`. A busy Jenkins job or a failed queue request leaves the pending revision for the next poll. A rewritten main history requires manual review. Manual Jenkins builds remain available.
 
 ## Candidate lifecycle
 
@@ -69,3 +77,7 @@ Find `prod-request.json` and `prod-approval.json` in the protected DEV attempt d
 ## Restricted PROD delivery (CD-08)
 
 After CD-07 the [sender](prod_deploy.py) binds the signed receipt to the exact DEV release and opens private [SSM forwards](prod_tunnel.py). The [node guard](prod_node.py) reuses the backup collector and issues a fresh restricted token for each image-only Helm step. It verifies progress and blocks replay. [Activation prerequisites](../docs/prod-deployment.md) include BJIT authorization before installing any trainee AWS credential. Keep the publisher separate. No live activation or CD-09 recovery is included.
+
+### Shutdown validation on the December calendar
+
+The five 18:30 Dhaka stops on December 22, 23, 24, 28 and 29 retain their original next-day Scheduler name suffixes. `prod_tunnel.py` recognizes only the exact approved pairs. For all other entries the Dhaka date must match the identifier. The ownership, target, role, freshness and 45-minute deployment budget checks still apply. A new calendar needs coordinated review. Updating Git alone does not replace the installed guard or timer.

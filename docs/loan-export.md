@@ -1,5 +1,7 @@
 # Deploy and operate the daily loan exporter
 
+For a new workspace or historical replay, follow the [workspace and recovery guide](../infra/databricks/README.md) first. The assigned deployment values below describe the existing environment.
+
 The exporter reads `loans_db.public.loans` in a read-only PostgreSQL snapshot. For date `D` it selects the current rows with `updated_at` in `[D 00:00, D+1 00:00)` Asia/Dhaka, sends UTC bounds to PostgreSQL, and orders by `updated_at, id`. It exports the primary key as `loan_id`, omits member IDs and idempotency keys, and counts all source rows with `borrowed_at` or `returned_at` inside the same window. These business counts can include a loan whose latest update belongs to a later day.
 
 S3 and the Unity Catalog volume both receive `loans/date=YYYY-MM-DD/loans-daily.jsonl`. Empty windows produce zero-byte files with a SHA-256 digest. The exporter stages immutable bytes and counts on the retained volume, writes S3 with `If-None-Match: *`, verifies its stored checksum, and uploads to Databricks with `overwrite=false`. It downloads and hashes the Databricks file before triggering job `1027691409186832` with an idempotency token. The checkpoint advances only after the existing validation task returns success for the staged date, checksum and counts. [S3 conditional writes](https://docs.aws.amazon.com/AmazonS3/latest/userguide/conditional-writes.html) · [Databricks Files API](https://docs.databricks.com/aws/en/volumes/files-api/) · [Databricks job idempotency](https://docs.databricks.com/api/jobs/v2/run-now)
@@ -13,7 +15,7 @@ The exporter IAM role and Databricks SecureString are already provisioned. Use t
 Prepare the ZIP in the first PowerShell window. If Windows PowerShell restricts local scripts, start a shell with `powershell.exe -NoProfile -ExecutionPolicy RemoteSigned` and run the block in that shell. The helper includes only the chart files and the five required supporting files. It checks for missing files, normalizes line endings for Linux, and creates a per-file SHA-256 manifest. Save the path and hash if you need to reopen PowerShell.
 
 ```powershell
-Set-Location D:\LibraFlow
+# Start at the checked-out repository root.
 $bundle = .\scripts\stage-loan-export.ps1 -Prepare
 $bundle | Format-List Path, Bytes, Sha256
 '{0} {1}' -f $bundle.Bytes, $bundle.Sha256
@@ -164,7 +166,7 @@ Expect `secret/libraflow-loan-export-db created`.
 If the daily validator notebook is already installed, continue to image publishing. Otherwise, import the updated notebook into the existing task’s notebook path with the approved workspace profile. The job ID, task key and job settings stay in place. Run parameters select the exact daily file and Databricks verifies its bytes and row count. [Job parameter pushdown](https://docs.databricks.com/aws/en/jobs/job-parameters)
 
 ```powershell
-$dbx = '.\.cache\libraflow-databricks\cli\databricks.exe'
+$dbx = (Get-Command databricks -CommandType Application -ErrorAction Stop).Source
 $job = & $dbx jobs get 1027691409186832 --profile libraflow --output json | ConvertFrom-Json
 if ($LASTEXITCODE -ne 0) { throw 'Could not inspect the existing job' }
 $task = @($job.settings.tasks | Where-Object task_key -EQ 'validate_loan_export')
@@ -300,7 +302,7 @@ Independently check the two destination paths and the completed job output. The 
 
 ```powershell
 $aws = @('--profile', 'libraflow', '--region', 'us-east-2', '--no-cli-pager')
-$dbx = '.\.cache\libraflow-databricks\cli\databricks.exe'
+$dbx = (Get-Command databricks -CommandType Application -ErrorAction Stop).Source
 $firstDate = Read-Host 'Export date to verify, YYYY-MM-DD'
 $key = "loans/date=$firstDate/loans-daily.jsonl"
 $metadata = aws s3api head-object @aws --bucket trainee-30260-libraflow-s3-data-raw --key $key `
@@ -341,3 +343,19 @@ The source table stores the latest loan row. Catch-up recovers closed dates it c
 The first automatic non-empty PROD export completed December 11, 2026 at 10:30:49 AM Asia/Dhaka. S3 and Databricks each contained 10 records and 3,569 bytes with matching SHA-256. Databricks validation, retry, catch-up, and checkpoint advancement were verified. The local exporter suite passed all 25 cases, including the Helm render and isolated PostgreSQL test.
 
 The Windows Databricks CLI OAuth profile could not refresh during independent verification. That readback used the existing scoped Parameter Store credential in memory. The PROD exporter uses the broker and Parameter Store flow. Reauthenticate the Windows profile before relying on its OAuth commands. Keep detailed live evidence in the local evidence folder.
+
+## Rerun a closed date or rebuild reporting from retained raw
+
+Use the historical checkpoint manifest or successful run parameters for each closed Asia/Dhaka date. The manifest's borrow and return totals cover the source snapshot for that date and can differ from events present in the incremental file. Preserve the retained S3 version ID, key, size, SHA-256, expected rows and business totals. Include zero-byte files. December 4 uses an older hash-suffixed S3 key. Inspect the inventory before constructing any paths.
+
+For a same-date rerun, submit the six original parameters to the existing job. Use a fresh run request for each intentional rerun and reuse its idempotency token only to retry that request. Set `verify_complete_date=true` for a date known to have complete event coverage. Before and after each run, compare Silver business columns and distinct loan IDs, daily Gold figures and dashboard totals. Delta history gives the affected row counts. Gold's `refreshed_at` can advance on a successful replay.
+
+For a historical backfill or a rehearsal of a full rebuild:
+
+1. On the authorized external workstation, list S3 versions under `loans/` and read each selected version with `GetObject(Bucket, Key, VersionId, ExpectedBucketOwner)`. Check file size, row count and SHA-256 against its manifest. Push the original bytes with the Databricks Files API to a dedicated Unity Catalog volume using `PUT /api/2.0/fs/files{path}?overwrite=false`. Read the uploaded file back and compare the bytes. Use the canonical relative path `loans/date=YYYY-MM-DD/loans-daily.jsonl` even when the original S3 key is hash-suffixed.
+2. Create a new recovery schema and managed volume. Export the deployed validator, Bronze/Silver notebook and Gold notebook as SOURCE and compare them with the reviewed repository commit. Make recovery copies under a separate workspace directory. Change the validator and Bronze/Silver expected volume path and the three qualified table destinations in the copies. Keep the checksum, privacy, MERGE and Gold checks intact. Create a temporary job with the same task keys and upstream-success dependencies. Point its tasks only at the copies and omit the live dashboard refresh.
+3. To demonstrate recreation, first verify that the rehearsal tables belong to this isolated schema. Drop its Gold, Silver and Bronze in that order and verify that `SHOW TABLES` returns no tables. Keep the staged volume. For each retained date in ascending order, submit the temporary job with the explicit date, the staged path and the original manifest. Wait for the three tasks to succeed before advancing. Save the run ID and task results.
+4. Query the rebuilt Gold table as a report. Compare each daily row and the grand totals with the captured baseline. Compare all nine Silver business columns in both directions with `EXCEPT ALL`, then compare row count with distinct loan IDs. Ingestion time, source path and Gold refresh time describe processing and are excluded from the business comparison.
+5. Re-list versioned raw objects and delete markers. After saving the results, remove only the job, notebook copies, tables and volume created for this rehearsal. Drop the isolated schema with `RESTRICT` so unexpected objects prevent removal. Read back the live report and verify the exporter CronJob.
+
+The [December 22 rehearsal](https://github.com/talhasifat/libraflow/blob/64896d0/evidence/660757/README.md) records the manifests, byte comparisons, job parameters and runs for each date. The measured duration covers recreation from already staged inputs and is specific to that run. Coverage begins with the available retained inputs. Dates before exporter coverage require separate source evidence.

@@ -1,5 +1,7 @@
 # LibraFlow
 
+For the reviewed infrastructure, monitoring, backup and data pipeline procedures start with the [handover guide](docs/660719-aws-foundation.md) and [operations runbook](docs/06-runbook.md).
+
 ## Run with Docker Compose
 
 Install Docker with the Compose plugin and Node.js 22.12 or newer for the local configuration script. Run these commands from the repository root.
