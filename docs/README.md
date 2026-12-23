@@ -1,8 +1,26 @@
 # LibraFlow documentation
 
-Start with the [December handover guide](660719-aws-foundation.md). Earlier planning material below records the original design.
+**Version 2.0 · 23 December 2026 · Engineering handover review**
+
+[Checkpoint 4 evidence](checkpoint-04.md) · [Start or diagnose the system](06-runbook.md) · [Restore data](07-recovery.md) · [Architecture v4.1](architecture/LibraFlow_Architecture_v4.1.drawio.png)
+
+| BJIT document | Source of truth |
+|---|---|
+| 1. Business requirements | [BRD](02_BRD.md) · original acceptance baseline |
+| 2. Work breakdown | [WBS](04_WBS.md) · historical estimates |
+| 3. Project plan | [Plan](03_Project_Plan.md) · original milestones and risks |
+| 4. Technical specification | [Implemented design](04-technical-specification.md) |
+| 5. Decisions | [Decision register](adr/README.md) and [original records](06_Decision_Records.md) |
+| 6. Operations | [Runbook](06-runbook.md) · [AWS setup](660719-aws-foundation.md) · [reporting](loan-export.md) |
+| 7. Recovery | [Recovery plan and test report](07-recovery.md) |
+| 8. Costs | [Cost report](08-cost-report.md) |
+| 9. Release declaration | Reserved for #660762. No release declared here. |
+
+**How to read the history.** Numbering above follows the final handbook. Keep original filenames for existing references. The Week 1 plan, v1.x diagrams, [v3.3 export](assets/readme/architecture-v3.3.png) and December 22 [cost snapshot](cost-report.md) are historical. Use [v4.1 Draw.io source](architecture/LibraFlow_Architecture_v4.1.drawio) for office HTTP and the exporter-owned schedule. Current decisions supersede planned Kustomize, earlier timing and full-day SLO assumptions. The [live timer warning](07-recovery.md#backup-and-shutdown) applies before any recovery installation.
 
 ## Week 1 planning and evidence package
+
+> Archive. Calendar and ticket states below describe the original proposal. Use the [current review](checkpoint-04.md) and the official Dec 28 or 29 presentation window.
 
 **BJIT Academy — YSD Batch 6 | DevOps & Cloud Engineering**  
 **Engineer:** Talha Hossain SIfat | **Trainee ID:** 30260  
