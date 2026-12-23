@@ -2,8 +2,9 @@
 Description=LibraFlow backups on remaining December 2026 PROD working dates
 
 [Timer]
-OnCalendar=2026-12-18,21..24,28..29 08,14,20:00:00 Asia/Dhaka
-OnCalendar=2026-12-18,21..24,28..29 23:45:00 Asia/Dhaka
+OnCalendar=2026-12-18,21..24,28..29 09:15:00 Asia/Dhaka
+OnCalendar=2026-12-18,21..24,28..29 14:00:00 Asia/Dhaka
+OnCalendar=2026-12-18,21..24,28..29 18:15:00 Asia/Dhaka
 AccuracySec=1s
 Persistent=false
 
