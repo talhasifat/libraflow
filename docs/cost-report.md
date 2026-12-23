@@ -1,5 +1,9 @@
 # LibraFlow AWS cost report
 
+**Version 1.0 | 22 December 2026 | Historical estimate**
+
+> Use the [updated cost report](08-cost-report.md) for later postings, operating assumptions and cleanup. Presentation scheduling below is historical.
+
 December 22, 2026 · #660758 · MH09 and MH10 · Ohio (`us-east-2`)
 
 **The December 22 billing snapshot shows $6.39 against $10. The shorter calendar projects about $10.64 before the presentation.** Escalate the remaining budget risk to the lead. The December 22 start at 07:45 and 18:30 stop give 10.75 hours. Four later days at 09:00?18:30 add 38 hours. Compared with the original 81.25 hours, 32.5 fewer hours at $0.0426 save about $1.38 on compute and public IPv4. This adjusts the original rounded estimate only, holding storage and monitoring assumptions fixed. It is not a new billing measurement. [Revised schedule](../infra/terraform/aws/prod/schedule.tfvars.example)
