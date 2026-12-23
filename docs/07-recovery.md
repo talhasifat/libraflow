@@ -111,7 +111,52 @@ kubectl --context "$DR_CONTEXT" -n "$NS" exec libraflow-rabbitmq-0 -c rabbitmq -
   rabbitmqctl list_queues name durable messages messages_unacknowledged
 ```
 
-Restore `exporter-checkpoint.sqlite3` to a fresh dedicated Loan Exporter claim only under the separate exporter procedure, with its CronJob suspended or absent and no Jobs using the PVC. Verify UID/GID 10001 and the expected path /data/state/checkpoint.sqlite3 under the checkpoint mount against the approved chart and exporter before cutover. Verify `PRAGMA integrity_check`, first and next date, incomplete entries, staged bytes and tracked run IDs. A rehearsal clone with production destination identity needs an explicit isolation plan. Verify broker readiness and compare queue/binding counts against the archive. Record queue content loss separately and reconcile outbox-driven notifications with controlled business checks.
+Verify broker readiness and compare queue/binding counts against the archive. Record queue content loss separately and reconcile outbox-driven notifications with controlled business checks.
+
+### Restore the exporter checkpoint
+
+**Only for a verified archive and fresh claim.** Freeze exporters on both sides. Require no active Jobs or other mounts and an absent or suspended CronJob. Keep existing claims intact. Do not run the normal first manual export to bind an empty recovery volume. A rehearsal needs an isolated cluster and no production credentials or connectivity.
+
+1. In the approved recovery context render the [exporter template](../helm/libraflow/templates/loan-export.yaml) with the final private values, exporter enabled and suspended. The chart requires release `libraflow` and namespace `libraflow-prod`. For an isolated namespace use only a separately reviewed PVC equivalent. Use `helm template libraflow helm/libraflow -n libraflow-prod -f helm/libraflow/values-prod.yaml -f "$REVIEWED_RECOVERY_VALUES" --set loanExport.suspend=true --show-only templates/loan-export.yaml` in the private checkout. Stage **only** the new `libraflow-loan-export-state` PVC (1 GiB, ReadWriteOnce, approved retained class, keep policy) with label `app.kubernetes.io/managed-by=Helm` and annotations `meta.helm.sh/release-name=libraflow` and `meta.helm.sh/release-namespace` set to the target namespace for the actual recovery release. Review this single document, then use `kubectl --context "$DR_CONTEXT" -n "$NS" create -f "$PVC_FILE"`. Check `kubectl --context "$DR_CONTEXT" -n "$NS" get pvc libraflow-loan-export-state -o wide` and confirm a new UID with `-o jsonpath='{.metadata.uid}'` instead of `-o wide`. Do not adopt an existing claim. Verify [admission controls](../infra/k3s/loan-export-broker-access.yaml) before installing the exporter.
+2. For `WaitForFirstConsumer` use an authorized temporary Pod named `checkpoint-restore` as the first consumer. Use the approved [exporter image digest](../services/loan-export/Dockerfile), override its entrypoint with `["python","-c","import time; time.sleep(1800)"]`, restart policy Never, UID/GID and fsGroup 10001. Mount only this claim at `/data`. Require denied ingress/egress, no broker, no exporter account or token automount, no privilege escalation and no capabilities. Review the private manifest with `kubectl --context "$DR_CONTEXT" -n "$NS" apply --dry-run=server -f "$POD_FILE"`, then create it once with `kubectl --context "$DR_CONTEXT" -n "$NS" create -f "$POD_FILE"`. Check the Pod is Ready, the correct new PV is Bound and writable, and the directory is fresh. Stop on any uncertainty.
+3. In Bash with a binary-safe stdin stream and Python 3.11+ in the Pod, from the verified extraction directory set `CHECKPOINT_SHA` from the validated manifest. This single-use copy creates a new directory, checks the transferred bytes before opening SQLite and refuses overwrite. Use an approved short-lived Pod only. Never stream through a terminal or log the database.
+
+```bash
+set -euo pipefail
+: "${DR_CONTEXT:?}" "${NS:?}" "${CHECKPOINT_SHA:?}"
+kubectl --context "$DR_CONTEXT" -n "$NS" exec -i checkpoint-restore -- python -B -c '
+import hashlib, os, pathlib, sqlite3, sys
+os.umask(0o077)
+d = pathlib.Path("/data/state")
+d.mkdir(mode=0o700)
+p = d / "checkpoint.sqlite3"
+tmp = d / "incoming"
+with tmp.open("xb") as f:
+    while chunk := sys.stdin.buffer.read(1048576):
+        f.write(chunk)
+    f.flush()
+    os.fsync(f.fileno())
+if hashlib.file_digest(tmp.open("rb"), "sha256").hexdigest() != sys.argv[1]:
+    sys.exit("Transfer mismatch")
+with sqlite3.connect(tmp.as_uri() + "?mode=ro&immutable=1", uri=True) as db:
+    if db.execute("PRAGMA integrity_check").fetchall() != [("ok",)]:
+        sys.exit("Integrity failure")
+    keys = dict(db.execute("SELECT key,value FROM settings"))
+    if not all(keys.get(k) for k in ("first_date", "next_date", "destination")):
+        sys.exit("Missing checkpoint settings")
+    print("Pending", db.execute("SELECT count(*) FROM runs WHERE complete=0").fetchone()[0])
+db.close()
+os.link(tmp, p)
+tmp.unlink()
+s = p.stat()
+if (s.st_uid, s.st_gid, s.st_mode & 0o777) != (10001, 10001, 0o600):
+    sys.exit("Unexpected ownership or permissions")
+print("Verified", hashlib.file_digest(p.open("rb"), "sha256").hexdigest())
+' "$CHECKPOINT_SHA" < exporter-checkpoint.sqlite3
+```
+
+4. Match the printed digest to the receipt. Privately inspect the verified source read-only. Compare `settings` first/next dates and destination tuple with the [runtime configuration](../services/loan-export/loan_export/__main__.py). Check `runs` by day against [checkpoint logic](../services/loan-export/loan_export/checkpoint.py), manifest size and SHA-256 of staged bytes, S3 versions and Databricks IDs. Require an unbroken completed sequence through the day before `next_date`. Reconcile any pending day or newer remote success before resuming. Never clear a run ID, reset the date, overwrite a raw object or edit the database to force progress.
+5. On failure keep scheduling suspended, quarantine the target and retain the verified source. On success have the owner remove only the temporary Pod, verify unmount and retained claim UID, then attach that claim with the exporter suspended. Verify broker identity and the [controlled workflow](loan-export.md#manually-verify-the-workflow--ec2-bash) against the reconciled next closed date. Confirm one expected run, next-date advancement and matching totals before enabling the schedule.
 
 ## Start services and verify recovery
 
