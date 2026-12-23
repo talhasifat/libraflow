@@ -1,5 +1,9 @@
 # Architecture Decision Records (ADRs)
 
+**Version 1.0 | 4 December 2026 | Historical decisions with dated amendments**
+
+> The [Dec 23 decision register](adr/README.md) identifies superseded choices and operating consequences.
+
 **Project:** LibraFlow | **Engineer:** Talha Hossain SIfat | **Trainee ID:** 30260  
 **Revision:** 04 December 2026 | **Timezone:** Asia/Dhaka | **Status:** Revised for review; lead approval pending.  
 **Baseline:** Architecture v1.7 (revised labels and evidence page; no deployment change).

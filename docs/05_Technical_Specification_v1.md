@@ -1,5 +1,9 @@
 # Technical Specification v1
 
+**Version 1.0 | 4 December 2026 | Historical design with later amendments**
+
+> Superseded for operation by the [final specification](04-technical-specification.md). Preserve this file for design history.
+
 **Project:** LibraFlow | **Engineer:** Talha Hossain SIfat | **Trainee ID:** 30260  
 **Revision:** 04 December 2026 | **Timezone:** Asia/Dhaka | **Status:** Revised for review; lead approval pending.  
 **Architecture baseline:** v1.7 (documentation revision of v1.6). Local Docker and direct Databricks results are user-reported; Kubernetes and AWS target design are not deployed or accepted by this document.

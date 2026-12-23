@@ -1,4 +1,18 @@
-# ADR 0026 · Verify monitoring and retain PROD logs
+# ADR 0026 | Private dashboards and retained logs
+
+**Version 1.0 | 23 December 2026 | Implemented**
+
+**Context.** Operators need service and host diagnosis without exposing the monitoring stack.
+
+**Options considered.** ADR 011 recorded self-hosted monitoring and CloudWatch. The implemented split retains both paths.
+
+**Decision.** Keep a private workstation stack for interactive monitoring and filtered CloudWatch logs on PROD.
+
+**Reasons.** Use local dashboard capacity while retaining PROD diagnostics outside the VM.
+
+**Consequences.** Forwarding depends on the workstation. The 30-day target below was a proposal. [0027](0027-prod-readiness-cloudwatch.md) supersedes it for acceptance.
+
+## Historical observations
 
 - Date: 2026-12-17
 - Status: Implemented with open verification items

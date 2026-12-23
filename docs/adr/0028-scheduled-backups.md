@@ -1,9 +1,13 @@
 # ADR 0028 · Schedule PROD backups on the existing host
 
-Version 0.3 · 2026-12-18 · Redmine #660748
+**Version 1.0 · 23 December 2026 · Implemented, scheduled receipt pending**
 
-Run the existing collector through one systemd timer and one service on the PROD host. Use 08:00, 14:00 and 20:00 Asia/Dhaka on the project's operating dates, with a final timer entry at 23:45. The December 22 change to 18:30 stops prevents both evening attempts. Only 14:00 falls within a 09:00?18:30 operating window. The timer skips missed runs and uses the collector's existing locks and exporter checks.
+**Context.** [#660748](https://redmine.bjitgroup.com/issues/660748) introduced on-host scheduling on Dec 18. The shorter power calendar left only the 14:00 slot of 08:00, 14:00, 20:00 and 23:45 usable.
 
-Use one policy on the existing boundary-constrained app role for encrypted writes and current-object reads of matching archives. The read must return the version ID and SHA-256 reported by the PUT. The original operator-based exact-version verification remains available. Keep S3 retention disabled pending approval.
+**Options considered.** The earlier record discarded custom SSM Automation and Scheduler backup resources in favor of systemd. Keeping the original timer and aligning it with the shorter workday were both discussed. Only the timing correction was authorized under [#660760](https://redmine.bjitgroup.com/issues/660760).
 
-The existing direct EC2 stop remains independent. Failed or missed backups appear in the service journal and can leave the day without a final verified recovery point. The earlier proposal for custom SSM Automation and Scheduler resources was discarded. [Restore and verification](../07-recovery.md)
+**Decision.** Retain the collector, locks, exporter checks, service, 12-minute timeout and workday list. Supersede the old times with 09:15, 14:00 and 18:15 Dhaka. Keep the 09:00 start and 18:30 stop independent. The existing constrained node role writes encrypted objects and checks the current version and SHA-256. Operator exact-version validation remains available. Lifecycle expiration stays disabled.
+
+**Reasons.** Allow boot, preserve the existing midday point and take a final copy with 15 minutes before shutdown. No new infrastructure is needed.
+
+**Consequences.** A missed slot need not replay. Intervals of 4h45m and 4h15m meet the proposed spacing during steady operation. Overnight and holiday gaps exceed six hours. Writes after capture remain exposed. The live timer and uncommitted patch match. The timer on main remains stale. [Installation gate, evidence and loss bounds](../07-recovery.md#backup-and-shutdown).
