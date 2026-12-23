@@ -72,14 +72,9 @@ Traefik routes requests to NGINX, which serves React and proxies four APIs. DEV 
 
 [Terraform](infra/terraform/aws) separates the raw bucket, state bootstrap, PROD infrastructure, CI publisher and DEV registry reader into five roots. PROD includes the VPC, security group, instance role, ECR repositories, backup storage, alarms and power schedules.
 
-<details>
-<summary><strong>View the full system diagram · v3.3 · 22 December 2026</strong></summary>
+[![LibraFlow v4.1 showing DEV and PROD, Jenkins, CloudWatch, backups and Databricks](docs/architecture/LibraFlow_Architecture_v4.1.drawio.png)](docs/architecture/LibraFlow_Architecture_v4.1.drawio.png)
 
-This drawing predates the merge of [handover PR #60](https://github.com/talhasifat/libraflow/pull/60). The [verified office route](docs/security-verification.md) uses **allowlisted HTTP**, despite the HTTPS label. The exporter’s Kubernetes CronJob owns the schedule and starts Databricks after upload.
-
-[![Architecture v3.3 showing the DEV VM, Jenkins, AWS VPC and EC2 host, WSL monitoring, S3 and Databricks](docs/assets/readme/architecture-v3.3.png)](docs/assets/readme/architecture-v3.3.png)
-
-</details>
+[Editable Draw.io source](docs/architecture/LibraFlow_Architecture_v4.1.drawio) | [Technical specification](docs/04-technical-specification.md) | [Decision records](docs/adr/README.md) | [Checkpoint 4 review](docs/checkpoint-04.md)
 
 ## Delivery
 
@@ -161,14 +156,14 @@ The [recovery runbook](docs/07-recovery.md) covers PostgreSQL, MongoDB, RabbitMQ
 
 ## Cost and status
 
-The [December 22 cost report](docs/cost-report.md) recorded **$6.39** in estimated AWS charges through December 21 UTC. The revised December projection was **$10.64** before presentation runtime, above the **$10** allocation. Stopped instances still incur storage costs.
+The [Dec 23 cost review](docs/08-cost-report.md) recorded **$6.78** in estimated AWS charges through Dec 22 UTC. The December model projects about **$10.07** against a $10 allocation. Retained storage and alarms still cost money while stopped.
 
-| Handover item | Position on December 22, 2026 |
-| --- | --- |
-| Power and backups | EventBridge schedules the December 22 stop for 18:30. December 23, 24, 28 and 29 run 09:00–18:30 Dhaka time. Only the 14:00 backup falls within those shorter days. Missed timer entries do not catch up. |
-| Availability | Final SLO verification is pending. The original 07:45–00:00 measurement window still counts 975 minutes per service. Scheduled downtime can leave gaps and trigger alarms. |
-| Resilience | The single PROD node remains a failure domain. Pod recovery and isolated restore timings do not establish full service recovery time. |
-| Release | The handover source is merged. A timed clean rebuild, live verification of the revised shutdown guard, final freeze and release tag remain outstanding. |
+| Handover item | Position on 23 December 2026 |
+|---|---|
+| Power and backups | Remaining EC2 days run 09:00 to 18:30 Dhaka. PROD backups are set for 09:15, 14:00 and 18:15. [Check the separate timer patch](docs/07-recovery.md#backup-and-shutdown) before installation. |
+| Availability | [Office-hours SLO](docs/06-runbook.md#office-hours-slo) passed 2,700/2,700 on Dec 22. The longer window remains supplementary. |
+| Resilience | The single node is a failure domain. Full-service RTO and continuous six-hour RPO remain unproven. |
+| Release | Build 40 and revision 37 are the deployed reference. Timed rebuild, database risk disposition, shutdown guard readback and final freeze remain open. |
 
 ## Handover
 

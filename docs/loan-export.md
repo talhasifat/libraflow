@@ -1,5 +1,9 @@
 # Deploy and operate the daily loan exporter
 
+**Version 2.0 | 23 December 2026 | Recovery and operation**
+
+> Start with the [current job checks and replay steps](06-runbook.md#reporting-operations). Preserve successful parameters and verify the last completed closed date before retry. The original installation and test record follows.
+
 For a new workspace or historical replay, follow the [workspace and recovery guide](../infra/databricks/README.md) first. The assigned deployment values below describe the existing environment.
 
 The exporter reads `loans_db.public.loans` in a read-only PostgreSQL snapshot. For date `D` it selects the current rows with `updated_at` in `[D 00:00, D+1 00:00)` Asia/Dhaka, sends UTC bounds to PostgreSQL, and orders by `updated_at, id`. It exports the primary key as `loan_id`, omits member IDs and idempotency keys, and counts all source rows with `borrowed_at` or `returned_at` inside the same window. These business counts can include a loan whose latest update belongs to a later day.
@@ -350,7 +354,8 @@ Use the historical checkpoint manifest or successful run parameters for each clo
 
 For a same-date rerun, submit the six original parameters to the existing job. Use a fresh run request for each intentional rerun and reuse its idempotency token only to retry that request. Set `verify_complete_date=true` for a date known to have complete event coverage. Before and after each run, compare Silver business columns and distinct loan IDs, daily Gold figures and dashboard totals. Delta history gives the affected row counts. Gold's `refreshed_at` can advance on a successful replay.
 
-For a historical backfill or a rehearsal of a full rebuild:
+For a historical backfill or a rehearsal of a full rebuild, use a distinct schema named `recovery_` followed by 6 to 48 lowercase letters, digits or underscores. Use the exact pinned object version and count. The current database can have later changes.
+
 
 1. On the authorized external workstation, list S3 versions under `loans/` and read each selected version with `GetObject(Bucket, Key, VersionId, ExpectedBucketOwner)`. Check file size, row count and SHA-256 against its manifest. Push the original bytes with the Databricks Files API to a dedicated Unity Catalog volume using `PUT /api/2.0/fs/files{path}?overwrite=false`. Read the uploaded file back and compare the bytes. Use the canonical relative path `loans/date=YYYY-MM-DD/loans-daily.jsonl` even when the original S3 key is hash-suffixed.
 2. Create a new recovery schema and managed volume. Export the deployed validator, Bronze/Silver notebook and Gold notebook as SOURCE and compare them with the reviewed repository commit. Make recovery copies under a separate workspace directory. Change the validator and Bronze/Silver expected volume path and the three qualified table destinations in the copies. Keep the checksum, privacy, MERGE and Gold checks intact. Create a temporary job with the same task keys and upstream-success dependencies. Point its tasks only at the copies and omit the live dashboard refresh.

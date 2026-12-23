@@ -1,4 +1,18 @@
-# ADR 0027 · AWS-independent PROD readiness and paging
+# ADR 0027 | Independent PROD readiness and office-hours acceptance
+
+**Version 1.0 | 23 December 2026 | Implemented**
+
+**Context.** A local laptop and tunnel cannot establish continuous host sampling.
+
+**Options considered.** Keep the private gateway as the only observer or run the independent collector already described in the Dec 21 record. The 07:45 to midnight export and the separate office-hours export both exist.
+
+**Decision.** Use EC2 and CloudWatch for independent sampling and SNS for paging. The instructor confirmed 08:00 to 17:00 Dhaka for the Dec 22 SLO. Retain the longer result as supplementary evidence.
+
+**Reasons.** The node can continue publishing during workstation outages. A separate heartbeat distinguishes publication gaps.
+
+**Consequences.** [Office results](../06-runbook.md#office-hours-slo) passed. Paging remains 07:50 to midnight on configured days. After the power change, the historical five-minute startup allowance no longer follows the actual boot. The historical estimate below uses the original assumptions. Follow the [updated cost model](../08-cost-report.md).
+
+## Dec 21 design record
 
 **Date** 2026-12-21 · **Tracking** #660737, #660744, #660747
 

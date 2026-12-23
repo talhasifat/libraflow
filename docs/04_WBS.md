@@ -1,5 +1,9 @@
 # Work Breakdown Structure (WBS)
 
+**Version 1.0 | 4 December 2026 | Document 2 | Historical planning baseline**
+
+> Dec 23 cross-reference only. Original scope, estimates and dates remain below. Use the [checkpoint review](checkpoint-04.md) for implemented controls, the instructor-confirmed SLO and measured limits.
+
 **Project:** LibraFlow | **Engineer:** Talha Hossain SIfat | **Trainee ID:** 30260  
 **Revision:** 04 December 2026 | **Timezone:** Asia/Dhaka | **Status:** Revised for review; lead approval pending.
 
