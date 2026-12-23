@@ -1,6 +1,6 @@
 # LibraFlow infrastructure and handover guide
 
-December 22, 2026 ? Ohio (`us-east-2`) ? All operating times use Asia/Dhaka
+**Version 2.0 | 23 December 2026 | Ohio (`us-east-2`) | Asia/Dhaka**
 
 ## Build order and ownership
 
@@ -18,6 +18,6 @@ December 22, 2026 ? Ohio (`us-east-2`) ? All operating times use Asia/Dhaka
 
 ## Verified December calendar
 
-The 25 enabled one-shot schedules cover 12 starts, their 12 stops and the initial December 10 midnight stop. Starts on December 10, 11, 14, 15, 17, 18, 21 and 22 use 07:45. Through December 21 the stop is the following midnight. December 22 closes at 18:30. December 23, 24, 28 and 29 run 09:00?18:30. The five revised stop identifiers retain the next day's date to preserve ownership. Verify the actual expression, zone, target, role and disabled flexible window. Never infer the stop time from the identifier alone.
+The 25 enabled one-shot schedules cover 12 starts, their 12 stops and the initial December 10 midnight stop. Starts on December 10, 11, 14, 15, 17, 18, 21 and 22 use 07:45. Through December 21 the stop is the following midnight. December 22 closes at 18:30. December 23, 24, 28 and 29 run 09:00 to 18:30. The five revised stop identifiers retain the next day's date to preserve ownership. Verify the actual expression, zone, target, role and disabled flexible window. Never infer the stop time from the identifier alone.
 
-The shortened hours leave gaps in the fixed CP3 window and skip the evening backups. Retain measured gaps and check real backup receipts. The December 30 presentation requires an approved manual start and a check of the dynamic address, data and readiness. Keep the service available through review. Subsequent changes to the calendar, backup schedule, SLO, retention or resource disposition require explicit review. No release is declared here.
+The shorter calendar leaves gaps in the supplementary CP3 window. The Dec 22 [office-hours result](06-runbook.md#office-hours-slo) remains valid for that day. The [installed timer](07-recovery.md#backup-and-shutdown) now fits the active hours. The patch is separate from main. Confirm the Dec 28 or 29 presentation slot. Arrange approved coverage outside these actions if needed. Keep the service available through review.

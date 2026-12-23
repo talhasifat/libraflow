@@ -1,6 +1,8 @@
 # LibraFlow PROD backup and recovery inputs
 
-Task #660728 produces a timestamped logical backup for the `libraflow` release on EC2 `i-0f1a37f32f9de0575`, namespace `libraflow-prod`. Run it manually during an approved operating window after the daily loan export finishes. At the December 11 inspection Helm revision 4 was deployed, all four claims were bound, and the main, retry, and dead-letter queues were durable and empty. The first approved backup and independent encrypted S3 readback succeeded on December 11. Keep the detailed verification artifacts in the local evidence folder.
+**Version 2.0 | 23 December 2026 | Approved manual fallback**
+
+Task #660728 produces a timestamped logical backup for the `libraflow` release on EC2 `i-0f1a37f32f9de0575`, namespace `libraflow-prod`. Run it manually during an approved operating window after the daily loan export finishes. At the December 11 inspection Helm revision 4 was deployed, all four claims were bound, and the main, retry, and dead-letter queues were durable and empty. The first approved backup and independent encrypted S3 readback succeeded on December 11. Keep detailed verification artifacts in a private directory outside the checkout.
 
 See [scheduled backups and isolated recovery](07-recovery.md) for the current procedure. The manual workflow below is an approved fallback only.
 
@@ -134,7 +136,7 @@ k=(kubectl --kubeconfig /etc/rancher/k3s/k3s.yaml -n libraflow-prod)
 nice -n 10 python3 "$stage/prod-backup.py" collect
 ```
 
-Create the local evidence/660728 directory in PowerShell with New-Item -ItemType Directory -Force evidence/660728. Save the single JSON receipt line printed by `collect` locally as `evidence/660728/prod-archive-receipt.json`. It contains checksum and manifest metadata, and its `archive` property is the sealed filename. Keep the SSM forwarding session open. For a newly versioned bucket, allow 15 minutes from versioning enablement before the first object write. [AWS S3 versioning propagation](https://docs.aws.amazon.com/AmazonS3/latest/API/API_PutBucketVersioning.html)
+In PowerShell set the environment variable LIBRAFLOW_PRIVATE_EVIDENCE to an existing access-restricted directory outside the checkout. Save the single JSON receipt line printed by collect there as `prod-archive-receipt.json`. It contains checksum and manifest metadata, and its `archive` property is the sealed filename. Keep the SSM forwarding session open. For a newly versioned bucket, allow 15 minutes from versioning enablement before the first object write. [AWS S3 versioning propagation](https://docs.aws.amazon.com/AmazonS3/latest/API/API_PutBucketVersioning.html)
 
 In the EC2 Bash session, start the upload receiver with the exact archive name from the receipt. This listener accepts one request on loopback and closes within 60 seconds if unused.
 
@@ -146,13 +148,13 @@ python3 "$stage/prod-backup.py" upload "$archive"
 In the Windows tab, send the short-lived, length- and checksum-bound PUT permission directly through the tunnel. The URL stays in memory. After the EC2 uploader reports success, stream the stored object version to verify SHA-256 and length, server-side encryption, and bucket controls. Save the result as sanitized evidence.
 
 ```powershell
-$receipt = '.\evidence\660728\prod-archive-receipt.json'
+$receipt = Join-Path $env:LIBRAFLOW_PRIVATE_EVIDENCE 'prod-archive-receipt.json'
 & .\.venv\Scripts\python.exe -B .\scripts\prod-backup.py send-grant $receipt
 if ($LASTEXITCODE -ne 0) { throw 'Upload grant failed.' }
 # Run the following after the EC2 upload reports success.
 $verification = & .\.venv\Scripts\python.exe -B .\scripts\prod-backup.py verify $receipt
 if ($LASTEXITCODE -ne 0) { throw 'Independent S3 verification failed.' }
-$verification | Set-Content -Encoding utf8 -LiteralPath .\evidence\660728\prod-s3-readback.json
+$verification | Set-Content -Encoding utf8 -LiteralPath (Join-Path $env:LIBRAFLOW_PRIVATE_EVIDENCE 'prod-s3-readback.json')
 ```
 
 If a transfer times out, run `verify` first. A verified object means the original upload succeeded. If S3 confirms no object exists, open a fresh one-time receiver and send a new grant for the same sealed archive. Conditional PUT protects the key from replacement. After verification save the pod and resource readings, close both SSM sessions, and remove only the identified staging script or the exact local archive when approved.
