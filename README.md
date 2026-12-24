@@ -158,18 +158,18 @@ The [recovery runbook](docs/07-recovery.md) covers PostgreSQL, MongoDB, RabbitMQ
 
 - The office ingress allowlist restricts HTTP access. **Office traffic lacks TLS protection.** Administrative access uses Systems Manager and a restricted deployment guard.
 - Separate IAM roles, IMDSv2, namespace RBAC and NetworkPolicies limit access. Keep secrets and deployment authority records outside Git. The Databricks credential uses Parameter Store SecureString.
-- The [December 21 security review](docs/security-verification.md) verified the five application image gates. Separate scans found critical findings in PostgreSQL and MongoDB images and high findings in supporting images. Remediation remains open.
+- The [December 21 security review](docs/security-verification.md) verified the five application image gates. Separate scans found critical findings in PostgreSQL and MongoDB images and high findings in supporting images. The instructor accepted the database helper risk for project submission. Remediation remains open.
 
 ## Cost and status
 
-The [Dec 23 cost review](docs/08-cost-report.md) recorded **$6.78** in estimated AWS charges through Dec 22 UTC. The December model projects about **$10.07** against a $10 allocation. Retained storage and alarms still cost money while stopped.
+The [release cost update](docs/09-release-declaration.md#cost-and-operating-limits) records **$7.41** estimated through Dec 23 UTC. December projects at **$10.05** against $10 using the [cost model](docs/08-cost-report.md).
 
 | Handover item | Position on 23 December 2026 |
 |---|---|
-| Power and backups | Remaining EC2 days run 09:00 to 18:30 Dhaka. PROD backups are set for 09:15, 14:00 and 18:15. [Check the separate timer patch](docs/07-recovery.md#backup-and-shutdown) before installation. |
+| Power and backups | Remaining EC2 days run 09:00 to 18:30 Dhaka. PROD backups are set for 09:15, 14:00 and 18:15. [Verify the timer checksum](docs/07-recovery.md#backup-and-shutdown) before installation. |
 | Availability | [Office-hours SLO](docs/06-runbook.md#office-hours-slo) passed 2,700/2,700 on Dec 22. The longer window remains supplementary. |
 | Resilience | The single node is a failure domain. Full-service RTO and continuous six-hour RPO remain unproven. |
-| Release | Build 40 and revision 37 are the deployed reference. Timed rebuild, database risk disposition, shutdown guard readback and final freeze remain open. |
+| Release | [v1.0.0 declaration](docs/09-release-declaration.md). Jenkins #45 promoted the five applications to Helm revision 42. The timed host rebuild and holiday shutdown proof remain outstanding. |
 
 ## Handover
 
