@@ -156,7 +156,7 @@ class Delivery(unittest.TestCase):
         self.enterContext(patch.object(node, "ROOT", self.folder))
         self.enterContext(patch.object(node, "known_good", side_effect=lambda record: record))
         self.enterContext(patch.object(node, "kube"))
-        self.enterContext(patch.object(node, "exporter_idle"))
+        self.collector = self.enterContext(patch.object(node, "run"))
         self.enterContext(patch.object(node, "backup_idle"))
         def remote(name, filename, revision):
             self.assertEqual(revision, 6 + len(self.upgrades))
@@ -247,12 +247,78 @@ class Delivery(unittest.TestCase):
         self.assertEqual(recovery["digests"], self.old)
         self.assertEqual(len(self.upgrades), 2)
 
+    def test_exporter_refusal_before_first_write_archives_only_this_attempt(self):
+        self.setup_rollout()
+        for index, reason in enumerate((
+            b"The next loan exporter launch is too close for this operation.",
+            b"The scheduled loan exporter can still be dispatched.",
+            b"The loan exporter has active or unfinished work.",
+        )):
+            with self.subTest(check=index), patch.object(node, "emit") as emit:
+                root = self.folder/str(index)
+                root.mkdir()
+                attempt = root/self.a["manifest"]
+                busy = subprocess.CalledProcessError(1, "backup", stderr=b"Backup failed: "+reason+b"\n")
+                self.collector.side_effect = [None]*index + [busy]
+                with patch.object(node, "ROOT", root):
+                    with self.assertRaises(node.ExporterBusy):
+                        node.dispatch(self.payload)
+                    self.assertFalse(self.upgrades)
+                    self.assertFalse((root/"pending.json").exists())
+                    marker = json.loads((attempt/"pending.reconciled.json").read_bytes())
+                    self.assertEqual(marker["manifest"], self.a["manifest"])
+                    result = json.loads((attempt/"result.json").read_bytes())
+                    emit.assert_called_once_with(result)
+                    client_report = {}
+                    with self.assertRaisesRegex(ValueError, "PROD release failed"):
+                        client.failure(result, self.a, client_report)
+                    self.assertEqual(client_report, dict(status="blocked", step="exporter-busy"))
+                    with self.assertRaises(FileExistsError):
+                        node.dispatch(self.payload)
+
+    def test_exporter_refusal_cannot_clear_a_changed_marker(self):
+        self.setup_rollout()
+        pending = self.folder/"pending.json"
+
+        def changed(*args):
+            node.save(pending, {"manifest": "different"})
+            raise node.ExporterBusy
+
+        self.collector.side_effect = changed
+        with self.assertRaises(node.ExporterBusy):
+            node.dispatch(self.payload)
+        self.assertEqual(json.loads(pending.read_bytes()), {"manifest": "different"})
+
+    def test_unknown_exporter_error_retains_pending(self):
+        self.setup_rollout()
+        self.collector.side_effect = subprocess.CalledProcessError(
+            1, "backup", stderr=b"Backup failed: Cannot establish the next loan exporter dispatch.")
+        with self.assertRaises(subprocess.CalledProcessError):
+            node.dispatch(self.payload)
+        self.assertTrue((self.folder/"pending.json").is_file())
+
+    def test_exporter_refusal_after_upgrade_retains_pending(self):
+        self.setup_rollout()
+        # Both the next upgrade and recovery encounter the same busy exporter.
+        self.collector.side_effect = [None, None, None, node.ExporterBusy(), node.ExporterBusy()]
+        with self.assertRaises(node.ExporterBusy):
+            node.dispatch(self.payload)
+        self.assertEqual(self.upgrades, [node.APPS[0]])
+        self.assertTrue((self.folder/"pending.json").is_file())
+
     def test_interruption_blocks_following_release(self):
         with patch.object(node, "ROOT", self.folder), patch.object(node, "deploy", side_effect=TimeoutError) as deploy:
             with self.assertRaises(TimeoutError):
                 node.dispatch(self.payload)
-            with self.assertRaisesRegex(ValueError, "Unresolved"):
-                node.dispatch(dict(self.payload, approval=dict(self.a, manifest="e"*64)))
+            original = (self.folder/"pending.json").read_bytes()
+            other = dict(self.a, manifest="e"*64)
+            with patch.object(node, "emit") as emit, self.assertRaisesRegex(ValueError, "Unresolved"):
+                node.dispatch(dict(self.payload, approval=other))
+            report = {}
+            with self.assertRaisesRegex(ValueError, "PROD release failed"):
+                client.failure(emit.call_args.args[0], other, report)
+            self.assertEqual(report, dict(status="blocked", step="previous-deployment-pending"))
+            self.assertEqual((self.folder/"pending.json").read_bytes(), original)
             deploy.assert_called_once()
             self.assertTrue((self.folder/"pending.json").is_file())
             self.assertEqual(json.loads((self.folder/self.a["manifest"]/"result.json").read_bytes())["status"], "blocked")

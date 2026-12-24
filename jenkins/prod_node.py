@@ -60,8 +60,23 @@ def shutdown_budget(power, at, *, minutes, fresh=False):
     require(stop - at > dt.timedelta(minutes=minutes), "Insufficient time before scheduled PROD shutdown")
 
 
+class ExporterBusy(Exception):
+    """An explicit scheduling refusal from the installed backup collector."""
+
+
 def exporter_idle(seconds):
-    run("/usr/bin/python3", "-IB", "backup", "exporter-idle", str(seconds))
+    try:
+        run("/usr/bin/python3", "-IB", "backup", "exporter-idle", str(seconds))
+    except subprocess.CalledProcessError as exc:
+        # The existing collector also exits 1 for unknown state. Fail closed on
+        # anything except its exact, non-sensitive exporter scheduling messages.
+        if exc.returncode == 1 and (exc.stderr or b"").strip() in (
+            b"Backup failed: The next loan exporter launch is too close for this operation.",
+            b"Backup failed: The scheduled loan exporter can still be dispatched.",
+            b"Backup failed: The loan exporter has active or unfinished work.",
+        ):
+            raise ExporterBusy from exc
+        raise
 
 
 @contextmanager
@@ -565,17 +580,29 @@ def deploy(payload, folder, report):
 def dispatch(payload):
     a = payload["approval"]
     pending = ROOT/"pending.json"
-    require(not os.path.lexists(pending), "Unresolved previous deployment. Inspect recovery state.")
+    report = dict(status="blocked", step="preflight", manifest=a["manifest"], build=a["build"],
+                  approvalSha256=sha(canonical(a)), instance=INSTANCE, shutdown=payload["power"])
+    if os.path.lexists(pending):
+        emit(dict(report, step="previous-deployment-pending"))
+        raise ValueError("Unresolved previous deployment. Inspect recovery state.")
     folder = ROOT/a["manifest"]
     folder.mkdir(mode=0o700)
     save(folder/"release.json", payload)
-    report = dict(status="blocked", step="preflight", manifest=a["manifest"], build=a["build"],
-                  approvalSha256=sha(canonical(a)), instance=INSTANCE, shutdown=payload["power"])
-    save(pending, report)
+    marker = report.copy()
+    save(pending, marker)
     try:
         deploy(payload, folder, report)
-    except Exception:
+    except Exception as exc:
+        # The first progress record precedes any Helm request. Never clear a
+        # pending rollout after a write, an ambiguous failure or marker drift.
+        refused = (isinstance(exc, ExporterBusy) and report["step"] in ("preflight", "backup")
+                   and not report.get("completed") and not os.path.lexists(folder/"progress.json"))
+        if refused:
+            report["step"] = "exporter-busy"
         save(folder/"result.json", report)
+        if refused and not pending.is_symlink() and pending.read_bytes() == canonical(marker):
+            save(folder/"pending.reconciled.json", marker)
+            pending.unlink()
         emit(report)
         raise
     save(folder/"result.json", report)
