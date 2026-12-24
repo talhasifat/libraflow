@@ -1,0 +1,25 @@
+{
+  "reviewed_commit": "REVIEWED_40_HEX_COMMIT",
+  "instance": "REPLACEMENT_INSTANCE_ID",
+  "node_uid": "NEW_K3S_NODE_UID",
+  "namespace_uid": "NEW_LIBRAFLOW_PROD_NAMESPACE_UID",
+  "ca_sha256": "SHA256_OF_DECODED_CA_FILE",
+  "archive": "EXACT_ARCHIVE_FILENAME",
+  "version_id": "EXACT_S3_VERSION_ID",
+  "archive_sha256": "SHA256_FROM_INDEPENDENT_RECEIPT",
+  "mongo_counts": {
+    "books": null,
+    "notifications": null
+  },
+  "digests": {
+    "frontend": "sha256:APPROVED_64_HEX_DIGEST",
+    "user-service": "sha256:APPROVED_64_HEX_DIGEST",
+    "book-service": "sha256:APPROVED_64_HEX_DIGEST",
+    "loan-service": "sha256:APPROVED_64_HEX_DIGEST",
+    "notification-service": "sha256:APPROVED_64_HEX_DIGEST",
+    "postgres": "sha256:APPROVED_64_HEX_DIGEST",
+    "mongodb": "sha256:APPROVED_64_HEX_DIGEST",
+    "rabbitmq": "sha256:APPROVED_64_HEX_DIGEST",
+    "loan-export": "sha256:APPROVED_64_HEX_DIGEST"
+  }
+}
