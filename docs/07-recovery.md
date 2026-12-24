@@ -1,6 +1,6 @@
 # LibraFlow recovery plan and test report
 
-**Version 2.0 | 23 December 2026 | Asia/Dhaka | MH06 and MH10**
+**Version 2.1 | 24 December 2026 | Asia/Dhaka | MH06 and MH10**
 
 [Runbook](06-runbook.md#backup-operations) | [Test results](#recovery-tests) | [Backup decision](adr/0028-scheduled-backups.md)
 
@@ -14,9 +14,9 @@ The BRD proposes RTO ≤30 minutes and RPO ≤6 hours, subject to lead agreement
 
 The collector uses `pg_dump` and `pg_restore --list` for PostgreSQL, `mongodump --archive --gzip` for MongoDB, an allowlisted RabbitMQ definitions export, and the online SQLite backup API with `PRAGMA integrity_check`. It produces eight artifacts, a manifest and a timestamped archive. It shares the release guard's lock and checks exporter activity before collection. Staging is private and removed on exit.
 
-**Live calendar, Asia/Dhaka.** The previous 08:00, 14:00, 20:00 and 23:45 times left only 14:00 inside the new hours. On Dec 23 [#660760](https://redmine.bjitgroup.com/issues/660760) changed only the timer, retaining the workday list, one-second accuracy, nonpersistent behavior, service, 12-minute timeout, storage and retention. The separate isolated source patch matches the installed timer. The [unit on this branch](../infra/k3s/libraflow-backup.timer) still contains the previous schedule.
+**Live calendar, Asia/Dhaka.** The previous 08:00, 14:00, 20:00 and 23:45 times left only 14:00 inside the new hours. On Dec 23 [#660760](https://redmine.bjitgroup.com/issues/660760) changed only the timer, retaining the workday list, one-second accuracy, nonpersistent behavior, service, 12-minute timeout, storage and retention. The [tracked unit](../infra/k3s/libraflow-backup.timer) merged in PR #64 matched the installed timer on Dec 24.
 
-**Installation gate.** Do not install the timer from this documentation checkout. Obtain the reviewed timer patch from the release owner before any rebuild. In the staged Linux checkout check `sha256sum infra/k3s/libraflow-backup.timer` against the approved live SHA-256 `0ca4bdf2756672126bd36cf1c78b953a30384d33bf8d833c87bae9bd5e4e8359`. Compare it with `sudo sha256sum /etc/systemd/system/libraflow-backup.timer` on the assigned host. Expect these three entries with LF line endings.
+**Installation gate.** Obtain installation authorization and verify the tracked timer before any rebuild. In the staged Linux checkout check `sha256sum infra/k3s/libraflow-backup.timer` against the approved live SHA-256 `0ca4bdf2756672126bd36cf1c78b953a30384d33bf8d833c87bae9bd5e4e8359`. Compare it with `sudo sha256sum /etc/systemd/system/libraflow-backup.timer` on the assigned host. Expect these three entries with LF line endings.
 
 ```ini
 OnCalendar=2026-12-18,21..24,28..29 09:15:00 Asia/Dhaka
@@ -24,7 +24,7 @@ OnCalendar=2026-12-18,21..24,28..29 14:00:00 Asia/Dhaka
 OnCalendar=2026-12-18,21..24,28..29 18:15:00 Asia/Dhaka
 ```
 
-The installed collector and source differ only in a comment on line 376. Preserve the authorized executable. Reload triggered a separate run at 10:55:17 Dhaka on Dec 23. Service exit 0 at 10:55:34, 17 seconds elapsed. The pinned encrypted S3 object and eight member checksums matched. **14:00 scheduled proof pending** at this review. The follow-up is due at 14:01. Match the actual trigger, service exit and S3 version. The earlier run cannot establish any scheduled result.
+The installed collector and source differ only in a comment on line 376. Preserve the authorized executable. Reload triggered a separate run at 10:55:17 Dhaka on Dec 23. Service exit 0 at 10:55:34, 17 seconds elapsed. The pinned encrypted S3 object and eight member checksums matched. The separate Dec 23 14:00 scheduled backup passed in 16 seconds, including S3 verification, eight file checks and SQLite integrity. The Dec 24 14:00 archive also passed [release verification](09-release-declaration.md#verification-record).
 
 | Exposure | Interpretation |
 |---|---|

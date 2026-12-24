@@ -1,6 +1,6 @@
 # LibraFlow documentation
 
-**Version 2.0 · 23 December 2026 · Engineering handover review**
+**Version 2.1 · 24 December 2026 · Engineering handover review**
 
 [Checkpoint 4 evidence](checkpoint-04.md) · [Start or diagnose the system](06-runbook.md) · [Restore data](07-recovery.md) · [Architecture v4.1](architecture/LibraFlow_Architecture_v4.1.drawio.png)
 
@@ -14,9 +14,9 @@
 | 6. Operations | [Runbook](06-runbook.md) · [AWS setup](660719-aws-foundation.md) · [reporting](loan-export.md) |
 | 7. Recovery | [Recovery plan and test report](07-recovery.md) |
 | 8. Costs | [Cost report](08-cost-report.md) |
-| 9. Release declaration | Reserved for #660762. No release declared here. |
+| 9. Release declaration | [v1.0.0 declaration and deployment inventory](09-release-declaration.md) |
 
-**How to read the history.** Numbering above follows the final handbook. Keep original filenames for existing references. The Week 1 plan, v1.x diagrams, [v3.3 export](assets/readme/architecture-v3.3.png) and December 22 [cost snapshot](cost-report.md) are historical. Use [v4.1 Draw.io source](architecture/LibraFlow_Architecture_v4.1.drawio) for office HTTP and the exporter-owned schedule. Current decisions supersede planned Kustomize, earlier timing and full-day SLO assumptions. The [live timer warning](07-recovery.md#backup-and-shutdown) applies before any recovery installation.
+**How to read the history.** Numbering above follows the final handbook. Keep original filenames for existing references. The Week 1 plan, v1.x diagrams, [v3.3 export](assets/readme/architecture-v3.3.png) and December 22 [cost snapshot](cost-report.md) are historical. Use [v4.1 Draw.io source](architecture/LibraFlow_Architecture_v4.1.drawio) for office HTTP and the exporter-owned schedule. Current decisions supersede planned Kustomize, earlier timing and full-day SLO assumptions. The [timer verification procedure](07-recovery.md#backup-and-shutdown) applies before any recovery installation.
 
 ## Week 1 planning and evidence package
 

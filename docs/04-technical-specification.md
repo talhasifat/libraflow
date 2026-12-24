@@ -1,6 +1,6 @@
 # LibraFlow technical specification
 
-**Version 2.0 · 23 December 2026 · MH10 · Review draft**
+**Version 2.1 · 24 December 2026 · MH10 · Release baseline**
 
 [Operations](06-runbook.md) · [Recovery](07-recovery.md) · [Decision register](adr/README.md) · [Cost](08-cost-report.md) · [Proof and open decisions](checkpoint-04.md)
 
@@ -48,7 +48,7 @@ Vagrant gives a repeatable, larger test host without a second cloud server. K3s 
 
 Use Ohio (`us-east-2`), `trainee-30260-libraflow-<service>-<purpose>` and [project tags](../infra/terraform/aws/project-tags.json) plus Name. IAM permissions boundaries, separate push and pull identities, IMDSv2, constrained exporter access, [NetworkPolicies](../helm/libraflow/templates/network-policies.yaml) and the signed release guard limit access. The node uses narrowly scoped S3 backup writes and verification reads. Jenkins cannot read PROD Secret values. PROD protects K3s Secrets at rest. DEV lacks that protection. Keep administrative material, signing keys, DB passwords, tfvars, state, tokens and kubeconfigs outside Git.
 
-[Security review](security-verification.md) and #660760 found no high or critical findings on the five application images. PostgreSQL 17.12 and MongoDB 8.0.40 bundle `gosu` built with vulnerable Go stdlib 1.24.6 (CVE-2025-68121). No implicated TLS session-resumption path was identified in the identity-switching helper. This is an applicability assessment only. Neither image was upgraded. **Risk acceptance pending.** See [security response](06-runbook.md#security-response) for the remaining high findings.
+[Security review](security-verification.md) and #660760 found no high or critical findings on the five application images. PostgreSQL 17.12 and MongoDB 8.0.40 bundle `gosu` built with vulnerable Go stdlib 1.24.6 (CVE-2025-68121). No implicated TLS session-resumption path was identified in the identity-switching helper. This is an applicability assessment only. Neither image was upgraded. The instructor verbally accepted this residual risk for submission, as reported by the owner. See [security response](06-runbook.md#security-response) for the remaining high findings.
 
 ## Delivery contract
 
@@ -56,7 +56,9 @@ Use a task or Story branch, reference Redmine, review the PR and merge to main. 
 
 [Pipeline](../Jenkinsfile) → tracked secret scan → tests and configuration → affected builds → Trivy gate → immutable ECR publication → complete five-digest manifest → DEV access, rollout and business smoke → signed human approval → private PROD guard and verification. Unchanged components retain known digests. This limits build time while making the release a complete set. The prior verified set and release receipts enable guarded rollback. A recovered failed candidate still fails Jenkins.
 
-**Deployed proof.** [Build 40](https://redmine.bjitgroup.com/issues/660743#change-1740392), commit `44e1a97`, protected Helm revision 37. All five digests matched nine PROD replicas in the Dec 23 readback. The five application trees were unchanged through `6bf8ace`. Build 41 did not promote. Build 42 failed two exporter tests at Tests and configuration. [PR 59](https://github.com/talhasifat/libraflow/pull/59) corrected the task-values mock. All 25 exporter tests passed locally. The [handover](https://github.com/talhasifat/libraflow/pull/60) and [README](https://github.com/talhasifat/libraflow/pull/61) merges do not certify a newer deployed release.
+**Dec 24 baseline.** See [build #45 and Helm revision 42](09-release-declaration.md#what-is-running) for the current approved digests.
+
+**Dec 23 history.** [Build 40](https://redmine.bjitgroup.com/issues/660743#change-1740392), commit `44e1a97`, protected Helm revision 37. All five digests matched nine PROD replicas in the Dec 23 readback. The five application trees were unchanged through `6bf8ace`. Build 41 did not promote. Build 42 failed two exporter tests at Tests and configuration. [PR 59](https://github.com/talhasifat/libraflow/pull/59) corrected the task-values mock. All 25 exporter tests passed locally. The [handover](https://github.com/talhasifat/libraflow/pull/60) and [README](https://github.com/talhasifat/libraflow/pull/61) merges do not certify a newer deployed release.
 
 ## Monitoring and service level
 
@@ -68,7 +70,7 @@ The instructor confirmed **08:00–17:00 Asia/Dhaka** for Dec 22 acceptance. [Sa
 
 ## Backup, power and recovery
 
-[Scheduler](../infra/terraform/aws/prod/schedule.tf) runs EC2 09:00–18:30 Dhaka on Dec 23, 24, 28 and 29. The installed systemd timer uses 09:15, 14:00 and 18:15. **Main still carries the old timer.** The uncommitted #660760 patch matches PROD. Check [the installation gate](07-recovery.md#backup-and-shutdown) before installing anything.
+[Scheduler](../infra/terraform/aws/prod/schedule.tf) runs EC2 09:00–18:30 Dhaka on Dec 23, 24, 28 and 29. The installed systemd timer uses 09:15, 14:00 and 18:15. The #660760 timer merged in PR #64 matches PROD. Check [the installation gate](07-recovery.md#backup-and-shutdown) before installing anything.
 
 The [collector](../scripts/prod-backup.py) seals eight artifacts, writes encrypted versioned S3 objects and checks the returned bytes. Expiration is disabled. The 30-minute RTO and six-hour RPO are proposed objectives. No continuous six-hour coverage exists. [Measured drills](07-recovery.md#recovery-tests) cover database recovery and a stateless pod fault. The [revised scope](adr/0029-rebuild-scope.md) retains a replacement plan without destroying PROD.
 
