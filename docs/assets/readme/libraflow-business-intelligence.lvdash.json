@@ -1,0 +1,601 @@
+{
+  "datasets": [
+    {
+      "name": "loans_gold_daily",
+      "displayName": "Gold Daily Business Report",
+      "config": {
+        "dimensions": [
+          {
+            "expr": "report_date",
+            "name": "Report Date"
+          }
+        ],
+        "measures": [
+          {
+            "expr": "SUM(books_borrowed)",
+            "name": "Books Borrowed"
+          },
+          {
+            "expr": "SUM(books_returned)",
+            "name": "Books Returned"
+          },
+          {
+            "expr": "SUM(books_borrowed) - SUM(books_returned)",
+            "name": "Net lending"
+          },
+          {
+            "expr": "COUNT(DISTINCT report_date)",
+            "name": "Activity dates"
+          },
+          {
+            "expr": "CASE WHEN MIN(report_date) = MAX(report_date) THEN date_format(MAX(report_date),'dd MMM yyyy') WHEN date_format(MIN(report_date),'yyyyMM') = date_format(MAX(report_date),'yyyyMM') THEN concat(date_format(MIN(report_date),'dd'), ' – ', date_format(MAX(report_date),'dd MMM yyyy')) WHEN year(MIN(report_date)) = year(MAX(report_date)) THEN concat(date_format(MIN(report_date),'dd MMM'), ' – ', date_format(MAX(report_date),'dd MMM yyyy')) ELSE concat(date_format(MIN(report_date),'dd/MM/yy'), ' – ',date_format(MAX(report_date),'dd/MM/yy')) END",
+            "name": "Event period"
+          },
+          {
+            "expr": "date_format(from_utc_timestamp(MAX(refreshed_at), 'Asia/Dhaka'), 'dd MMM yyyy  HH:mm:ss')",
+            "name": "Dhaka refresh"
+          }
+        ],
+        "source": "workspace.default.loans_gold_daily",
+        "version": "1.1"
+      }
+    }
+  ],
+  "pages": [
+    {
+      "name": "daily_business_report",
+      "displayName": "Daily lending",
+      "layout": [
+        {
+          "widget": {
+            "name": "report_date_filter",
+            "queries": [
+              {
+                "name": "date_domain",
+                "query": {
+                  "datasetName": "loans_gold_daily",
+                  "fields": [
+                    {
+                      "name": "Report Date",
+                      "expression": "`Report Date`"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "encodings": {
+                "fields": [
+                  {
+                    "fieldName": "Report Date",
+                    "queryName": "date_domain"
+                  }
+                ]
+              },
+              "frame": {
+                "showTitle": true,
+                "title": "Filter by event date"
+              },
+              "version": 2,
+              "widgetType": "filter-date-range-picker"
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 0,
+            "width": 4,
+            "height": 2
+          }
+        },
+        {
+          "widget": {
+            "name": "event_period",
+            "queries": [
+              {
+                "name": "main",
+                "query": {
+                  "datasetName": "loans_gold_daily",
+                  "fields": [
+                    {
+                      "name": "event_period",
+                      "expression": "MEASURE(`Event period`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "data": {
+                "queryName": "main"
+              },
+              "encodings": {
+                "value": {
+                  "displayName": "Recorded activity  •  first to latest event",
+                  "fieldName": "event_period"
+                }
+              },
+              "frame": {
+                "showTitle": true,
+                "title": "Event dates  •  first to latest"
+              },
+              "version": 2,
+              "widgetType": "counter"
+            }
+          },
+          "position": {
+            "x": 4,
+            "y": 0,
+            "width": 4,
+            "height": 2
+          }
+        },
+        {
+          "widget": {
+            "name": "dhaka_refresh",
+            "queries": [
+              {
+                "name": "main",
+                "query": {
+                  "datasetName": "loans_gold_daily",
+                  "fields": [
+                    {
+                      "name": "dhaka_refresh",
+                      "expression": "MEASURE(`Dhaka refresh`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "data": {
+                "queryName": "main"
+              },
+              "encodings": {
+                "value": {
+                  "displayName": "Gold refreshed  •  Asia/Dhaka",
+                  "fieldName": "dhaka_refresh"
+                }
+              },
+              "frame": {
+                "showTitle": true,
+                "title": "Gold refreshed  •  Asia/Dhaka"
+              },
+              "version": 2,
+              "widgetType": "counter"
+            }
+          },
+          "position": {
+            "x": 8,
+            "y": 0,
+            "width": 4,
+            "height": 2
+          }
+        },
+        {
+          "widget": {
+            "name": "books_borrowed",
+            "queries": [
+              {
+                "name": "main",
+                "query": {
+                  "datasetName": "loans_gold_daily",
+                  "fields": [
+                    {
+                      "name": "books_borrowed",
+                      "expression": "MEASURE(`Books Borrowed`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "data": {
+                "queryName": "main"
+              },
+              "encodings": {
+                "value": {
+                  "displayName": "Books borrowed",
+                  "fieldName": "books_borrowed",
+                  "format": {
+                    "abbreviation": "none",
+                    "decimalPlaces": {
+                      "places": 0,
+                      "type": "max"
+                    },
+                    "type": "number-plain"
+                  }
+                }
+              },
+              "frame": {
+                "showTitle": true,
+                "title": "Books borrowed"
+              },
+              "version": 2,
+              "widgetType": "counter"
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 2,
+            "width": 3,
+            "height": 2
+          }
+        },
+        {
+          "widget": {
+            "name": "books_returned",
+            "queries": [
+              {
+                "name": "main",
+                "query": {
+                  "datasetName": "loans_gold_daily",
+                  "fields": [
+                    {
+                      "name": "books_returned",
+                      "expression": "MEASURE(`Books Returned`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "data": {
+                "queryName": "main"
+              },
+              "encodings": {
+                "value": {
+                  "displayName": "Books returned",
+                  "fieldName": "books_returned",
+                  "format": {
+                    "abbreviation": "none",
+                    "decimalPlaces": {
+                      "places": 0,
+                      "type": "max"
+                    },
+                    "type": "number-plain"
+                  }
+                }
+              },
+              "frame": {
+                "showTitle": true,
+                "title": "Books returned"
+              },
+              "version": 2,
+              "widgetType": "counter"
+            }
+          },
+          "position": {
+            "x": 3,
+            "y": 2,
+            "width": 3,
+            "height": 2
+          }
+        },
+        {
+          "widget": {
+            "name": "net_lending",
+            "queries": [
+              {
+                "name": "main",
+                "query": {
+                  "datasetName": "loans_gold_daily",
+                  "fields": [
+                    {
+                      "name": "net_lending",
+                      "expression": "MEASURE(`Net lending`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "data": {
+                "queryName": "main"
+              },
+              "encodings": {
+                "value": {
+                  "displayName": "Net lending activity",
+                  "fieldName": "net_lending",
+                  "format": {
+                    "abbreviation": "none",
+                    "decimalPlaces": {
+                      "places": 0,
+                      "type": "max"
+                    },
+                    "type": "number-plain"
+                  }
+                }
+              },
+              "frame": {
+                "showTitle": true,
+                "title": "Net lending activity"
+              },
+              "version": 2,
+              "widgetType": "counter"
+            }
+          },
+          "position": {
+            "x": 6,
+            "y": 2,
+            "width": 3,
+            "height": 2
+          }
+        },
+        {
+          "widget": {
+            "name": "activity_dates",
+            "queries": [
+              {
+                "name": "main",
+                "query": {
+                  "datasetName": "loans_gold_daily",
+                  "fields": [
+                    {
+                      "name": "activity_dates",
+                      "expression": "MEASURE(`Activity dates`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "data": {
+                "queryName": "main"
+              },
+              "encodings": {
+                "value": {
+                  "displayName": "Dates with recorded activity",
+                  "fieldName": "activity_dates",
+                  "format": {
+                    "abbreviation": "none",
+                    "decimalPlaces": {
+                      "places": 0,
+                      "type": "max"
+                    },
+                    "type": "number-plain"
+                  }
+                }
+              },
+              "frame": {
+                "showTitle": true,
+                "title": "Dates with recorded activity"
+              },
+              "version": 2,
+              "widgetType": "counter"
+            }
+          },
+          "position": {
+            "x": 9,
+            "y": 2,
+            "width": 3,
+            "height": 2
+          }
+        },
+        {
+          "widget": {
+            "name": "daily_loan_events",
+            "queries": [
+              {
+                "name": "main",
+                "query": {
+                  "datasetName": "loans_gold_daily",
+                  "fields": [
+                    {
+                      "name": "Report Date",
+                      "expression": "`Report Date`"
+                    },
+                    {
+                      "name": "books_borrowed",
+                      "expression": "MEASURE(`Books Borrowed`)"
+                    },
+                    {
+                      "name": "books_returned",
+                      "expression": "MEASURE(`Books Returned`)"
+                    }
+                  ],
+                  "disaggregated": false,
+                  "orders": [
+                    {
+                      "direction": "ASC",
+                      "expression": "`Report Date`"
+                    }
+                  ]
+                }
+              }
+            ],
+            "spec": {
+              "data": {
+                "queryName": "main"
+              },
+              "encodings": {
+                "label": {
+                  "show": false
+                },
+                "x": {
+                  "axis": {
+                    "hideTitle": true
+                  },
+                  "displayName": "Event date",
+                  "fieldName": "Report Date",
+                  "scale": {
+                    "sort": {
+                      "by": "natural-order"
+                    },
+                    "type": "categorical"
+                  }
+                },
+                "y": {
+                  "axis": {
+                    "title": "Loan events"
+                  },
+                  "fields": [
+                    {
+                      "displayName": "Borrowed",
+                      "fieldName": "books_borrowed"
+                    },
+                    {
+                      "displayName": "Returned",
+                      "fieldName": "books_returned"
+                    }
+                  ],
+                  "scale": {
+                    "type": "quantitative"
+                  }
+                }
+              },
+              "frame": {
+                "description": "Only dates with recorded activity are shown.",
+                "showDescription": true,
+                "showTitle": true,
+                "title": "Borrowing and returns by event date"
+              },
+              "mark": {
+                "colors": [
+                  "#173E63",
+                  "#008578"
+                ],
+                "layout": "group"
+              },
+              "version": 3,
+              "widgetType": "bar"
+            },
+            "variables": []
+          },
+          "position": {
+            "x": 0,
+            "y": 4,
+            "width": 7,
+            "height": 6
+          }
+        },
+        {
+          "widget": {
+            "name": "daily_summary_table",
+            "queries": [
+              {
+                "name": "main",
+                "query": {
+                  "datasetName": "loans_gold_daily",
+                  "fields": [
+                    {
+                      "name": "Report Date",
+                      "expression": "`Report Date`"
+                    },
+                    {
+                      "name": "books_borrowed",
+                      "expression": "MEASURE(`Books Borrowed`)"
+                    },
+                    {
+                      "name": "books_returned",
+                      "expression": "MEASURE(`Books Returned`)"
+                    },
+                    {
+                      "name": "net_lending",
+                      "expression": "MEASURE(`Net lending`)"
+                    }
+                  ],
+                  "disaggregated": false,
+                  "orders": [
+                    {
+                      "direction": "DESC",
+                      "expression": "`Report Date`"
+                    }
+                  ]
+                }
+              }
+            ],
+            "spec": {
+              "data": {
+                "queryName": "main"
+              },
+              "encodings": {
+                "columns": [
+                  {
+                    "displayName": "Event date",
+                    "fieldName": "Report Date"
+                  },
+                  {
+                    "displayName": "Borrowed",
+                    "fieldName": "books_borrowed"
+                  },
+                  {
+                    "displayName": "Returned",
+                    "fieldName": "books_returned"
+                  },
+                  {
+                    "displayName": "Net",
+                    "fieldName": "net_lending"
+                  }
+                ],
+                "rowOrder": [
+                  {
+                    "by": "column-reversed",
+                    "field": {
+                      "index": 0
+                    }
+                  }
+                ]
+              },
+              "frame": {
+                "description": "Net = borrowed minus returned",
+                "showDescription": true,
+                "showTitle": true,
+                "title": "Daily summary"
+              },
+              "version": 2,
+              "widgetType": "table"
+            }
+          },
+          "position": {
+            "x": 7,
+            "y": 4,
+            "width": 5,
+            "height": 6
+          }
+        }
+      ],
+      "pageType": "PAGE_TYPE_CANVAS",
+      "layoutVersion": "GRID_V1"
+    }
+  ],
+  "uiSettings": {
+    "theme": {
+      "canvasBackgroundColor": {
+        "light": "#EFF4F8",
+        "dark": "#EFF4F8"
+      },
+      "widgetBackgroundColor": {
+        "light": "#FFFFFF",
+        "dark": "#FFFFFF"
+      },
+      "widgetBorderColor": {
+        "light": "#D7E3EB",
+        "dark": "#D7E3EB"
+      },
+      "fontColor": {
+        "light": "#102F4B",
+        "dark": "#102F4B"
+      },
+      "selectionColor": {
+        "light": "#007F74",
+        "dark": "#007F74"
+      },
+      "visualizationColors": [
+        "#173E63",
+        "#008578",
+        "#4478AD",
+        "#E5A142",
+        "#56878A",
+        "#745895"
+      ],
+      "widgetHeaderAlignment": "LEFT"
+    }
+  }
+}
