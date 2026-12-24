@@ -134,9 +134,15 @@ flowchart LR
 
 Bronze retains source records. Silver merges on the loan ID and accepts newer updates. Gold counts distinct loans by borrowing and return date in Dhaka time. A book borrowed Monday and returned Wednesday contributes to Monday’s borrows and Wednesday’s returns. A failed upstream check blocks the dashboard refresh. The job sends email on failure.
 
-[![Databricks daily circulation report with 18 borrows, 11 returns and the daily trend](docs/assets/readme/databricks.png)](docs/assets/readme/databricks.png)
+### LibraFlow — Library Business Intelligence
 
-The [December 22 verification](evidence/660756/README.md) reconciled December 14 across PostgreSQL, S3, all three data layers and the dashboard. The later scheduled export brought the displayed totals to **18 borrows and 11 returns**. For a historical rebuild, use the [isolated replay procedure](infra/databricks/README.md) with pinned S3 versions and a separate schema.
+The December 24 Gold refresh at **10:31:16 Asia/Dhaka** shows **19 borrows and 12 returns** on seven dates from December 4 through 23, 2026. Net lending was **+7** (borrows minus returns). December 10 was the busiest day, with 10 borrows and 4 returns.
+
+[![Databricks dashboard with an event date filter, four KPIs, daily borrowing and return bars, and a seven-row summary table](docs/assets/readme/databricks.png)](docs/assets/readme/databricks.png)
+
+The date filter applies to the cards, chart and daily summary. Only dates with recorded activity appear. The refresh time shows when Gold was updated. The latest event in this snapshot was December 23.
+
+[View the AI/BI dashboard definition](docs/assets/readme/libraflow-business-intelligence.lvdash.json) · [December 14 reconciliation](evidence/660756/README.md) · [Historical replay procedure](infra/databricks/README.md)
 
 ## Recovery
 
