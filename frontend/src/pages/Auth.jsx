@@ -36,7 +36,7 @@ export function AuthPage({ registration = false }) {
     </div>
     <div className="auth-card">
       <h1>{registration ? 'Join the library' : 'Welcome back'}</h1>
-      <p>{registration ? 'Create an account to borrow books and track your loans.' : 'Sign in to open your library account.'}</p>
+      <p>{registration ? 'Create an account to borrow books and track your loans.' : 'Sign in to access your library account.'}</p>
       <form className="form-grid" onSubmit={submit}>
         {registration && <label>Full name<input name="full_name" autoComplete="name" required minLength={2} maxLength={120} /></label>}
         <label>Email address<input name="email" autoComplete="email" type="email" required maxLength={254} /></label>
